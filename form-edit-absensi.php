@@ -98,7 +98,7 @@ $data = array(
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="tanggal">Tanggal</label>
-                    <input id="tanggal" type="date" class="form-control" name="tanggal" value="<?= htmlspecialchars($data['tanggal'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    <input id="tanggal" type="date" class="form-control" name="tanggal" value="<?= htmlspecialchars($data['tanggal'], ENT_QUOTES, 'UTF-8') ?>" max="<?= date('Y-m-d') ?>" required>
                 </div>
                 <div class="edit-actions">
                     <a href="index.php?page=home" class="btn btn-light">Batal</a>
