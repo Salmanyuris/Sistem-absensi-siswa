@@ -2,45 +2,46 @@
 require_once "app-helpers.php";
 include "koneksi.php";
 if (!$koneksi) {
-    http_response_code(503);
-    $errorTitle = "Database belum siap";
-    $errorMessage = "Pastikan MySQL aktif dan database absensi tersedia.";
-    $errorDetail = $databaseError;
-    include "page-error.php";
-    exit;
+    show_page_error(
+        503,
+        "Database belum siap",
+        "Pastikan MySQL aktif dan database absensi tersedia.",
+        "index.php?page=home",
+        $databaseError
+    );
 }
 
 $nis = request_string($_GET, "nis");
 $tanggal = request_string($_GET, "tanggal");
 if (!is_valid_nis($nis) || !is_valid_date($tanggal)) {
-    http_response_code(400);
-    $errorTitle = "NIS tidak valid";
-    $errorMessage = "Data absensi tidak dapat dimuat karena NIS atau tanggal tidak valid.";
-    $errorBackUrl = "index.php?page=home";
-    include "page-error.php";
-    exit;
+    show_page_error(
+        400,
+        "NIS tidak valid",
+        "Data absensi tidak dapat dimuat karena NIS atau tanggal tidak valid.",
+        "index.php?page=home"
+    );
 }
 
 $statement = mysqli_prepare($koneksi, "SELECT nis, nama, jam_absen, tanggal FROM absen WHERE nis = ? AND tanggal = ?");
 if (!$statement) {
-    http_response_code(500);
-    $errorTitle = "Data absensi gagal dimuat";
-    $errorMessage = "Terjadi kesalahan saat menyiapkan permintaan data.";
-    $errorDetail = mysqli_error($koneksi);
-    $errorBackUrl = "index.php?page=home";
-    include "page-error.php";
-    exit;
+    show_page_error(
+        500,
+        "Data absensi gagal dimuat",
+        "Terjadi kesalahan saat menyiapkan permintaan data.",
+        "index.php?page=home",
+        mysqli_error($koneksi)
+    );
 }
 
 mysqli_stmt_bind_param($statement, "is", $nis, $tanggal);
 if (!mysqli_stmt_execute($statement)) {
-    http_response_code(500);
-    $errorTitle = "Data absensi gagal dimuat";
-    $errorMessage = "Terjadi kesalahan saat membaca data absensi.";
-    $errorDetail = mysqli_stmt_error($statement);
-    $errorBackUrl = "index.php?page=home";
-    include "page-error.php";
-    exit;
+    show_page_error(
+        500,
+        "Data absensi gagal dimuat",
+        "Terjadi kesalahan saat membaca data absensi.",
+        "index.php?page=home",
+        mysqli_stmt_error($statement)
+    );
 }
 
 $attendanceNis = $attendanceName = $attendanceTime = $attendanceDate = null;
@@ -49,12 +50,12 @@ $found = mysqli_stmt_fetch($statement);
 mysqli_stmt_close($statement);
 
 if (!$found) {
-    http_response_code(404);
-    $errorTitle = "Absensi tidak ditemukan";
-    $errorMessage = "Data absensi dengan NIS tersebut tidak tersedia.";
-    $errorBackUrl = "index.php?page=home";
-    include "page-error.php";
-    exit;
+    show_page_error(
+        404,
+        "Absensi tidak ditemukan",
+        "Data absensi dengan NIS tersebut tidak tersedia.",
+        "index.php?page=home"
+    );
 }
 
 $data = array(
