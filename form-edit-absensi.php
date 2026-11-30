@@ -86,7 +86,7 @@ $data = array(
                 <input type="hidden" name="tanggal_awal" value="<?= htmlspecialchars($data['tanggal'], ENT_QUOTES, 'UTF-8') ?>">
                 <div class="mb-3">
                     <label class="form-label" for="nis">NIS</label>
-                    <input id="nis" type="text" class="form-control" name="nis" value="<?= htmlspecialchars($data['nis'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    <input id="nis" type="text" class="form-control" name="nis" value="<?= htmlspecialchars($data['nis'], ENT_QUOTES, 'UTF-8') ?>" inputmode="numeric" pattern="[0-9]+" maxlength="10" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="nama">Nama siswa</label>
