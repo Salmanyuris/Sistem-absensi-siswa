@@ -80,8 +80,8 @@ $data = array(
     <main class="edit-page">
         <section class="edit-card">
             <h1>Edit data absensi</h1>
-            <p class="edit-subtitle">Perbarui detail kehadiran siswa, lalu simpan perubahan.</p>
-            <form action="proses-edit-absensi.php" method="post">
+            <p class="edit-subtitle" id="edit-subtitle">Perbarui detail kehadiran siswa, lalu simpan perubahan.</p>
+            <form action="proses-edit-absensi.php" method="post" aria-labelledby="edit-subtitle">
                 <input type="hidden" name="nis_awal" value="<?= htmlspecialchars($data['nis'], ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="tanggal_awal" value="<?= htmlspecialchars($data['tanggal'], ENT_QUOTES, 'UTF-8') ?>">
                 <div class="mb-3">
