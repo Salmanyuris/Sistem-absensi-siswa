@@ -90,11 +90,11 @@ $data = array(
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="nama">Nama siswa</label>
-                    <input id="nama" type="text" class="form-control" name="nama" value="<?= htmlspecialchars($data['nama'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    <input id="nama" type="text" class="form-control" name="nama" value="<?= htmlspecialchars($data['nama'], ENT_QUOTES, 'UTF-8') ?>" maxlength="100" autocomplete="name" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="jam_absen">Jam masuk</label>
-                    <input id="jam_absen" type="time" class="form-control" name="jam_absen" value="<?= htmlspecialchars($data['jam_absen'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    <input id="jam_absen" type="time" class="form-control" name="jam_absen" value="<?= htmlspecialchars($data['jam_absen'], ENT_QUOTES, 'UTF-8') ?>" step="1" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="tanggal">Tanggal</label>
