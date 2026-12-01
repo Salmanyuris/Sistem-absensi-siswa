@@ -1,6 +1,8 @@
 <?php
+// #section dependencies
+// Muat helper dan koneksi sebelum halaman memulai validasi data.
 require_once "app-helpers.php";
-include "koneksi.php";
+require_once "koneksi.php";
 if (!$koneksi) {
     show_page_error(
         503,
