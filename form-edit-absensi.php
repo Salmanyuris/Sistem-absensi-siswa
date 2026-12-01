@@ -13,6 +13,8 @@ if (!$koneksi) {
     );
 }
 
+// #section parameter validation
+// Validasi parameter URL sebelum dipakai pada prepared statement.
 $nis = request_string($_GET, "nis");
 $tanggal = request_string($_GET, "tanggal");
 if (!is_valid_nis($nis) || !is_valid_date($tanggal)) {
