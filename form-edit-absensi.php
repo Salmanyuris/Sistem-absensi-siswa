@@ -83,6 +83,8 @@ $data = array(
 <!DOCTYPE html>
 <html lang="id">
 
+<!-- #section document head -->
+<!-- Konfigurasi dokumen dan aset halaman berada pada blok ini. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
