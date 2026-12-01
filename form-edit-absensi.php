@@ -26,7 +26,14 @@ if (!is_valid_nis($nis) || !is_valid_date($tanggal)) {
     );
 }
 
-$statement = mysqli_prepare($koneksi, "SELECT nis, nama, jam_absen, tanggal FROM absen WHERE nis = ? AND tanggal = ?");
+// #section attendance query
+// Ambil tepat satu baris absensi melalui prepared statement agar parameter aman.
+$statement = mysqli_prepare(
+    $koneksi,
+    "SELECT nis, nama, jam_absen, tanggal
+     FROM absen
+     WHERE nis = ? AND tanggal = ?"
+);
 if (!$statement) {
     show_page_error(
         500,
