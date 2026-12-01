@@ -94,13 +94,19 @@ $data = array(
 </head>
 
 <body>
+    <!-- #section edit form -->
+    <!-- Komponen utama: kartu edit dan formulir perubahan absensi. -->
     <main class="edit-page">
         <section class="edit-card">
             <h1>Edit data absensi</h1>
             <p class="edit-subtitle" id="edit-subtitle">Perbarui detail kehadiran siswa, lalu simpan perubahan.</p>
             <form action="proses-edit-absensi.php" method="post" aria-labelledby="edit-subtitle">
+                <!-- #component original identity -->
+                <!-- Nilai awal dipakai backend untuk menemukan baris yang akan diperbarui. -->
                 <input type="hidden" name="nis_awal" value="<?= htmlspecialchars($data['nis'], ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="tanggal_awal" value="<?= htmlspecialchars($data['tanggal'], ENT_QUOTES, 'UTF-8') ?>">
+
+                <!-- #component editable fields -->
                 <div class="mb-3">
                     <label class="form-label" for="nis">NIS</label>
                     <input id="nis" type="text" class="form-control" name="nis" value="<?= htmlspecialchars($data['nis'], ENT_QUOTES, 'UTF-8') ?>" inputmode="numeric" pattern="[0-9]+" maxlength="10" required>
@@ -117,6 +123,8 @@ $data = array(
                     <label class="form-label" for="tanggal">Tanggal</label>
                     <input id="tanggal" type="date" class="form-control" name="tanggal" value="<?= htmlspecialchars($data['tanggal'], ENT_QUOTES, 'UTF-8') ?>" max="<?= date('Y-m-d') ?>" required>
                 </div>
+
+                <!-- #component form actions -->
                 <div class="edit-actions">
                     <a href="index.php?page=home" class="btn btn-light">Batal</a>
                     <button type="submit" class="btn btn-primary" name="simpan" value="simpan">Simpan perubahan</button>
