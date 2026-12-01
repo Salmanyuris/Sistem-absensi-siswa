@@ -44,6 +44,8 @@ if (!$statement) {
     );
 }
 
+// #section statement execution
+// Ikat parameter pencarian, jalankan query, lalu baca hasil satu-satu.
 mysqli_stmt_bind_param($statement, "is", $nis, $tanggal);
 if (!mysqli_stmt_execute($statement)) {
     show_page_error(
@@ -55,6 +57,8 @@ if (!mysqli_stmt_execute($statement)) {
     );
 }
 
+// #section data normalization
+// Bentuk array data agar nilai tampilan hanya berasal dari satu sumber.
 $attendanceNis = $attendanceName = $attendanceTime = $attendanceDate = null;
 mysqli_stmt_bind_result($statement, $attendanceNis, $attendanceName, $attendanceTime, $attendanceDate);
 $found = mysqli_stmt_fetch($statement);
