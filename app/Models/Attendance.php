@@ -12,7 +12,8 @@ class Attendance
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT nis, nama, jam_absen, tanggal FROM absen ORDER BY tanggal DESC, jam_absen DESC, nis ASC"
+            "SELECT nis, nama, jam_absen, tanggal, status_kehadiran
+             FROM absen ORDER BY tanggal DESC, jam_absen DESC, nis ASC"
         );
         if (!$statement || !mysqli_stmt_execute($statement)) {
             $message = $statement ? mysqli_stmt_error($statement) : mysqli_error($this->connection);
@@ -22,8 +23,8 @@ class Attendance
             throw new RuntimeException("Gagal memuat daftar absensi: " . $message);
         }
 
-        $nis = $name = $time = $date = null;
-        mysqli_stmt_bind_result($statement, $nis, $name, $time, $date);
+        $nis = $name = $time = $date = $status = null;
+        mysqli_stmt_bind_result($statement, $nis, $name, $time, $date, $status);
         $rows = array();
         while (mysqli_stmt_fetch($statement)) {
             $rows[] = array(
@@ -31,6 +32,7 @@ class Attendance
                 "nama" => $name,
                 "jam_absen" => $time,
                 "tanggal" => $date,
+                "status_kehadiran" => $status,
             );
         }
         $fetchError = mysqli_stmt_errno($statement);
@@ -47,7 +49,8 @@ class Attendance
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT nis, nama, jam_absen, tanggal FROM absen WHERE nis = ? AND tanggal = ?"
+            "SELECT nis, nama, jam_absen, tanggal, status_kehadiran
+             FROM absen WHERE nis = ? AND tanggal = ?"
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan data absensi: " . mysqli_error($this->connection));
@@ -60,8 +63,8 @@ class Attendance
             throw new RuntimeException("Gagal memuat data absensi: " . $message);
         }
 
-        $foundNis = $name = $time = $foundDate = null;
-        mysqli_stmt_bind_result($statement, $foundNis, $name, $time, $foundDate);
+        $foundNis = $name = $time = $foundDate = $status = null;
+        mysqli_stmt_bind_result($statement, $foundNis, $name, $time, $foundDate, $status);
         $found = mysqli_stmt_fetch($statement);
         mysqli_stmt_close($statement);
 
@@ -70,20 +73,22 @@ class Attendance
             "nama" => $name,
             "jam_absen" => $time,
             "tanggal" => $foundDate,
+            "status_kehadiran" => $status,
         ) : null;
     }
 
-    public function create($nis, $name, $time, $date)
+    public function create($nis, $name, $time, $date, $status)
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "INSERT INTO absen (nis, nama, jam_absen, tanggal) VALUES (?, ?, ?, ?)"
+            "INSERT INTO absen (nis, nama, jam_absen, tanggal, status_kehadiran)
+             VALUES (?, ?, ?, ?, ?)"
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan penyimpanan absensi: " . mysqli_error($this->connection));
         }
 
-        mysqli_stmt_bind_param($statement, "isss", $nis, $name, $time, $date);
+        mysqli_stmt_bind_param($statement, "issss", $nis, $name, $time, $date, $status);
         $saved = mysqli_stmt_execute($statement);
         $message = mysqli_stmt_error($statement);
         mysqli_stmt_close($statement);
@@ -92,17 +97,18 @@ class Attendance
         }
     }
 
-    public function update($nis, $name, $time, $date, $originalNis, $originalDate)
+    public function update($nis, $name, $time, $date, $status, $originalNis, $originalDate)
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "UPDATE absen SET nis = ?, nama = ?, jam_absen = ?, tanggal = ? WHERE nis = ? AND tanggal = ?"
+            "UPDATE absen SET nis = ?, nama = ?, jam_absen = ?, tanggal = ?, status_kehadiran = ?
+             WHERE nis = ? AND tanggal = ?"
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan perubahan absensi: " . mysqli_error($this->connection));
         }
 
-        mysqli_stmt_bind_param($statement, "isssis", $nis, $name, $time, $date, $originalNis, $originalDate);
+        mysqli_stmt_bind_param($statement, "issssis", $nis, $name, $time, $date, $status, $originalNis, $originalDate);
         $saved = mysqli_stmt_execute($statement);
         $message = mysqli_stmt_error($statement);
         mysqli_stmt_close($statement);

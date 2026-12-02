@@ -34,6 +34,7 @@ CREATE TABLE `absen` (
   `nis` int(11) NOT NULL,
   `nama` varchar(25) NOT NULL,
   `jam_absen` time NOT NULL,
+  `status_kehadiran` enum('Hadir','Izin','Sakit','Alpa') NOT NULL DEFAULT 'Hadir',
   `tanggal` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -41,8 +42,8 @@ CREATE TABLE `absen` (
 -- Dumping data for table `absen`
 --
 
-INSERT INTO `absen` (`nis`, `nama`, `jam_absen`, `tanggal`) VALUES
-(2102093, 'fia sianatun  maula', '10:40:00', '2023-05-27');
+INSERT INTO `absen` (`nis`, `nama`, `jam_absen`, `status_kehadiran`, `tanggal`) VALUES
+(2102093, 'fia sianatun  maula', '10:40:00', 'Hadir', '2023-05-27');
 
 -- --------------------------------------------------------
 

@@ -34,6 +34,16 @@
                     <input id="tanggal" type="date" class="form-control" name="tanggal" required>
                 </div>
             </div>
+            <div class="mb-3">
+                <label class="form-label" for="status_kehadiran">Status kehadiran</label>
+                <select id="status_kehadiran" class="form-select" name="status_kehadiran" required>
+                    <?php foreach ($attendanceStatuses as $status) { ?>
+                        <option value="<?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>" <?= $status === "Hadir" ? "selected" : "" ?>>
+                            <?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>
+                        </option>
+                    <?php } ?>
+                </select>
+            </div>
             <button type="submit" class="btn btn-primary w-100" name="simpan" value="simpan">Simpan absensi</button>
         </form>
     </section>
@@ -54,6 +64,7 @@
                         <th>NIS</th>
                         <th>Nama siswa</th>
                         <th>Jam masuk</th>
+                        <th>Status</th>
                         <th>Tanggal</th>
                         <th>Aksi</th>
                     </tr>
@@ -65,6 +76,7 @@
                             <td><?= htmlspecialchars($attendance['nis'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td class="student-name"><?= htmlspecialchars($attendance['nama'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><span class="time-badge"><?= htmlspecialchars($attendance['jam_absen'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                            <td><span class="attendance-status"><?= htmlspecialchars($attendance['status_kehadiran'], ENT_QUOTES, 'UTF-8') ?></span></td>
                             <td><?= htmlspecialchars($attendance['tanggal'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td class="actions">
                                 <a href="form-edit-absensi.php?nis=<?= urlencode($attendance['nis']) ?>&amp;tanggal=<?= urlencode($attendance['tanggal']) ?>" class="btn btn-sm btn-soft-primary">Edit</a>
@@ -73,7 +85,7 @@
                         </tr>
                     <?php } ?>
                     <?php if (count($attendanceRows) === 0) { ?>
-                        <tr><td colspan="6" class="empty-state">Belum ada data absensi.</td></tr>
+                        <tr><td colspan="7" class="empty-state">Belum ada data absensi.</td></tr>
                     <?php } ?>
                 </tbody>
             </table>

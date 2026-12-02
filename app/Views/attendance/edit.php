@@ -31,6 +31,16 @@
                     <label class="form-label" for="tanggal">Tanggal</label>
                     <input id="tanggal" type="date" class="form-control" name="tanggal" value="<?= htmlspecialchars($data['tanggal'], ENT_QUOTES, 'UTF-8') ?>" max="<?= date('Y-m-d') ?>" required>
                 </div>
+                <div class="mb-3">
+                    <label class="form-label" for="status_kehadiran">Status kehadiran</label>
+                    <select id="status_kehadiran" class="form-select" name="status_kehadiran" required>
+                        <?php foreach ($attendanceStatuses as $status) { ?>
+                            <option value="<?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>" <?= $data['status_kehadiran'] === $status ? "selected" : "" ?>>
+                                <?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>
+                            </option>
+                        <?php } ?>
+                    </select>
+                </div>
                 <div class="edit-actions">
                     <a href="index.php?page=home" class="btn btn-light">Batal</a>
                     <button type="submit" class="btn btn-primary" name="simpan" value="simpan">Simpan perubahan</button>

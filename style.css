@@ -721,6 +721,17 @@ body {
     font-weight: 700;
 }
 
+.attendance-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #edf2ff;
+    color: #3156c8;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .actions {
     white-space: nowrap;
 }

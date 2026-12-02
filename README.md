@@ -5,6 +5,7 @@ Aplikasi web untuk mencatat kehadiran dan mengelola data siswa SMK Warna Dunia. 
 ## Fitur
 
 - Mencatat, melihat, mengubah, dan menghapus data absensi.
+- Mencatat status kehadiran Hadir, Izin, Sakit, atau Alpa pada setiap absensi.
 - Merekap absensi berdasarkan rentang tanggal dan kelas, dengan jumlah catatan dan siswa tercatat.
 - Menambah, melihat detail dan riwayat kehadiran, mengubah, dan menghapus data siswa.
 - Menyimpan kelas pada data siswa untuk mendukung filter rekap absensi.
@@ -35,7 +36,7 @@ Aplikasi web untuk mencatat kehadiran dan mengelola data siswa SMK Warna Dunia. 
 2. Jalankan MySQL/MariaDB.
 
 3. Buat database beserta tabel dengan mengimpor file [`absensi.sql`](./absensi.sql) melalui phpMyAdmin atau MySQL client. File ini membuat database `absensi`, tabel `siswa` dan `absen`, serta beberapa data contoh. Impor file satu kali untuk instalasi baru.
-   Jika database sudah terpasang, jalankan [`migrasi-kelas-siswa.sql`](./migrasi-kelas-siswa.sql) satu kali. Migrasi menambah kolom kelas dan memungkinkan satu catatan absensi per siswa per tanggal. Data siswa lama mendapat kelas kosong; isi kelasnya lewat menu edit siswa agar dapat disertakan dalam filter kelas.
+   Jika database sudah terpasang, jalankan [`migrasi-kelas-siswa.sql`](./migrasi-kelas-siswa.sql) satu kali bila migrasi kelas belum pernah diterapkan, lalu jalankan [`migrasi-status-kehadiran.sql`](./migrasi-status-kehadiran.sql) satu kali untuk menambahkan status absensi. Data absensi lama otomatis mendapat status `Hadir`.
 
 4. Sesuaikan pengaturan koneksi di [`koneksi.php`](./koneksi.php) jika konfigurasi MySQL lokal Anda berbeda. Nilai bawaan:
 
