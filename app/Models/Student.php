@@ -1,0 +1,308 @@
+<?php
+class Student
+{
+    private $connection;
+
+    public function __construct($connection)
+    {
+        $this->connection = $connection;
+    }
+
+    public function countMatching($search, $gender)
+    {
+        $searchPattern = "%" . $search . "%";
+        $statement = mysqli_prepare(
+            $this->connection,
+            "SELECT COUNT(*) FROM siswa
+             WHERE (? = '' OR CAST(nis AS CHAR) LIKE ? OR nama LIKE ?)
+               AND (? = '' OR jenis_kelamin = ?)"
+        );
+        if (!$statement) {
+            throw new RuntimeException("Gagal menyiapkan jumlah data siswa: " . mysqli_error($this->connection));
+        }
+
+        mysqli_stmt_bind_param($statement, "sssss", $search, $searchPattern, $searchPattern, $gender, $gender);
+        if (!mysqli_stmt_execute($statement)) {
+            $message = mysqli_stmt_error($statement);
+            mysqli_stmt_close($statement);
+            throw new RuntimeException("Gagal menghitung data siswa: " . $message);
+        }
+
+        $total = 0;
+        mysqli_stmt_bind_result($statement, $total);
+        $fetched = mysqli_stmt_fetch($statement);
+        $fetchError = mysqli_stmt_errno($statement);
+        $fetchMessage = mysqli_stmt_error($statement);
+        mysqli_stmt_close($statement);
+        if (!$fetched || $fetchError !== 0) {
+            throw new RuntimeException("Gagal membaca jumlah data siswa: " . $fetchMessage);
+        }
+
+        return (int) $total;
+    }
+
+    public function search($search, $gender, $orderBy, $limit, $offset)
+    {
+        $searchPattern = "%" . $search . "%";
+        $statement = mysqli_prepare(
+            $this->connection,
+            "SELECT nis, nama, kelas, alamat, jenis_kelamin, agama FROM siswa
+             WHERE (? = '' OR CAST(nis AS CHAR) LIKE ? OR nama LIKE ?)
+               AND (? = '' OR jenis_kelamin = ?)
+             ORDER BY " . $orderBy . " LIMIT ? OFFSET ?"
+        );
+        if (!$statement) {
+            throw new RuntimeException("Gagal menyiapkan daftar siswa: " . mysqli_error($this->connection));
+        }
+
+        mysqli_stmt_bind_param(
+            $statement,
+            "sssssii",
+            $search,
+            $searchPattern,
+            $searchPattern,
+            $gender,
+            $gender,
+            $limit,
+            $offset
+        );
+        if (!mysqli_stmt_execute($statement)) {
+            $message = mysqli_stmt_error($statement);
+            mysqli_stmt_close($statement);
+            throw new RuntimeException("Gagal memuat daftar siswa: " . $message);
+        }
+
+        $nis = $name = $class = $address = $studentGender = $religion = null;
+        mysqli_stmt_bind_result($statement, $nis, $name, $class, $address, $studentGender, $religion);
+        $students = array();
+        while (mysqli_stmt_fetch($statement)) {
+            $students[] = array(
+                "nis" => $nis,
+                "nama" => $name,
+                "kelas" => $class,
+                "alamat" => $address,
+                "jenis_kelamin" => $studentGender,
+                "agama" => $religion,
+            );
+        }
+        $fetchError = mysqli_stmt_errno($statement);
+        $fetchMessage = mysqli_stmt_error($statement);
+        mysqli_stmt_close($statement);
+        if ($fetchError !== 0) {
+            throw new RuntimeException("Gagal membaca daftar siswa: " . $fetchMessage);
+        }
+
+        return $students;
+    }
+
+    public function find($nis)
+    {
+        $statement = mysqli_prepare(
+            $this->connection,
+            "SELECT nis, nama, kelas, alamat, jenis_kelamin, agama FROM siswa WHERE nis = ?"
+        );
+        if (!$statement) {
+            throw new RuntimeException("Gagal menyiapkan detail siswa: " . mysqli_error($this->connection));
+        }
+
+        mysqli_stmt_bind_param($statement, "i", $nis);
+        if (!mysqli_stmt_execute($statement)) {
+            $message = mysqli_stmt_error($statement);
+            mysqli_stmt_close($statement);
+            throw new RuntimeException("Gagal memuat detail siswa: " . $message);
+        }
+
+        $foundNis = $name = $class = $address = $gender = $religion = null;
+        mysqli_stmt_bind_result($statement, $foundNis, $name, $class, $address, $gender, $religion);
+        $found = mysqli_stmt_fetch($statement);
+        $fetchError = mysqli_stmt_errno($statement);
+        $fetchMessage = mysqli_stmt_error($statement);
+        mysqli_stmt_close($statement);
+        if ($fetchError !== 0) {
+            throw new RuntimeException("Gagal membaca detail siswa: " . $fetchMessage);
+        }
+        if (!$found) {
+            return null;
+        }
+
+        return array(
+            "nis" => $foundNis,
+            "nama" => $name,
+            "kelas" => $class,
+            "alamat" => $address,
+            "jenis_kelamin" => $gender,
+            "agama" => $religion,
+        );
+    }
+
+    public function attendanceSummary($nis)
+    {
+        $statement = mysqli_prepare(
+            $this->connection,
+            "SELECT COUNT(*), MAX(tanggal) FROM absen WHERE nis = ?"
+        );
+        if (!$statement) {
+            throw new RuntimeException("Gagal menyiapkan ringkasan absensi siswa: " . mysqli_error($this->connection));
+        }
+
+        mysqli_stmt_bind_param($statement, "i", $nis);
+        if (!mysqli_stmt_execute($statement)) {
+            $message = mysqli_stmt_error($statement);
+            mysqli_stmt_close($statement);
+            throw new RuntimeException("Gagal menghitung ringkasan absensi siswa: " . $message);
+        }
+
+        $count = 0;
+        $latest = null;
+        mysqli_stmt_bind_result($statement, $count, $latest);
+        $fetched = mysqli_stmt_fetch($statement);
+        $fetchError = mysqli_stmt_errno($statement);
+        $fetchMessage = mysqli_stmt_error($statement);
+        mysqli_stmt_close($statement);
+        if (!$fetched || $fetchError !== 0) {
+            throw new RuntimeException("Gagal membaca ringkasan absensi siswa: " . $fetchMessage);
+        }
+
+        return array("count" => (int) $count, "latest" => $latest);
+    }
+
+    public function attendanceHistory($nis)
+    {
+        $statement = mysqli_prepare(
+            $this->connection,
+            "SELECT tanggal, jam_absen, status_kehadiran
+             FROM absen WHERE nis = ? ORDER BY tanggal DESC, jam_absen DESC LIMIT 10"
+        );
+        if (!$statement) {
+            throw new RuntimeException("Gagal menyiapkan riwayat absensi siswa: " . mysqli_error($this->connection));
+        }
+
+        mysqli_stmt_bind_param($statement, "i", $nis);
+        if (!mysqli_stmt_execute($statement)) {
+            $message = mysqli_stmt_error($statement);
+            mysqli_stmt_close($statement);
+            throw new RuntimeException("Gagal memuat riwayat absensi siswa: " . $message);
+        }
+
+        $date = $time = $status = null;
+        mysqli_stmt_bind_result($statement, $date, $time, $status);
+        $history = array();
+        while (mysqli_stmt_fetch($statement)) {
+            $history[] = array(
+                "tanggal" => $date,
+                "jam_absen" => $time,
+                "status_kehadiran" => $status,
+            );
+        }
+        $fetchError = mysqli_stmt_errno($statement);
+        $fetchMessage = mysqli_stmt_error($statement);
+        mysqli_stmt_close($statement);
+        if ($fetchError !== 0) {
+            throw new RuntimeException("Gagal membaca riwayat absensi siswa: " . $fetchMessage);
+        }
+
+        return $history;
+    }
+
+    public function create($nis, $name, $class, $address, $gender, $religion)
+    {
+        $statement = mysqli_prepare(
+            $this->connection,
+            "INSERT INTO siswa (nis, nama, kelas, alamat, jenis_kelamin, agama)
+             VALUES (?, ?, ?, ?, ?, ?)"
+        );
+        if (!$statement) {
+            throw new RuntimeException("Gagal menyiapkan penyimpanan siswa: " . mysqli_error($this->connection));
+        }
+
+        mysqli_stmt_bind_param($statement, "isssss", $nis, $name, $class, $address, $gender, $religion);
+        $saved = mysqli_stmt_execute($statement);
+        $message = mysqli_stmt_error($statement);
+        mysqli_stmt_close($statement);
+        if (!$saved) {
+            throw new RuntimeException("Gagal menyimpan siswa: " . $message);
+        }
+    }
+
+    public function update($nis, $originalNis, $name, $class, $address, $gender, $religion)
+    {
+        if (!mysqli_begin_transaction($this->connection)) {
+            throw new RuntimeException("Gagal memulai perubahan data siswa: " . mysqli_error($this->connection));
+        }
+
+        $studentStatement = mysqli_prepare(
+            $this->connection,
+            "UPDATE siswa
+             SET nis = ?, nama = ?, kelas = ?, alamat = ?, jenis_kelamin = ?, agama = ?
+             WHERE nis = ?"
+        );
+        if (!$studentStatement) {
+            mysqli_rollback($this->connection);
+            throw new RuntimeException("Gagal menyiapkan perubahan siswa: " . mysqli_error($this->connection));
+        }
+
+        mysqli_stmt_bind_param(
+            $studentStatement,
+            "isssssi",
+            $nis,
+            $name,
+            $class,
+            $address,
+            $gender,
+            $religion,
+            $originalNis
+        );
+        $saved = mysqli_stmt_execute($studentStatement);
+        $message = mysqli_stmt_error($studentStatement);
+        mysqli_stmt_close($studentStatement);
+        if (!$saved) {
+            mysqli_rollback($this->connection);
+            throw new RuntimeException("Gagal menyimpan perubahan siswa: " . $message);
+        }
+
+        if ($nis !== $originalNis) {
+            $attendanceStatement = mysqli_prepare(
+                $this->connection,
+                "UPDATE absen SET nis = ? WHERE nis = ?"
+            );
+            if (!$attendanceStatement) {
+                mysqli_rollback($this->connection);
+                throw new RuntimeException("Gagal menyiapkan pemindahan riwayat absensi: " . mysqli_error($this->connection));
+            }
+
+            mysqli_stmt_bind_param($attendanceStatement, "ii", $nis, $originalNis);
+            $historySaved = mysqli_stmt_execute($attendanceStatement);
+            $message = mysqli_stmt_error($attendanceStatement);
+            mysqli_stmt_close($attendanceStatement);
+            if (!$historySaved) {
+                mysqli_rollback($this->connection);
+                throw new RuntimeException("Gagal memperbarui riwayat absensi siswa: " . $message);
+            }
+        }
+
+        if (!mysqli_commit($this->connection)) {
+            $message = mysqli_error($this->connection);
+            mysqli_rollback($this->connection);
+            throw new RuntimeException("Gagal menyelesaikan perubahan siswa: " . $message);
+        }
+    }
+
+    public function delete($nis)
+    {
+        $statement = mysqli_prepare($this->connection, "DELETE FROM siswa WHERE nis = ?");
+        if (!$statement) {
+            throw new RuntimeException("Gagal menyiapkan penghapusan siswa: " . mysqli_error($this->connection));
+        }
+
+        mysqli_stmt_bind_param($statement, "i", $nis);
+        $deleted = mysqli_stmt_execute($statement);
+        $message = mysqli_stmt_error($statement);
+        $affectedRows = mysqli_stmt_affected_rows($statement);
+        mysqli_stmt_close($statement);
+        if (!$deleted) {
+            throw new RuntimeException("Gagal menghapus siswa: " . $message);
+        }
+
+        return $affectedRows > 0;
+    }
+}

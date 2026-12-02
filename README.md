@@ -79,4 +79,4 @@ Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/`.
 
 - Konfigurasi bawaan menggunakan akun database lokal tanpa password. Gunakan kredensial yang aman untuk lingkungan selain pengembangan lokal.
 - Aplikasi belum menyediakan autentikasi pengguna.
-- Modul absensi, dashboard, dan rekap menggunakan struktur MVC ringan di folder `app/` (`Models`, `Controllers`, dan `Views`).
+- Seluruh alur data siswa, absensi, dashboard, dan rekap menggunakan struktur MVC ringan di folder `app/` (`Models`, `Controllers`, dan `Views`). Berkas PHP di root dipertahankan sebagai adapter untuk menjaga URL lama.

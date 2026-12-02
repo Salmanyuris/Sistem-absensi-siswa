@@ -354,7 +354,7 @@ body {
 
 .attendance-filter-form {
     display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 1fr)) minmax(150px, 1fr) auto;
+    grid-template-columns: repeat(2, minmax(140px, 1fr)) repeat(2, minmax(130px, 1fr));
     align-items: end;
     gap: 12px;
     padding: 18px 22px;
@@ -420,6 +420,12 @@ body {
 .attendance-summary strong {
     color: var(--ink);
     font-size: 20px;
+}
+
+.dashboard-links {
+    display: flex;
+    gap: 8px;
+    padding: 0 22px 18px;
 }
 
 .student-filter-actions {
