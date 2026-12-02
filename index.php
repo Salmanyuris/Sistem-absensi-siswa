@@ -1,5 +1,6 @@
 <?php
 $pageTitles = array(
+    'dashboard' => 'Dashboard',
     'home' => 'Absensi',
     'data' => 'Data siswa',
     'detail' => 'Detail siswa',
@@ -34,6 +35,9 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
 
             <p class="nav-caption">MENU UTAMA</p>
             <nav class="side-nav" aria-label="Navigasi utama">
+                <a class="<?= $page === 'dashboard' ? 'active' : '' ?>" href="index.php?page=dashboard">
+                    <span class="nav-icon">▥</span> Dashboard
+                </a>
                 <a class="<?= $page === 'home' ? 'active' : '' ?>" href="index.php?page=home">
                     <span class="nav-icon">◷</span> Absensi
                 </a>
@@ -77,6 +81,9 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
             <section class="content-area">
                 <?php
                 switch ($page) {
+                    case 'dashboard':
+                        include "dashboard.php";
+                        break;
                     case 'data':
                         include "data.php";
                         break;

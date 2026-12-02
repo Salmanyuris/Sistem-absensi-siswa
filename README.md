@@ -6,7 +6,9 @@ Aplikasi web untuk mencatat kehadiran dan mengelola data siswa SMK Warna Dunia. 
 
 - Mencatat, melihat, mengubah, dan menghapus data absensi.
 - Mencatat status kehadiran Hadir, Izin, Sakit, atau Alpa pada setiap absensi.
+- Melihat ringkasan harian dan tren absensi tujuh hari terakhir pada dashboard.
 - Merekap absensi berdasarkan rentang tanggal dan kelas, dengan jumlah catatan dan siswa tercatat.
+- Memfilter rekap menurut status dan mengunduhnya sebagai CSV.
 - Menambah, melihat detail dan riwayat kehadiran, mengubah, dan menghapus data siswa.
 - Menyimpan kelas pada data siswa untuk mendukung filter rekap absensi.
 - Mencari siswa berdasarkan NIS atau nama, memfilter jenis kelamin, mengurutkan, dan menelusuri data dengan pagination.
@@ -66,8 +68,10 @@ Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/`.
 ## Navigasi
 
 - **Absensi** (`index.php?page=home`): mencatat dan mengelola kehadiran siswa.
+- **Dashboard** (`index.php?page=dashboard`): menampilkan ringkasan dan tren kehadiran.
 - **Data siswa** (`index.php?page=data`): melihat dan mengelola informasi siswa.
 - **Rekap absensi** (`index.php?page=rekap`): menyaring catatan berdasarkan tanggal mulai, tanggal akhir, dan kelas.
+- **Ekspor rekap** (`export-rekap.php`): mengunduh hasil filter rekap dalam format CSV.
 - **Detail siswa** (`index.php?page=detail&id=<NIS>`): melihat identitas dan ringkasan catatan kehadiran.
 - **Tambah siswa** (`index.php?page=tambah`): memasukkan data siswa baru.
 
@@ -75,3 +79,4 @@ Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/`.
 
 - Konfigurasi bawaan menggunakan akun database lokal tanpa password. Gunakan kredensial yang aman untuk lingkungan selain pengembangan lokal.
 - Aplikasi belum menyediakan autentikasi pengguna.
+- Modul absensi, dashboard, dan rekap menggunakan struktur MVC ringan di folder `app/` (`Models`, `Controllers`, dan `Views`).
