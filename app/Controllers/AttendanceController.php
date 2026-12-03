@@ -24,7 +24,7 @@ class AttendanceController
 
     public function index()
     {
-        $attendanceStatuses = $this->attendanceStatuses();
+        $attendanceStatuses = Attendance::STATUSES;
         try {
             $attendanceRows = $this->model->all();
         } catch (RuntimeException $exception) {
@@ -37,7 +37,7 @@ class AttendanceController
 
     public function editForm()
     {
-        $attendanceStatuses = $this->attendanceStatuses();
+        $attendanceStatuses = Attendance::STATUSES;
         $nis = request_string($_GET, "nis");
         $date = request_string($_GET, "tanggal");
         if (!is_valid_nis($nis) || !is_valid_date($date)) {
@@ -67,7 +67,7 @@ class AttendanceController
         $status = request_string($_POST, "status_kehadiran");
         if (
             !is_valid_nis($nis) || $name === "" || !is_valid_time($time)
-            || !is_valid_date($date) || !in_array($status, $this->attendanceStatuses(), true)
+            || !is_valid_date($date) || !in_array($status, Attendance::STATUSES, true)
         ) {
             show_page_error(400, "Data absensi belum lengkap", "Periksa kembali NIS, nama, jam, dan tanggal absensi.", "index.php?page=home");
         }
@@ -94,7 +94,7 @@ class AttendanceController
         if (
             !is_valid_nis($nis) || !is_valid_nis($originalNis) || $name === ""
             || !is_valid_time($time) || !is_valid_date($date) || !is_valid_date($originalDate)
-            || !in_array($status, $this->attendanceStatuses(), true)
+            || !in_array($status, Attendance::STATUSES, true)
         ) {
             show_page_error(400, "Data absensi belum lengkap", "Periksa kembali NIS, nama, jam, dan tanggal absensi.", "index.php?page=home");
         }
@@ -133,10 +133,5 @@ class AttendanceController
         if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["simpan"])) {
             show_page_error(405, "Permintaan tidak valid", $message, "index.php?page=home");
         }
-    }
-
-    private function attendanceStatuses()
-    {
-        return array("Hadir", "Izin", "Sakit", "Alpa");
     }
 }

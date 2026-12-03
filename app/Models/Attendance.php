@@ -1,6 +1,8 @@
 <?php
 class Attendance
 {
+    public const STATUSES = array("Hadir", "Izin", "Sakit", "Alpa");
+
     private $connection;
 
     public function __construct($connection)
