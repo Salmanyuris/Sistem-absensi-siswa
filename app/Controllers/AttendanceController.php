@@ -141,8 +141,12 @@ class AttendanceController
 
     public function delete()
     {
-        $nis = request_string($_GET, "nis");
-        $date = request_string($_GET, "tanggal");
+        $this->requirePost(
+            "Penghapusan absensi harus dikirim melalui formulir konfirmasi.",
+            "hapus"
+        );
+        $nis = request_string($_POST, "nis");
+        $date = request_string($_POST, "tanggal");
         if (!is_valid_nis($nis) || !is_valid_date($date)) {
             show_page_error(400, "Data absensi tidak valid", "NIS atau tanggal absensi tidak valid.", "index.php?page=home");
         }
@@ -159,9 +163,9 @@ class AttendanceController
         redirect_to("index.php?page=home");
     }
 
-    private function requirePost($message)
+    private function requirePost($message, $submitField = "simpan")
     {
-        if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["simpan"])) {
+        if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST[$submitField])) {
             show_page_error(405, "Permintaan tidak valid", $message, "index.php?page=home");
         }
     }

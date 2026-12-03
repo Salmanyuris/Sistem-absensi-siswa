@@ -742,6 +742,11 @@ body {
     white-space: nowrap;
 }
 
+.actions form {
+    display: inline;
+    margin: 0;
+}
+
 .btn-soft-primary,
 .btn-soft-danger {
     border: 0;

@@ -83,7 +83,11 @@
                             <td><?= htmlspecialchars($attendance['tanggal'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td class="actions">
                                 <a href="form-edit-absensi.php?nis=<?= urlencode($attendance['nis']) ?>&amp;tanggal=<?= urlencode($attendance['tanggal']) ?>" class="btn btn-sm btn-soft-primary">Edit</a>
-                                <a href="hapus-absensi.php?nis=<?= urlencode($attendance['nis']) ?>&amp;tanggal=<?= urlencode($attendance['tanggal']) ?>" class="btn btn-sm btn-soft-danger" onclick="return confirm('Hapus data absensi ini?')">Hapus</a>
+                                <form action="hapus-absensi.php" method="post" onsubmit="return confirm('Hapus data absensi ini?')">
+                                    <input type="hidden" name="nis" value="<?= htmlspecialchars($attendance['nis'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <input type="hidden" name="tanggal" value="<?= htmlspecialchars($attendance['tanggal'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <button type="submit" class="btn btn-sm btn-soft-danger" name="hapus" value="hapus">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     <?php } ?>
