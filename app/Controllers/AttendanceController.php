@@ -76,12 +76,12 @@ class AttendanceController
         }
 
         try {
-            $data = $this->model->find($nis, $date);
+            $attendance = $this->model->find($nis, $date);
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             show_page_error(500, "Data absensi gagal dimuat", "Data absensi tidak dapat dimuat saat ini.", "index.php?page=home");
         }
-        if (!$data) {
+        if (!$attendance) {
             show_page_error(404, "Absensi tidak ditemukan", "Data absensi dengan NIS tersebut tidak tersedia.", "index.php?page=home");
         }
 
@@ -91,20 +91,19 @@ class AttendanceController
     public function create()
     {
         $this->requirePost("Formulir absensi harus dikirim melalui halaman absensi.");
-        $nis = request_string($_POST, "nis");
-        $name = request_string($_POST, "nama");
-        $time = request_string($_POST, "jam_absen");
-        $date = request_string($_POST, "tanggal");
-        $status = request_string($_POST, "status_kehadiran");
-        if (
-            !is_valid_nis($nis) || $name === "" || !is_valid_time($time)
-            || !is_valid_date($date) || !in_array($status, Attendance::STATUSES, true)
-        ) {
+        $attendance = $this->readAttendanceInput($_POST);
+        if (!$this->hasValidAttendanceFields($attendance)) {
             show_page_error(400, "Data absensi belum lengkap", "Periksa kembali NIS, nama, jam, dan tanggal absensi.", "index.php?page=home");
         }
 
         try {
-            $this->model->create($nis, $name, $time, $date, $status);
+            $this->model->create(
+                $attendance["nis"],
+                $attendance["nama"],
+                $attendance["jam_absen"],
+                $attendance["tanggal"],
+                $attendance["status_kehadiran"]
+            );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             show_page_error(500, "Absensi gagal disimpan", "Periksa NIS dan data yang dimasukkan, lalu coba lagi.", "index.php?page=home");
@@ -115,23 +114,27 @@ class AttendanceController
     public function update()
     {
         $this->requirePost("Formulir perubahan absensi harus dikirim melalui halaman edit.");
-        $nis = request_string($_POST, "nis");
+        $attendance = $this->readAttendanceInput($_POST);
         $originalNis = request_string($_POST, "nis_awal");
-        $name = request_string($_POST, "nama");
-        $time = request_string($_POST, "jam_absen");
-        $date = request_string($_POST, "tanggal");
-        $status = request_string($_POST, "status_kehadiran");
         $originalDate = request_string($_POST, "tanggal_awal");
         if (
-            !is_valid_nis($nis) || !is_valid_nis($originalNis) || $name === ""
-            || !is_valid_time($time) || !is_valid_date($date) || !is_valid_date($originalDate)
-            || !in_array($status, Attendance::STATUSES, true)
+            !$this->hasValidAttendanceFields($attendance)
+            || !is_valid_nis($originalNis)
+            || !is_valid_date($originalDate)
         ) {
             show_page_error(400, "Data absensi belum lengkap", "Periksa kembali NIS, nama, jam, dan tanggal absensi.", "index.php?page=home");
         }
 
         try {
-            $this->model->update($nis, $name, $time, $date, $status, $originalNis, $originalDate);
+            $this->model->update(
+                $attendance["nis"],
+                $attendance["nama"],
+                $attendance["jam_absen"],
+                $attendance["tanggal"],
+                $attendance["status_kehadiran"],
+                $originalNis,
+                $originalDate
+            );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             show_page_error(500, "Perubahan absensi gagal disimpan", "Periksa data yang dimasukkan, lalu coba lagi.", "index.php?page=home");
@@ -168,5 +171,25 @@ class AttendanceController
         if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST[$submitField])) {
             show_page_error(405, "Permintaan tidak valid", $message, "index.php?page=home");
         }
+    }
+
+    private function readAttendanceInput($source)
+    {
+        return array(
+            "nis" => request_string($source, "nis"),
+            "nama" => request_string($source, "nama"),
+            "jam_absen" => request_string($source, "jam_absen"),
+            "tanggal" => request_string($source, "tanggal"),
+            "status_kehadiran" => request_string($source, "status_kehadiran"),
+        );
+    }
+
+    private function hasValidAttendanceFields($attendance)
+    {
+        return is_valid_nis($attendance["nis"])
+            && $attendance["nama"] !== ""
+            && is_valid_time($attendance["jam_absen"])
+            && is_valid_date($attendance["tanggal"])
+            && in_array($attendance["status_kehadiran"], Attendance::STATUSES, true);
     }
 }
