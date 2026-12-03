@@ -12,23 +12,18 @@ class Attendance
 
     public function countAll()
     {
-        $statement = mysqli_prepare($this->connection, "SELECT COUNT(*) FROM absen");
-        if (!$statement || !mysqli_stmt_execute($statement)) {
-            $message = $statement ? mysqli_stmt_error($statement) : mysqli_error($this->connection);
-            if ($statement) {
-                mysqli_stmt_close($statement);
-            }
-            throw new RuntimeException("Gagal menghitung data absensi: " . $message);
-        }
+        $statement = $this->prepareStatement(
+            "SELECT COUNT(*) FROM absen",
+            "Gagal menyiapkan jumlah data absensi"
+        );
+        $this->executeStatement($statement, "Gagal menghitung data absensi");
 
         $count = 0;
         mysqli_stmt_bind_result($statement, $count);
         $fetched = mysqli_stmt_fetch($statement);
-        $fetchError = mysqli_stmt_errno($statement);
-        $fetchMessage = mysqli_stmt_error($statement);
-        mysqli_stmt_close($statement);
-        if (!$fetched || $fetchError !== 0) {
-            throw new RuntimeException("Gagal membaca jumlah data absensi: " . $fetchMessage);
+        $this->closeAfterFetch($statement, "Gagal membaca jumlah data absensi");
+        if (!$fetched) {
+            throw new RuntimeException("Jumlah data absensi tidak tersedia.");
         }
 
         return (int) $count;
@@ -36,22 +31,14 @@ class Attendance
 
     public function paginate($limit, $offset)
     {
-        $statement = mysqli_prepare(
-            $this->connection,
+        $statement = $this->prepareStatement(
             "SELECT nis, nama, jam_absen, tanggal, status_kehadiran
              FROM absen ORDER BY tanggal DESC, jam_absen DESC, nis ASC
-             LIMIT ? OFFSET ?"
+             LIMIT ? OFFSET ?",
+            "Gagal menyiapkan daftar absensi"
         );
-        if (!$statement) {
-            throw new RuntimeException("Gagal menyiapkan daftar absensi: " . mysqli_error($this->connection));
-        }
-
         mysqli_stmt_bind_param($statement, "ii", $limit, $offset);
-        if (!mysqli_stmt_execute($statement)) {
-            $message = mysqli_stmt_error($statement);
-            mysqli_stmt_close($statement);
-            throw new RuntimeException("Gagal memuat daftar absensi: " . $message);
-        }
+        $this->executeStatement($statement, "Gagal memuat daftar absensi");
 
         $nis = $name = $time = $date = $status = null;
         mysqli_stmt_bind_result($statement, $nis, $name, $time, $date, $status);
@@ -65,38 +52,25 @@ class Attendance
                 "status_kehadiran" => $status,
             );
         }
-        $fetchError = mysqli_stmt_errno($statement);
-        $fetchMessage = mysqli_stmt_error($statement);
-        mysqli_stmt_close($statement);
-        if ($fetchError !== 0) {
-            throw new RuntimeException("Gagal membaca daftar absensi: " . $fetchMessage);
-        }
+        $this->closeAfterFetch($statement, "Gagal membaca daftar absensi");
 
         return $rows;
     }
 
     public function find($nis, $date)
     {
-        $statement = mysqli_prepare(
-            $this->connection,
+        $statement = $this->prepareStatement(
             "SELECT nis, nama, jam_absen, tanggal, status_kehadiran
-             FROM absen WHERE nis = ? AND tanggal = ?"
+             FROM absen WHERE nis = ? AND tanggal = ?",
+            "Gagal menyiapkan data absensi"
         );
-        if (!$statement) {
-            throw new RuntimeException("Gagal menyiapkan data absensi: " . mysqli_error($this->connection));
-        }
-
         mysqli_stmt_bind_param($statement, "is", $nis, $date);
-        if (!mysqli_stmt_execute($statement)) {
-            $message = mysqli_stmt_error($statement);
-            mysqli_stmt_close($statement);
-            throw new RuntimeException("Gagal memuat data absensi: " . $message);
-        }
+        $this->executeStatement($statement, "Gagal memuat data absensi");
 
         $foundNis = $name = $time = $foundDate = $status = null;
         mysqli_stmt_bind_result($statement, $foundNis, $name, $time, $foundDate, $status);
         $found = mysqli_stmt_fetch($statement);
-        mysqli_stmt_close($statement);
+        $this->closeAfterFetch($statement, "Gagal membaca data absensi");
 
         return $found ? array(
             "nis" => $foundNis,
@@ -109,63 +83,79 @@ class Attendance
 
     public function create($nis, $name, $time, $date, $status)
     {
-        $statement = mysqli_prepare(
-            $this->connection,
+        $statement = $this->prepareStatement(
             "INSERT INTO absen (nis, nama, jam_absen, tanggal, status_kehadiran)
-             VALUES (?, ?, ?, ?, ?)"
+             VALUES (?, ?, ?, ?, ?)",
+            "Gagal menyiapkan penyimpanan absensi"
         );
-        if (!$statement) {
-            throw new RuntimeException("Gagal menyiapkan penyimpanan absensi: " . mysqli_error($this->connection));
-        }
-
         mysqli_stmt_bind_param($statement, "issss", $nis, $name, $time, $date, $status);
-        $saved = mysqli_stmt_execute($statement);
-        $message = mysqli_stmt_error($statement);
+        $this->executeStatement($statement, "Gagal menyimpan absensi");
         mysqli_stmt_close($statement);
-        if (!$saved) {
-            throw new RuntimeException("Gagal menyimpan absensi: " . $message);
-        }
     }
 
     public function update($nis, $name, $time, $date, $status, $originalNis, $originalDate)
     {
-        $statement = mysqli_prepare(
-            $this->connection,
+        $statement = $this->prepareStatement(
             "UPDATE absen SET nis = ?, nama = ?, jam_absen = ?, tanggal = ?, status_kehadiran = ?
-             WHERE nis = ? AND tanggal = ?"
+             WHERE nis = ? AND tanggal = ?",
+            "Gagal menyiapkan perubahan absensi"
         );
-        if (!$statement) {
-            throw new RuntimeException("Gagal menyiapkan perubahan absensi: " . mysqli_error($this->connection));
-        }
-
-        mysqli_stmt_bind_param($statement, "issssis", $nis, $name, $time, $date, $status, $originalNis, $originalDate);
-        $saved = mysqli_stmt_execute($statement);
-        $message = mysqli_stmt_error($statement);
+        mysqli_stmt_bind_param(
+            $statement,
+            "issssis",
+            $nis,
+            $name,
+            $time,
+            $date,
+            $status,
+            $originalNis,
+            $originalDate
+        );
+        $this->executeStatement($statement, "Gagal menyimpan perubahan absensi");
         mysqli_stmt_close($statement);
-        if (!$saved) {
-            throw new RuntimeException("Gagal menyimpan perubahan absensi: " . $message);
-        }
     }
 
     public function delete($nis, $date)
     {
-        $statement = mysqli_prepare(
-            $this->connection,
-            "DELETE FROM absen WHERE nis = ? AND tanggal = ?"
+        $statement = $this->prepareStatement(
+            "DELETE FROM absen WHERE nis = ? AND tanggal = ?",
+            "Gagal menyiapkan penghapusan absensi"
         );
-        if (!$statement) {
-            throw new RuntimeException("Gagal menyiapkan penghapusan absensi: " . mysqli_error($this->connection));
-        }
-
         mysqli_stmt_bind_param($statement, "is", $nis, $date);
-        $deleted = mysqli_stmt_execute($statement);
-        $message = mysqli_stmt_error($statement);
+        $this->executeStatement($statement, "Gagal menghapus absensi");
+
         $affectedRows = mysqli_stmt_affected_rows($statement);
         mysqli_stmt_close($statement);
-        if (!$deleted) {
-            throw new RuntimeException("Gagal menghapus absensi: " . $message);
-        }
 
         return $affectedRows > 0;
+    }
+
+    private function prepareStatement($sql, $failureMessage)
+    {
+        $statement = mysqli_prepare($this->connection, $sql);
+        if (!$statement) {
+            throw new RuntimeException($failureMessage . ": " . mysqli_error($this->connection));
+        }
+
+        return $statement;
+    }
+
+    private function executeStatement($statement, $failureMessage)
+    {
+        if (!mysqli_stmt_execute($statement)) {
+            $message = mysqli_stmt_error($statement);
+            mysqli_stmt_close($statement);
+            throw new RuntimeException($failureMessage . ": " . $message);
+        }
+    }
+
+    private function closeAfterFetch($statement, $failureMessage)
+    {
+        $errorNumber = mysqli_stmt_errno($statement);
+        $errorMessage = mysqli_stmt_error($statement);
+        mysqli_stmt_close($statement);
+        if ($errorNumber !== 0) {
+            throw new RuntimeException($failureMessage . ": " . $errorMessage);
+        }
     }
 }
