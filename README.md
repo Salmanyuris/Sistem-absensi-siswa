@@ -6,6 +6,7 @@ Aplikasi web untuk mencatat kehadiran dan mengelola data siswa SMK Warna Dunia. 
 
 - Mencatat, melihat, mengubah, dan menghapus data absensi.
 - Mencatat status kehadiran Hadir, Izin, Sakit, atau Alpa pada setiap absensi.
+- Menelusuri daftar absensi dengan pagination agar riwayat panjang tetap ringan.
 - Melihat ringkasan harian dan tren absensi tujuh hari terakhir pada dashboard.
 - Merekap absensi berdasarkan rentang tanggal dan kelas, dengan jumlah catatan dan siswa tercatat.
 - Memfilter rekap menurut status dan mengunduhnya sebagai CSV.

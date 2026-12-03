@@ -10,18 +10,46 @@ class Attendance
         $this->connection = $connection;
     }
 
-    public function all()
+    public function countAll()
     {
-        $statement = mysqli_prepare(
-            $this->connection,
-            "SELECT nis, nama, jam_absen, tanggal, status_kehadiran
-             FROM absen ORDER BY tanggal DESC, jam_absen DESC, nis ASC"
-        );
+        $statement = mysqli_prepare($this->connection, "SELECT COUNT(*) FROM absen");
         if (!$statement || !mysqli_stmt_execute($statement)) {
             $message = $statement ? mysqli_stmt_error($statement) : mysqli_error($this->connection);
             if ($statement) {
                 mysqli_stmt_close($statement);
             }
+            throw new RuntimeException("Gagal menghitung data absensi: " . $message);
+        }
+
+        $count = 0;
+        mysqli_stmt_bind_result($statement, $count);
+        $fetched = mysqli_stmt_fetch($statement);
+        $fetchError = mysqli_stmt_errno($statement);
+        $fetchMessage = mysqli_stmt_error($statement);
+        mysqli_stmt_close($statement);
+        if (!$fetched || $fetchError !== 0) {
+            throw new RuntimeException("Gagal membaca jumlah data absensi: " . $fetchMessage);
+        }
+
+        return (int) $count;
+    }
+
+    public function paginate($limit, $offset)
+    {
+        $statement = mysqli_prepare(
+            $this->connection,
+            "SELECT nis, nama, jam_absen, tanggal, status_kehadiran
+             FROM absen ORDER BY tanggal DESC, jam_absen DESC, nis ASC
+             LIMIT ? OFFSET ?"
+        );
+        if (!$statement) {
+            throw new RuntimeException("Gagal menyiapkan daftar absensi: " . mysqli_error($this->connection));
+        }
+
+        mysqli_stmt_bind_param($statement, "ii", $limit, $offset);
+        if (!mysqli_stmt_execute($statement)) {
+            $message = mysqli_stmt_error($statement);
+            mysqli_stmt_close($statement);
             throw new RuntimeException("Gagal memuat daftar absensi: " . $message);
         }
 

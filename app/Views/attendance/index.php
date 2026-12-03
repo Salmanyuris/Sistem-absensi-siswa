@@ -56,6 +56,9 @@
             </div>
             <span class="table-label">TERCATAT</span>
         </div>
+        <?php if ($filterError !== "") { ?>
+            <div class="student-filter-error" role="alert"><?= htmlspecialchars($filterError, ENT_QUOTES, "UTF-8") ?></div>
+        <?php } ?>
         <div class="table-responsive">
             <table class="table modern-table align-middle">
                 <thead>
@@ -72,7 +75,7 @@
                 <tbody>
                     <?php foreach ($attendanceRows as $index => $attendance) { ?>
                         <tr>
-                            <td class="row-number"><?= $index + 1 ?></td>
+                            <td class="row-number"><?= $firstResult + $index ?></td>
                             <td><?= htmlspecialchars($attendance['nis'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td class="student-name"><?= htmlspecialchars($attendance['nama'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><span class="time-badge"><?= htmlspecialchars($attendance['jam_absen'], ENT_QUOTES, 'UTF-8') ?></span></td>
@@ -89,6 +92,22 @@
                     <?php } ?>
                 </tbody>
             </table>
+        </div>
+        <div class="student-list-footer">
+            <p class="student-results-count">Menampilkan <?= $firstResult ?>–<?= $lastResult ?> dari <?= $totalRows ?> catatan</p>
+            <nav class="student-pagination" aria-label="Halaman daftar absensi">
+                <?php if ($currentPage > 1) { ?>
+                    <a class="btn btn-light" href="<?= htmlspecialchars($pageUrl($currentPage - 1), ENT_QUOTES, "UTF-8") ?>">Sebelumnya</a>
+                <?php } else { ?>
+                    <span class="btn btn-light disabled" aria-disabled="true">Sebelumnya</span>
+                <?php } ?>
+                <span class="student-page-number">Halaman <?= $currentPage ?> dari <?= $totalPages ?></span>
+                <?php if ($currentPage < $totalPages) { ?>
+                    <a class="btn btn-light" href="<?= htmlspecialchars($pageUrl($currentPage + 1), ENT_QUOTES, "UTF-8") ?>">Selanjutnya</a>
+                <?php } else { ?>
+                    <span class="btn btn-light disabled" aria-disabled="true">Selanjutnya</span>
+                <?php } ?>
+            </nav>
         </div>
     </section>
 </div>

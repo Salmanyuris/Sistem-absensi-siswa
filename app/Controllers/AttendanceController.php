@@ -25,12 +25,43 @@ class AttendanceController
     public function index()
     {
         $attendanceStatuses = Attendance::STATUSES;
+        $pageSize = 10;
+        $pageInput = request_string($_GET, "p");
+        $currentPage = 1;
+        $filterError = "";
+        if ($pageInput !== "") {
+            $validatedPage = filter_var(
+                $pageInput,
+                FILTER_VALIDATE_INT,
+                array("options" => array("min_range" => 1))
+            );
+            if ($validatedPage === false) {
+                $filterError = "Nomor halaman tidak valid. Kembali ke halaman pertama.";
+            } else {
+                $currentPage = (int) $validatedPage;
+            }
+        }
+        if ($filterError !== "") {
+            http_response_code(400);
+        }
+
         try {
-            $attendanceRows = $this->model->all();
+            $totalRows = $this->model->countAll();
+            $totalPages = max(1, (int) ceil($totalRows / $pageSize));
+            $currentPage = min($currentPage, $totalPages);
+            $offset = ($currentPage - 1) * $pageSize;
+            $attendanceRows = $this->model->paginate($pageSize, $offset);
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             show_page_error(500, "Absensi gagal dimuat", "Daftar absensi tidak dapat dimuat saat ini.", "index.php?page=home");
         }
+
+        $totalRows = (int) $totalRows;
+        $firstResult = $totalRows === 0 ? 0 : $offset + 1;
+        $lastResult = min($offset + $pageSize, $totalRows);
+        $pageUrl = function ($targetPage) {
+            return "index.php?" . http_build_query(array("page" => "home", "p" => $targetPage));
+        };
 
         include __DIR__ . "/../Views/attendance/index.php";
     }
