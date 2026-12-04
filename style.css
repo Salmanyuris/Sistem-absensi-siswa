@@ -22,6 +22,7 @@ body {
 
 .app-shell {
     min-height: 100vh;
+    --sidebar-width: 250px;
 }
 
 .sidebar {
@@ -29,18 +30,33 @@ body {
     inset: 0 auto 0 0;
     z-index: 5;
     display: flex;
-    width: 250px;
+    width: var(--sidebar-width);
     flex-direction: column;
-    padding: 28px 18px 22px;
-    background: var(--sidebar);
+    padding: 24px 18px 22px;
+    overflow: visible;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(84, 121, 218, .24), transparent 44%),
+        linear-gradient(155deg, #1d3760 0%, #172b4d 52%, #12213b 100%);
     color: #fff;
+    box-shadow: 12px 0 34px rgba(17, 34, 62, .08);
+    transition: width .28s cubic-bezier(.2, .75, .25, 1);
+}
+
+.sidebar-head {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 34px;
 }
 
 .brand {
     display: flex;
+    min-width: 0;
     align-items: center;
     gap: 12px;
-    padding: 0 10px 38px;
+    flex: 1;
+    padding: 0 0 0 6px;
     color: #fff;
     text-decoration: none;
 }
@@ -58,11 +74,48 @@ body {
     height: 42px;
     flex: 0 0 42px;
     border-radius: 13px;
-    background: #5278ed;
+    background: linear-gradient(145deg, #7090ff, #4568dc);
     color: #fff;
     font-family: var(--font-sans);
     font-size: 19px;
     font-weight: 800;
+    box-shadow: 0 7px 18px rgba(39, 68, 153, .38), inset 0 1px rgba(255, 255, 255, .2);
+}
+
+.brand-copy {
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.sidebar-collapse-toggle {
+    display: inline-flex;
+    width: 30px;
+    height: 34px;
+    flex: 0 0 30px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .07);
+    color: #d3ddf2;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, transform .28s ease;
+}
+
+.sidebar-collapse-toggle:hover {
+    background: rgba(255, 255, 255, .15);
+    color: #fff;
+}
+
+.sidebar-collapse-toggle svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+    transition: transform .28s ease;
 }
 
 .brand strong,
@@ -96,38 +149,55 @@ body {
 
 .side-nav {
     display: grid;
-    gap: 6px;
+    gap: 7px;
 }
 
 .side-nav a {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 46px;
-    padding: 0 12px;
-    border-radius: 9px;
+    min-height: 47px;
+    padding: 0 13px;
+    border: 1px solid transparent;
+    border-radius: 11px;
     color: #c2cde0;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
-    transition: background .18s ease, color .18s ease;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
 }
 
-.side-nav a:hover,
-.side-nav a.active {
-    background: #263c61;
+.side-nav a:hover {
+    transform: translateX(2px);
+    background: rgba(255, 255, 255, .07);
     color: #fff;
 }
 
 .side-nav a.active {
-    box-shadow: inset 3px 0 #7994ff;
+    border-color: rgba(147, 170, 255, .16);
+    background: linear-gradient(105deg, rgba(91, 124, 225, .32), rgba(91, 124, 225, .12));
+    box-shadow: inset 3px 0 #8ba3ff, 0 6px 16px rgba(10, 25, 52, .12);
+    color: #fff;
 }
 
 .nav-icon {
-    width: 20px;
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
     color: #a9baf0;
-    font-size: 19px;
+    font-size: 18px;
     text-align: center;
+    transition: background .2s ease, color .2s ease;
+}
+
+.side-nav a.active .nav-icon {
+    background: rgba(153, 174, 255, .14);
+    color: #c2ceff;
 }
 
 .sidebar-note {
@@ -135,7 +205,7 @@ body {
     align-items: center;
     gap: 10px;
     margin-top: auto;
-    padding: 15px 10px 0;
+    padding: 16px 8px 0;
     border-top: 1px solid rgba(255, 255, 255, .12);
 }
 
@@ -154,7 +224,95 @@ body {
 
 .main-content {
     min-height: 100vh;
-    margin-left: 250px;
+    margin-left: var(--sidebar-width);
+    transition: margin-left .28s cubic-bezier(.2, .75, .25, 1);
+}
+
+.app-shell.sidebar-collapsed {
+    --sidebar-width: 82px;
+}
+
+.app-shell.sidebar-collapsed .sidebar {
+    padding-right: 14px;
+    padding-left: 14px;
+}
+
+.app-shell.sidebar-collapsed .sidebar-head {
+    justify-content: center;
+}
+
+.app-shell.sidebar-collapsed .sidebar-collapse-toggle {
+    position: absolute;
+    top: 28px;
+    right: -12px;
+    z-index: 1;
+    border-color: rgba(255, 255, 255, .18);
+    background: #29446e;
+    box-shadow: 0 4px 12px rgba(11, 24, 45, .2);
+}
+
+.app-shell.sidebar-collapsed .brand {
+    flex: 0 0 42px;
+    padding: 0;
+}
+
+.app-shell.sidebar-collapsed .brand-copy,
+.app-shell.sidebar-collapsed .nav-caption,
+.app-shell.sidebar-collapsed .nav-label,
+.app-shell.sidebar-collapsed .sidebar-note > div {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.app-shell.sidebar-collapsed .sidebar-collapse-toggle svg {
+    transform: rotate(180deg);
+}
+
+.app-shell.sidebar-collapsed .side-nav a {
+    justify-content: center;
+    padding: 0;
+}
+
+.app-shell.sidebar-collapsed .side-nav a:hover {
+    transform: none;
+}
+
+.app-shell.sidebar-collapsed .side-nav a::after {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 12px);
+    z-index: 10;
+    padding: 8px 11px;
+    transform: translate(-4px, -50%);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 8px;
+    background: #10203a;
+    box-shadow: 0 8px 22px rgba(11, 24, 45, .2);
+    color: #fff;
+    content: attr(data-tooltip);
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s ease, transform .16s ease;
+    white-space: nowrap;
+}
+
+.app-shell.sidebar-collapsed .side-nav a:hover::after,
+.app-shell.sidebar-collapsed .side-nav a:focus-visible::after {
+    transform: translate(0, -50%);
+    opacity: 1;
+}
+
+.sidebar-collapse-toggle:focus-visible {
+    outline: 3px solid rgba(147, 170, 255, .65);
+    outline-offset: 3px;
 }
 
 .topbar-heading {
@@ -932,9 +1090,17 @@ body {
         transition: transform .22s ease, visibility .22s ease;
     }
 
+    .sidebar-head {
+        margin-bottom: 28px;
+    }
+
     .sidebar.is-open {
         visibility: visible;
         transform: translateX(0);
+    }
+
+    .sidebar-collapse-toggle {
+        display: none;
     }
 
     .sidebar-backdrop:not([hidden]) {

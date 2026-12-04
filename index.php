@@ -25,27 +25,34 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
 <body>
     <div class="app-shell">
         <aside class="sidebar" id="primary-sidebar">
-            <a class="brand" href="index.php?page=home">
-                <span class="brand-mark">A</span>
-                <span>
-                    <strong>RuangKelas</strong>
-                    <small>Portal sekolah</small>
-                </span>
-            </a>
+            <div class="sidebar-head">
+                <a class="brand" href="index.php?page=home">
+                    <span class="brand-mark">A</span>
+                    <span class="brand-copy">
+                        <strong>RuangKelas</strong>
+                        <small>Portal sekolah</small>
+                    </span>
+                </a>
+                <button class="sidebar-collapse-toggle" type="button" aria-controls="primary-sidebar" aria-expanded="true" aria-label="Ciutkan sidebar" title="Ciutkan sidebar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m14.5 5-7 7 7 7" />
+                    </svg>
+                </button>
+            </div>
 
             <p class="nav-caption">MENU UTAMA</p>
-            <nav class="side-nav" aria-label="Navigasi utama">
-                <a class="<?= $page === 'dashboard' ? 'active' : '' ?>" href="index.php?page=dashboard">
-                    <span class="nav-icon">▥</span> Dashboard
+            <nav class="side-nav" id="primary-navigation" aria-label="Navigasi utama">
+                <a class="<?= $page === 'dashboard' ? 'active' : '' ?>" href="index.php?page=dashboard" aria-label="Dashboard" data-tooltip="Dashboard">
+                    <span class="nav-icon" aria-hidden="true">▥</span><span class="nav-label">Dashboard</span>
                 </a>
-                <a class="<?= $page === 'home' ? 'active' : '' ?>" href="index.php?page=home">
-                    <span class="nav-icon">◷</span> Absensi
+                <a class="<?= $page === 'home' ? 'active' : '' ?>" href="index.php?page=home" aria-label="Absensi" data-tooltip="Absensi">
+                    <span class="nav-icon" aria-hidden="true">◷</span><span class="nav-label">Absensi</span>
                 </a>
-                <a class="<?= in_array($page, array('data', 'detail'), true) ? 'active' : '' ?>" href="index.php?page=data">
-                    <span class="nav-icon">▦</span> Data siswa
+                <a class="<?= in_array($page, array('data', 'detail'), true) ? 'active' : '' ?>" href="index.php?page=data" aria-label="Data siswa" data-tooltip="Data siswa">
+                    <span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Data siswa</span>
                 </a>
-                <a class="<?= $page === 'rekap' ? 'active' : '' ?>" href="index.php?page=rekap">
-                    <span class="nav-icon">▤</span> Rekap absensi
+                <a class="<?= $page === 'rekap' ? 'active' : '' ?>" href="index.php?page=rekap" aria-label="Rekap absensi" data-tooltip="Rekap absensi">
+                    <span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Rekap absensi</span>
                 </a>
             </nav>
 

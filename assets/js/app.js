@@ -1,10 +1,21 @@
 document.addEventListener("DOMContentLoaded", function () {
     var sidebar = document.getElementById("primary-sidebar");
+    var appShell = document.querySelector(".app-shell");
     var menuToggle = document.querySelector(".menu-toggle");
+    var collapseToggle = document.querySelector(".sidebar-collapse-toggle");
     var backdrop = document.querySelector(".sidebar-backdrop");
 
     if (!sidebar || !menuToggle || !backdrop) {
         return;
+    }
+
+    if (appShell && collapseToggle) {
+        collapseToggle.addEventListener("click", function () {
+            var isCollapsed = appShell.classList.toggle("sidebar-collapsed");
+            collapseToggle.setAttribute("aria-expanded", String(!isCollapsed));
+            collapseToggle.setAttribute("aria-label", isCollapsed ? "Perluas sidebar" : "Ciutkan sidebar");
+            collapseToggle.title = isCollapsed ? "Perluas sidebar" : "Ciutkan sidebar";
+        });
     }
 
     function closeSidebar(restoreFocus) {
@@ -57,6 +68,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     window.addEventListener("resize", function () {
+        if (window.innerWidth <= 820 && appShell && collapseToggle) {
+            appShell.classList.remove("sidebar-collapsed");
+            collapseToggle.setAttribute("aria-expanded", "true");
+            collapseToggle.setAttribute("aria-label", "Ciutkan sidebar");
+            collapseToggle.title = "Ciutkan sidebar";
+        }
+
         if (window.innerWidth > 820 && sidebar.classList.contains("is-open")) {
             closeSidebar(false);
         }
