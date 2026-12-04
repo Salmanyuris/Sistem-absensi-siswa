@@ -9,12 +9,26 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    var collapseStorageKey = "absensi-sidebar-collapsed";
+
+    function setCollapsedState(isCollapsed) {
+        if (!appShell || !collapseToggle) {
+            return;
+        }
+
+        appShell.classList.toggle("sidebar-collapsed", isCollapsed);
+        collapseToggle.setAttribute("aria-expanded", String(!isCollapsed));
+        collapseToggle.setAttribute("aria-label", isCollapsed ? "Perluas sidebar" : "Ciutkan sidebar");
+        collapseToggle.title = isCollapsed ? "Perluas sidebar" : "Ciutkan sidebar";
+    }
+
     if (appShell && collapseToggle) {
+        setCollapsedState(window.innerWidth > 820 && window.localStorage.getItem(collapseStorageKey) === "true");
+
         collapseToggle.addEventListener("click", function () {
-            var isCollapsed = appShell.classList.toggle("sidebar-collapsed");
-            collapseToggle.setAttribute("aria-expanded", String(!isCollapsed));
-            collapseToggle.setAttribute("aria-label", isCollapsed ? "Perluas sidebar" : "Ciutkan sidebar");
-            collapseToggle.title = isCollapsed ? "Perluas sidebar" : "Ciutkan sidebar";
+            var isCollapsed = !appShell.classList.contains("sidebar-collapsed");
+            setCollapsedState(isCollapsed);
+            window.localStorage.setItem(collapseStorageKey, String(isCollapsed));
         });
     }
 
@@ -69,10 +83,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener("resize", function () {
         if (window.innerWidth <= 820 && appShell && collapseToggle) {
-            appShell.classList.remove("sidebar-collapsed");
-            collapseToggle.setAttribute("aria-expanded", "true");
-            collapseToggle.setAttribute("aria-label", "Ciutkan sidebar");
-            collapseToggle.title = "Ciutkan sidebar";
+            setCollapsedState(false);
+        } else if (appShell && collapseToggle) {
+            setCollapsedState(window.localStorage.getItem(collapseStorageKey) === "true");
         }
 
         if (window.innerWidth > 820 && sidebar.classList.contains("is-open")) {

@@ -6,7 +6,8 @@
     --blue: #4169e1;
     --blue-dark: #3156c8;
     --sidebar: #172b4d;
-    --font-sans: Inter, "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+    --font-sans: "Poppins", "Montserrat", sans-serif;
+    --font-heading: "Montserrat", "Poppins", sans-serif;
 }
 
 * {
@@ -76,10 +77,24 @@ body {
     border-radius: 13px;
     background: linear-gradient(145deg, #7090ff, #4568dc);
     color: #fff;
-    font-family: var(--font-sans);
     font-size: 19px;
     font-weight: 800;
     box-shadow: 0 7px 18px rgba(39, 68, 153, .38), inset 0 1px rgba(255, 255, 255, .2);
+}
+
+.brand-mark svg {
+    width: 29px;
+    height: 29px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.2;
+}
+
+.brand-mark .brand-mark-check {
+    stroke: #c9f3ff;
+    stroke-width: 2.8;
 }
 
 .brand-copy {
@@ -128,7 +143,7 @@ body {
 }
 
 .brand strong {
-    font-family: var(--font-sans);
+    font-family: var(--font-heading);
     font-size: 16px;
 }
 
@@ -190,9 +205,17 @@ body {
     justify-content: center;
     border-radius: 7px;
     color: #a9baf0;
-    font-size: 18px;
-    text-align: center;
     transition: background .2s ease, color .2s ease;
+}
+
+.nav-icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
 }
 
 .side-nav a.active .nav-icon {
@@ -369,7 +392,7 @@ body {
 
 .topbar h1 {
     margin: 4px 0 0;
-    font-family: var(--font-sans);
+    font-family: var(--font-heading);
     font-size: 21px;
     font-weight: 800;
 }
@@ -416,7 +439,7 @@ body {
 
 .page-intro h2 {
     margin: 0;
-    font-family: var(--font-sans);
+    font-family: var(--font-heading);
     font-size: 20px;
     font-weight: 800;
 }
@@ -737,7 +760,7 @@ body {
 
 .student-detail-error h2 {
     margin: 0 0 6px;
-    font-family: var(--font-sans);
+    font-family: var(--font-heading);
     font-size: 18px;
     font-weight: 800;
 }
@@ -750,7 +773,7 @@ body {
 
 .panel-heading h3 {
     margin: 0;
-    font-family: var(--font-sans);
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 800;
 }
@@ -1027,7 +1050,7 @@ body {
 
 .edit-card h1 {
     margin: 0;
-    font-family: var(--font-sans);
+    font-family: var(--font-heading);
     font-size: 20px;
     font-weight: 800;
 }
