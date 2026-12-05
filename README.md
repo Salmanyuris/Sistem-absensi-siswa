@@ -20,15 +20,17 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 
 ## Teknologi
 
-- PHP dengan ekstensi MySQLi
-- MySQL atau MariaDB
-- Bootstrap 5 (tersedia di folder `assets/`)
+- **Bahasa:** PHP dengan ekstensi MySQLi
+- **Database:** MySQL atau MariaDB
+- **Antarmuka:** Bootstrap 5
+- **Arsitektur:** MVC ringan dalam folder `app/`
 
 ## Persyaratan
 
-- PHP 7.3 atau lebih baru dengan ekstensi `mysqli`. PHP CLI 8.2.12 tersedia di lingkungan pengembangan saat ini; versi minimum belum diuji langsung.
+- PHP 7.3 atau lebih baru beserta ekstensi `mysqli`
 - MySQL atau MariaDB
-- Web server lokal, seperti Laragon atau XAMPP. PHP built-in server juga dapat digunakan.
+- Web server lokal, seperti Laragon atau XAMPP
+- PHP built-in server dapat digunakan sebagai alternatif
 
 ## Instalasi
 
