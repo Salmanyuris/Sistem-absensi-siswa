@@ -44,7 +44,12 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 2. Jalankan MySQL/MariaDB.
 
 3. Buat database beserta tabel dengan mengimpor file [`absensi.sql`](./absensi.sql) melalui phpMyAdmin atau MySQL client. File ini membuat database `absensi`, tabel `siswa` dan `absen`, serta beberapa data contoh. Impor file satu kali untuk instalasi baru.
-   Jika database sudah terpasang, jalankan [`migrasi-kelas-siswa.sql`](./migrasi-kelas-siswa.sql) satu kali bila migrasi kelas belum pernah diterapkan, lalu jalankan [`migrasi-status-kehadiran.sql`](./migrasi-status-kehadiran.sql) satu kali untuk menambahkan status absensi. Data absensi lama otomatis mendapat status `Hadir`.
+   
+   Untuk database yang sudah ada:
+   - Jalankan [`migrasi-kelas-siswa.sql`](./migrasi-kelas-siswa.sql) sekali untuk menambah informasi kelas.
+   - Jalankan [`migrasi-status-kehadiran.sql`](./migrasi-status-kehadiran.sql) sekali untuk menambahkan status kehadiran.
+   
+   Data absensi lama akan otomatis diberi status `Hadir`.
 
 4. Sesuaikan pengaturan koneksi di [`koneksi.php`](./koneksi.php) jika konfigurasi MySQL lokal Anda berbeda. Nilai bawaan:
 
@@ -55,7 +60,7 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
    | Password | kosong |
    | Database | `absensi` |
 
-5. Buka aplikasi melalui web server. Contoh URL jika menggunakan Laragon:
+5. Buka aplikasi melalui web server. Contoh URL untuk Laragon:
 
    ```text
    http://localhost/Sistem-absensi-siswa/
