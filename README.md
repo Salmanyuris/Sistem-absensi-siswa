@@ -1,6 +1,10 @@
 # Sistem Absensi Siswa
 
-Aplikasi web untuk mencatat kehadiran dan mengelola data siswa SMK Warna Dunia. Aplikasi dibuat dengan PHP dan MySQL, serta menggunakan Bootstrap untuk tampilan yang responsif.
+Sistem Absensi Siswa adalah aplikasi web untuk mencatat kehadiran, mengelola data siswa, dan membuat rekap kehadiran. Aplikasi dibangun dengan PHP, MySQL/MariaDB, dan Bootstrap 5.
+
+## Gambaran Umum
+
+Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta menyediakan dashboard ringkasan dan ekspor rekap dalam format CSV.
 
 ## Fitur
 
