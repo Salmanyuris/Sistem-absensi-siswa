@@ -8,16 +8,15 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 
 ## Fitur
 
-- Mencatat, melihat, mengubah, dan menghapus data absensi.
-- Mencatat status kehadiran Hadir, Izin, Sakit, atau Alpa pada setiap absensi.
-- Menelusuri daftar absensi dengan pagination agar riwayat panjang tetap ringan.
-- Melihat ringkasan harian dan tren absensi tujuh hari terakhir pada dashboard.
-- Merekap absensi berdasarkan rentang tanggal dan kelas, dengan jumlah catatan dan siswa tercatat.
-- Memfilter rekap menurut status dan mengunduhnya sebagai CSV.
-- Menambah, melihat detail dan riwayat kehadiran, mengubah, dan menghapus data siswa.
-- Menyimpan kelas pada data siswa untuk mendukung filter rekap absensi.
-- Mencari siswa berdasarkan NIS atau nama, memfilter jenis kelamin, mengurutkan, dan menelusuri data dengan pagination.
-- Menampilkan informasi saat koneksi database bermasalah.
+- Mengelola data absensi melalui alur tambah, lihat, ubah, dan hapus.
+- Mencatat status kehadiran: **Hadir**, **Izin**, **Sakit**, atau **Alpa**.
+- Menampilkan ringkasan harian dan tren kehadiran tujuh hari terakhir.
+- Memfilter dan merekap absensi berdasarkan rentang tanggal, kelas, serta status.
+- Mengunduh hasil rekap dalam format CSV.
+- Mengelola data siswa beserta kelas, riwayat kehadiran, dan informasi detail.
+- Mencari siswa berdasarkan NIS atau nama dengan filter jenis kelamin.
+- Mengurutkan dan membagi daftar siswa serta absensi ke dalam halaman.
+- Menampilkan pesan yang informatif ketika koneksi database bermasalah.
 
 ## Teknologi
 
