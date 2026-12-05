@@ -78,13 +78,34 @@ Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/`.
 
 ## Navigasi
 
-- **Absensi** (`index.php?page=home`): mencatat dan mengelola kehadiran siswa.
-- **Dashboard** (`index.php?page=dashboard`): menampilkan ringkasan dan tren kehadiran.
-- **Data siswa** (`index.php?page=data`): melihat dan mengelola informasi siswa.
-- **Rekap absensi** (`index.php?page=rekap`): menyaring catatan berdasarkan tanggal mulai, tanggal akhir, dan kelas.
-- **Ekspor rekap** (`export-rekap.php`): mengunduh hasil filter rekap dalam format CSV.
-- **Detail siswa** (`index.php?page=detail&id=<NIS>`): melihat identitas dan ringkasan catatan kehadiran.
-- **Tambah siswa** (`index.php?page=tambah`): memasukkan data siswa baru.
+| Halaman | URL | Fungsi |
+| --- | --- | --- |
+| Absensi | `index.php?page=home` | Mencatat dan mengelola kehadiran siswa |
+| Dashboard | `index.php?page=dashboard` | Menampilkan ringkasan dan tren kehadiran |
+| Data siswa | `index.php?page=data` | Melihat dan mengelola informasi siswa |
+| Rekap | `index.php?page=rekap` | Memfilter catatan berdasarkan tanggal, kelas, dan status |
+| Ekspor rekap | `export-rekap.php` | Mengunduh hasil filter rekap sebagai CSV |
+| Detail siswa | `index.php?page=detail&id=<NIS>` | Melihat identitas dan riwayat kehadiran |
+| Tambah siswa | `index.php?page=tambah` | Memasukkan data siswa baru |
+
+## Struktur Proyek
+
+```text
+app/
+  Controllers/  # Pengendali alur aplikasi
+  Models/       # Akses dan logika data
+  Views/        # Tampilan aplikasi
+assets/         # Bootstrap dan aset pendukung
+absensi.sql     # Skema database dan data awal
+index.php       # Titik masuk utama
+koneksi.php     # Konfigurasi koneksi database
+```
+
+## Pemecahan Masalah
+
+- **Koneksi database gagal:** Pastikan MySQL/MariaDB aktif dan nilai pada [`koneksi.php`](./koneksi.php) sesuai dengan konfigurasi lokal.
+- **Tabel atau kolom tidak ditemukan:** Jalankan [`absensi.sql`](./absensi.sql) untuk instalasi baru atau jalankan file migrasi yang sesuai untuk database lama.
+- **Halaman tidak dapat dibuka:** Pastikan folder proyek berada di document root Laragon/XAMPP atau jalankan server PHP dari folder proyek.
 
 ## Catatan
 
