@@ -1,6 +1,6 @@
 # Sistem Absensi Siswa
 
-Sistem Absensi Siswa adalah aplikasi web untuk mencatat kehadiran, mengelola data siswa, dan membuat rekap kehadiran. Aplikasi dibangun dengan PHP, MySQL/MariaDB, dan Bootstrap 5.
+Sistem Absensi Siswa adalah aplikasi web untuk mencatat kehadiran, mengelola data siswa, dan membuat rekap kehadiran. Aplikasi dibangun dengan PHP, MySQL/MariaDB, dan Tailwind CSS.
 
 ## Gambaran Umum
 
@@ -22,7 +22,7 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 
 - **Bahasa:** PHP dengan ekstensi MySQLi
 - **Database:** MySQL atau MariaDB
-- **Antarmuka:** Bootstrap 5
+- **Antarmuka:** Tailwind CSS (stylesheet lokal, tanpa CDN)
 - **Arsitektur:** MVC ringan dalam folder `app/`
 
 ## Persyaratan
@@ -31,6 +31,7 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 - MySQL atau MariaDB
 - Web server lokal, seperti Laragon atau XAMPP
 - PHP built-in server dapat digunakan sebagai alternatif
+- Node.js dan npm hanya diperlukan jika ingin membangun ulang stylesheet Tailwind
 
 ## Instalasi
 
@@ -66,6 +67,17 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
    http://localhost/Sistem-absensi-siswa/
    ```
 
+### Membangun ulang stylesheet
+
+Jika mengubah class Tailwind pada template, jalankan perintah berikut dari folder proyek:
+
+```bash
+npm install
+npm run build:css
+```
+
+Hasil CSS tersimpan di `assets/css/tailwind.css` dan sudah disertakan di repository; Node.js tidak diperlukan untuk menjalankan aplikasi.
+
 ### Menjalankan dengan PHP built-in server
 
 Dari folder proyek, jalankan:
@@ -95,7 +107,7 @@ app/
   Controllers/  # Pengendali alur aplikasi
   Models/       # Akses dan logika data
   Views/        # Tampilan aplikasi
-assets/         # Bootstrap dan aset pendukung
+assets/         # Stylesheet Tailwind hasil build dan aset pendukung
 absensi.sql     # Skema database dan data awal
 index.php       # Titik masuk utama
 koneksi.php     # Konfigurasi koneksi database
