@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+@view-transition {
+    navigation: auto;
+}
+
 @layer base {
     body {
         @apply m-0 bg-slate-50 font-sans text-slate-800 antialiased;
@@ -44,6 +48,39 @@
 
     .profile-chevron {
         transition: transform 180ms ease;
+    }
+
+    .auth-panel {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .auth-panel::before,
+    .auth-panel::after {
+        position: absolute;
+        z-index: -1;
+        content: "";
+        pointer-events: none;
+    }
+
+    .auth-panel::before {
+        top: 3rem;
+        right: .25rem;
+        width: 7rem;
+        height: 7rem;
+        border: 1px solid rgb(37 99 235 / 18%);
+        border-radius: 9999px;
+        box-shadow: 0 0 0 12px rgb(219 234 254 / 38%);
+    }
+
+    .auth-panel::after {
+        bottom: 4rem;
+        left: .25rem;
+        width: 2.75rem;
+        height: 2.75rem;
+        transform: rotate(18deg);
+        border-radius: .75rem;
+        background: rgb(191 219 254 / 55%);
     }
 
     .profile-menu.is-open .profile-chevron {
@@ -321,6 +358,44 @@
 }
 
 @media (min-width: 1024px) {
+    .auth-page-register .auth-visual-panel {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .auth-page-register .auth-panel {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .auth-visual-panel {
+        view-transition-name: auth-visual-panel;
+    }
+
+    .auth-panel {
+        view-transition-name: auth-form-panel;
+    }
+
+    ::view-transition-group(auth-visual-panel),
+    ::view-transition-group(auth-form-panel),
+    ::view-transition-old(auth-visual-panel),
+    ::view-transition-new(auth-visual-panel),
+    ::view-transition-old(auth-form-panel),
+    ::view-transition-new(auth-form-panel) {
+        animation-duration: 760ms;
+        animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+    }
+
+    .auth-page-register .auth-panel::before {
+        right: auto;
+        left: .25rem;
+    }
+
+    .auth-page-register .auth-panel::after {
+        right: .25rem;
+        left: auto;
+    }
+
     .auth-page-register .auth-panel {
         padding-top: 1rem;
         padding-bottom: 1rem;
@@ -395,5 +470,14 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+
+    ::view-transition-group(auth-visual-panel),
+    ::view-transition-group(auth-form-panel),
+    ::view-transition-old(auth-visual-panel),
+    ::view-transition-new(auth-visual-panel),
+    ::view-transition-old(auth-form-panel),
+    ::view-transition-new(auth-form-panel) {
+        animation-duration: 0.01ms !important;
     }
 }
