@@ -21,6 +21,7 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 - Mengizinkan guru mendaftar dengan persetujuan administrator, serta mengatur peran dan status akun.
 - Menyediakan reset sandi oleh administrator dengan sandi sementara yang wajib diganti saat login.
 - Membatasi percobaan login dan pendaftaran, mengamankan sesi, dan memvalidasi token CSRF pada aksi perubahan data.
+- Menampilkan logo sekolah pada sidebar, halaman login, dan halaman pendaftaran.
 
 ## Teknologi
 
@@ -124,7 +125,10 @@ app/
   Controllers/  # Pengendali alur aplikasi
   Models/       # Akses dan logika data
   Views/        # Tampilan aplikasi
-assets/         # Stylesheet Tailwind hasil build dan aset pendukung
+assets/
+  css/          # Stylesheet Tailwind hasil build
+  images/       # Logo sekolah PNG transparan dan gambar sumber
+  js/           # Interaksi antarmuka
 absensi.sql     # Skema database dan data awal
 index.php       # Titik masuk utama
 koneksi.php     # Konfigurasi koneksi database

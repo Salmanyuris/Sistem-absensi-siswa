@@ -12,20 +12,19 @@ $authFooterText = isset($authFooterText) ? $authFooterText : "Portal administras
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/logo-biru.png">
+    <link rel="icon" type="image/png" href="assets/images/logo-putih.png" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="assets/css/tailwind.css">
     <script src="assets/js/password-toggle.js" defer></script>
+    <script src="assets/js/auth-transition.js" defer></script>
 </head>
 <body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
-    <main class="mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 p-4 sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-8 lg:p-10">
+    <main class="auth-page mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 p-4 sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-8 lg:p-10">
         <section class="relative hidden min-h-[680px] overflow-hidden rounded-3xl bg-blue-800 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14" aria-label="Informasi aplikasi">
             <div class="absolute right-[-4rem] top-[-4rem] h-64 w-64 rounded-full border-[36px] border-blue-700/70" aria-hidden="true"></div>
             <div class="absolute bottom-28 right-14 h-28 w-28 rotate-12 rounded-3xl bg-blue-700" aria-hidden="true"></div>
             <div class="relative z-10 flex items-center gap-3">
-                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-blue-800 shadow-sm" aria-hidden="true">
-                    <svg class="h-7 w-7" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
-                        <path d="M24 14c-4-4-10-5-16-3v20c6-2 12-1 16 3M24 14c4-4 10-5 16-3v20c-6-2-12-1-16 3M24 15v19m-7-10 4 4 9-10" />
-                    </svg>
-                </span>
+                <img src="assets/images/logo-putih.png" alt="" width="58" height="46" class="h-[46px] w-[58px] flex-none object-contain" aria-hidden="true">
                 <span>
                     <strong class="block text-base font-semibold tracking-tight">RuangKelas</strong>
                     <small class="mt-0.5 block text-xs text-blue-100">Portal administrasi sekolah</small>
@@ -45,11 +44,7 @@ $authFooterText = isset($authFooterText) ? $authFooterText : "Portal administras
 
         <section class="mx-auto flex w-full max-w-md flex-col justify-center py-8 lg:max-w-[440px] lg:px-5">
             <a href="login.php" class="mb-6 flex items-center gap-3 text-slate-800 no-underline lg:hidden">
-                <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-800 text-white" aria-hidden="true">
-                    <svg class="h-6 w-6" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
-                        <path d="M24 14c-4-4-10-5-16-3v20c6-2 12-1 16 3M24 14c4-4 10-5 16-3v20c-6-2-12-1-16 3M24 15v19m-7-10 4 4 9-10" />
-                    </svg>
-                </span>
+                <img src="assets/images/logo-hitam.png" alt="" width="48" height="38" class="h-[38px] w-12 flex-none object-contain" aria-hidden="true">
                 <span><strong class="block text-sm font-semibold">RuangKelas</strong><small class="text-xs text-slate-500">Portal administrasi sekolah</small></span>
             </a>
             <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">

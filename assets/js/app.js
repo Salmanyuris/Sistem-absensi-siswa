@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var menuToggle = document.querySelector(".menu-toggle");
     var collapseToggle = document.querySelector(".sidebar-collapse-toggle");
     var backdrop = document.querySelector(".sidebar-backdrop");
+    var backdropTimeout;
 
     if (!sidebar || !menuToggle || !backdrop) {
         return;
@@ -34,10 +35,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function closeSidebar(restoreFocus) {
         sidebar.classList.remove("is-open");
-        backdrop.hidden = true;
+        backdrop.classList.remove("is-visible");
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Buka menu navigasi");
         document.body.classList.remove("sidebar-open");
+        window.clearTimeout(backdropTimeout);
+        backdropTimeout = window.setTimeout(function () {
+            if (!sidebar.classList.contains("is-open")) {
+                backdrop.hidden = true;
+            }
+        }, 240);
 
         if (restoreFocus) {
             menuToggle.focus();
@@ -45,8 +52,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function openSidebar() {
-        sidebar.classList.add("is-open");
+        window.clearTimeout(backdropTimeout);
         backdrop.hidden = false;
+        window.requestAnimationFrame(function () {
+            backdrop.classList.add("is-visible");
+        });
+        sidebar.classList.add("is-open");
         menuToggle.setAttribute("aria-expanded", "true");
         menuToggle.setAttribute("aria-label", "Tutup menu navigasi");
         document.body.classList.add("sidebar-open");

@@ -33,6 +33,8 @@ $csrfToken = csrf_token();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/logo-biru.png">
+    <link rel="icon" type="image/png" href="assets/images/logo-putih.png" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="assets/css/tailwind.css">
     <script src="assets/js/app.js" defer></script>
 </head>
@@ -42,13 +44,8 @@ $csrfToken = csrf_token();
         <aside class="sidebar" id="primary-sidebar">
             <div class="sidebar-head mb-9 flex min-w-0 items-center gap-2">
                 <a class="brand flex min-w-0 flex-1 items-center gap-3 px-1.5 text-white no-underline hover:text-white" href="index.php?page=home">
-                    <span class="brand-mark inline-flex h-[42px] w-[42px] flex-none items-center justify-center rounded-xl bg-blue-500 text-white shadow-lg shadow-blue-950/30">
-                        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                            <path d="M24 14c-4-4-10-5-16-3v20c6-2 12-1 16 3" />
-                            <path d="M24 14c4-4 10-5 16-3v20c-6-2-12-1-16 3" />
-                            <path d="M24 15v19" />
-                            <path d="m17 24 4 4 9-10" class="brand-mark-check" />
-                        </svg>
+                    <span class="brand-mark inline-flex h-[42px] w-[42px] flex-none items-center justify-center">
+                        <img src="assets/images/logo-putih.png" alt="" width="42" height="34" class="h-[34px] w-[42px] object-contain">
                     </span>
                     <span class="brand-copy min-w-0 whitespace-nowrap">
                         <strong class="block font-semibold tracking-tight">RuangKelas</strong>
@@ -120,25 +117,31 @@ $csrfToken = csrf_token();
         <button class="sidebar-backdrop" type="button" aria-label="Tutup menu navigasi" hidden></button>
 
         <main class="main-content">
-            <header class="topbar flex min-h-[88px] items-center justify-between border-b border-slate-200 bg-white px-4 py-4 sm:px-6 lg:px-9">
-                <div class="topbar-heading flex items-center gap-3">
+            <header class="topbar flex min-h-[72px] items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-3 sm:min-h-[88px] sm:px-6 sm:py-4 lg:px-9">
+                <div class="topbar-heading flex min-w-0 items-center gap-2 sm:gap-3">
                     <button class="menu-toggle hidden h-10 w-10 flex-none flex-col items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50" type="button" aria-controls="primary-sidebar" aria-expanded="false" aria-label="Buka menu navigasi">
                         <span></span>
                         <span></span>
                         <span></span>
                     </button>
-                    <div>
-                        <span class="eyebrow text-[9px] font-semibold tracking-[.16em] text-slate-400">MANAJEMEN SEKOLAH</span>
-                        <h1 class="mt-1 text-lg font-semibold tracking-tight text-slate-800"><?= htmlspecialchars($pageTitles[$page], ENT_QUOTES, 'UTF-8') ?></h1>
+                    <div class="min-w-0">
+                        <span class="eyebrow hidden text-[9px] font-semibold tracking-[.16em] text-slate-400 sm:block">MANAJEMEN SEKOLAH</span>
+                        <h1 class="mt-1 truncate text-base font-semibold tracking-tight text-slate-800 sm:text-lg"><?= htmlspecialchars($pageTitles[$page], ENT_QUOTES, 'UTF-8') ?></h1>
                     </div>
                 </div>
-                <div class="profile-chip flex items-center gap-2.5">
-                    <span class="profile-avatar inline-flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700"><?= htmlspecialchars($avatarLabel, ENT_QUOTES, "UTF-8") ?></span>
-                    <span><strong class="block text-[11px] font-semibold text-slate-700"><?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?></strong><small class="mt-0.5 block text-[10px] text-slate-400"><?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?></small></span>
-                    <a href="change-password.php" class="ml-1 inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-xs font-medium text-blue-700 no-underline hover:bg-blue-50">Ubah sandi</a>
-                    <form action="logout.php" method="post" class="ml-2">
+                <div class="profile-chip flex flex-none items-center gap-1.5 sm:gap-2.5">
+                    <span class="profile-avatar inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700 sm:h-9 sm:w-9" role="img" aria-label="Pengguna <?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?>, <?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?>"><?= htmlspecialchars($avatarLabel, ENT_QUOTES, "UTF-8") ?></span>
+                    <span class="hidden min-w-0 sm:block"><strong class="block truncate text-[11px] font-semibold text-slate-700"><?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?></strong><small class="mt-0.5 block text-[10px] text-slate-400"><?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?></small></span>
+                    <a href="change-password.php" aria-label="Ubah kata sandi" title="Ubah kata sandi" class="ml-0 inline-flex h-9 w-9 items-center justify-center rounded-lg text-blue-700 no-underline hover:bg-blue-50 sm:ml-1 sm:w-auto sm:px-2 sm:text-xs sm:font-medium">
+                        <span class="hidden sm:inline">Ubah sandi</span>
+                        <svg class="h-4 w-4 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5a4 4 0 1 0 3 3.9L21 7v-3h-3l-2 2.5"/><path d="m4 20 7.5-7.5"/></svg>
+                    </a>
+                    <form action="logout.php" method="post" class="ml-0 sm:ml-2">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
-                        <button type="submit" class="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700">Keluar</button>
+                        <button type="submit" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 sm:w-auto sm:px-3 sm:text-xs sm:font-medium">
+                            <span class="hidden sm:inline">Keluar</span>
+                            <svg class="h-4 w-4 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+                        </button>
                     </form>
                 </div>
             </header>
