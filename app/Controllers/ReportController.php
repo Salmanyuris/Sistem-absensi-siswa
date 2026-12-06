@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . "/../Models/AttendanceReport.php";
 require_once __DIR__ . "/../../app-helpers.php";
+auth_require_authenticated();
+require_once __DIR__ . "/../Models/AttendanceReport.php";
 require_once __DIR__ . "/../../koneksi.php";
 
 class ReportController

@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . "/app-helpers.php";
+auth_require_authenticated();
+
 $pageTitles = array(
     'dashboard' => 'Dashboard',
     'home' => 'Absensi',
@@ -6,9 +9,19 @@ $pageTitles = array(
     'detail' => 'Detail siswa',
     'tambah' => 'Tambah siswa',
     'rekap' => 'Rekap absensi',
+    'access' => 'Manajemen akses',
 );
-$requestedPage = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'home';
-$page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
+$requestedPage = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'dashboard';
+$page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'dashboard';
+if ($page === 'access') {
+    require_once __DIR__ . "/app/Controllers/AccessController.php";
+    $accessController = new AccessController();
+    $accessController->handlePost();
+}
+$currentUser = auth_current_user();
+$roleLabel = $currentUser["role"] === "admin" ? "Administrator" : "Guru";
+$avatarLabel = preg_match('/^./us', $currentUser["display_name"], $avatarMatch) ? $avatarMatch[0] : "U";
+$csrfToken = csrf_token();
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -83,6 +96,17 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
                         </svg>
                     </span><span class="nav-label">Rekap absensi</span>
                 </a>
+                <?php if ($currentUser["role"] === "admin") { ?>
+                    <a class="<?= $page === 'access' ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= $page === 'access' ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=access" aria-label="Manajemen akses" data-tooltip="Manajemen akses" <?= $page === 'access' ? 'aria-current="page"' : '' ?>>
+                        <span class="nav-icon inline-flex h-6 w-6 flex-none items-center justify-center text-slate-400 transition-colors" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20" />
+                                <circle cx="10" cy="8" r="3.5" />
+                                <path d="M17 8v6m-3-3h6" />
+                            </svg>
+                        </span><span class="nav-label">Manajemen akses</span>
+                    </a>
+                <?php } ?>
             </nav>
 
             <div class="sidebar-note mt-auto flex items-center gap-3 border-t border-white/10 px-2 pt-4">
@@ -109,8 +133,13 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
                     </div>
                 </div>
                 <div class="profile-chip flex items-center gap-2.5">
-                    <span class="profile-avatar inline-flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700">A</span>
-                    <span><strong class="block text-[11px] font-semibold text-slate-700">Administrator</strong><small class="mt-0.5 block text-[10px] text-slate-400">Panel sekolah</small></span>
+                    <span class="profile-avatar inline-flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700"><?= htmlspecialchars($avatarLabel, ENT_QUOTES, "UTF-8") ?></span>
+                    <span><strong class="block text-[11px] font-semibold text-slate-700"><?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?></strong><small class="mt-0.5 block text-[10px] text-slate-400"><?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?></small></span>
+                    <a href="change-password.php" class="ml-1 inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-xs font-medium text-blue-700 no-underline hover:bg-blue-50">Ubah sandi</a>
+                    <form action="logout.php" method="post" class="ml-2">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
+                        <button type="submit" class="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700">Keluar</button>
+                    </form>
                 </div>
             </header>
 
@@ -131,6 +160,9 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
                         break;
                     case 'rekap':
                         include "rekap.php";
+                        break;
+                    case 'access':
+                        $accessController->index();
                         break;
                     case 'home':
                     default:

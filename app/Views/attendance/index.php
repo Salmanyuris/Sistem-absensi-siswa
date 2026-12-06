@@ -16,6 +16,7 @@
             </div>
         </div>
         <form action="proses-tambah-absensi.php" method="post" class="space-y-4">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
             <div>
                 <label class="form-label mb-1.5 block text-xs font-medium text-slate-700" for="nis">NIS</label>
                 <input id="nis" type="text" class="form-control w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" name="nis" placeholder="Contoh: 10234" required>
@@ -84,6 +85,7 @@
                             <td class="actions whitespace-nowrap px-3 py-3.5">
                                 <a href="form-edit-absensi.php?nis=<?= urlencode($attendance['nis']) ?>&amp;tanggal=<?= urlencode($attendance['tanggal']) ?>" class="btn btn-sm btn-soft-primary inline-flex items-center rounded-md border border-blue-100 bg-blue-50 px-2.5 py-1.5 text-[11px] font-medium text-blue-700 no-underline transition hover:bg-blue-100">Edit</a>
                                 <form action="hapus-absensi.php" method="post" class="inline-flex" onsubmit="return confirm('Hapus data absensi ini?')">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
                                     <input type="hidden" name="nis" value="<?= htmlspecialchars($attendance['nis'], ENT_QUOTES, 'UTF-8') ?>">
                                     <input type="hidden" name="tanggal" value="<?= htmlspecialchars($attendance['tanggal'], ENT_QUOTES, 'UTF-8') ?>">
                                     <button type="submit" class="btn btn-sm btn-soft-danger ml-1 inline-flex items-center rounded-md border border-rose-100 bg-rose-50 px-2.5 py-1.5 text-[11px] font-medium text-rose-700 transition hover:bg-rose-100" name="hapus" value="hapus">Hapus</button>

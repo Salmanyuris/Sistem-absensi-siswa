@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . "/../Models/Attendance.php";
 require_once __DIR__ . "/../../app-helpers.php";
+auth_require_authenticated();
+require_once __DIR__ . "/../Models/Attendance.php";
 require_once __DIR__ . "/../../koneksi.php";
 
 class AttendanceController
@@ -171,6 +172,7 @@ class AttendanceController
         if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST[$submitField])) {
             show_page_error(405, "Permintaan tidak valid", $message, "index.php?page=home");
         }
+        require_csrf_token($_POST);
     }
 
     private function readAttendanceInput($source)

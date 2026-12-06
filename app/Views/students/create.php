@@ -4,6 +4,7 @@
         <p class="edit-subtitle mt-1 text-sm text-slate-500">Masukkan informasi dasar siswa baru.</p>
     </div>
     <form action="proses-tambah.php" method="post" class="space-y-4">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
         <div>
             <label class="form-label mb-1.5 block text-xs font-medium text-slate-700" for="nis">NIS</label>
             <input id="nis" type="text" class="form-control w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" name="nis" placeholder="Masukkan NIS" required>

@@ -17,6 +17,10 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 - Mencari siswa berdasarkan NIS atau nama dengan filter jenis kelamin.
 - Mengurutkan dan membagi daftar siswa serta absensi ke dalam halaman.
 - Menampilkan pesan yang informatif ketika koneksi database bermasalah.
+- Melindungi dashboard dan fitur pengelolaan dengan login administrator.
+- Mengizinkan guru mendaftar dengan persetujuan administrator, serta mengatur peran dan status akun.
+- Menyediakan reset sandi oleh administrator dengan sandi sementara yang wajib diganti saat login.
+- Membatasi percobaan login dan pendaftaran, mengamankan sesi, dan memvalidasi token CSRF pada aksi perubahan data.
 
 ## Teknologi
 
@@ -52,7 +56,11 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
    
    Data absensi lama akan otomatis diberi status `Hadir`.
 
-4. Sesuaikan pengaturan koneksi di [`koneksi.php`](./koneksi.php) jika konfigurasi MySQL lokal Anda berbeda. Nilai bawaan:
+4. Pada database baru maupun yang sudah ada, jalankan [`migrasi-login.sql`](./migrasi-login.sql) sekali untuk membuat tabel administrator dan pembatasan percobaan login.
+
+5. Jalankan [`migrasi-manajemen-akses.sql`](./migrasi-manajemen-akses.sql) sekali untuk menambahkan profil, peran, status persetujuan, dan penggantian sandi wajib pada akun. Migrasi ini mempertahankan akun administrator yang sudah ada.
+
+6. Sesuaikan pengaturan koneksi di [`koneksi.php`](./koneksi.php) jika konfigurasi MySQL lokal Anda berbeda. Nilai bawaan:
 
    | Pengaturan | Nilai |
    | --- | --- |
@@ -61,11 +69,15 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
    | Password | kosong |
    | Database | `absensi` |
 
-5. Buka aplikasi melalui web server. Contoh URL untuk Laragon:
+7. Buka aplikasi melalui web server. Contoh URL untuk Laragon:
 
    ```text
    http://localhost/Sistem-absensi-siswa/
    ```
+
+8. Buka `setup-admin.php` dari komputer yang menjalankan web server. Buat nama, nama pengguna, dan kata sandi administrator pertama. Halaman setup hanya tersedia dari localhost dan terkunci setelah akun dibuat. Setelah administrator aktif, guru lain dapat mendaftar melalui `register.php`; aksesnya menunggu persetujuan di halaman Manajemen akses.
+
+   Tidak ada akun atau kata sandi bawaan. Kata sandi disimpan menggunakan `password_hash`; gunakan HTTPS saat aplikasi diakses melalui jaringan.
 
 ### Membangun ulang stylesheet
 
@@ -92,6 +104,11 @@ Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/`.
 
 | Halaman | URL | Fungsi |
 | --- | --- | --- |
+| Login | `login.php` | Masuk sebagai administrator atau guru |
+| Setup administrator | `setup-admin.php` | Membuat akun pertama sekali dari localhost |
+| Pendaftaran guru | `register.php` | Mengirim pendaftaran yang menunggu persetujuan admin |
+| Ubah kata sandi | `change-password.php` | Mengganti kata sandi akun yang sedang masuk |
+| Manajemen akses | `index.php?page=access` | Menyetujui guru, mengatur peran, status, dan reset sandi |
 | Absensi | `index.php?page=home` | Mencatat dan mengelola kehadiran siswa |
 | Dashboard | `index.php?page=dashboard` | Menampilkan ringkasan dan tren kehadiran |
 | Data siswa | `index.php?page=data` | Melihat dan mengelola informasi siswa |
@@ -116,11 +133,13 @@ koneksi.php     # Konfigurasi koneksi database
 ## Pemecahan Masalah
 
 - **Koneksi database gagal:** Pastikan MySQL/MariaDB aktif dan nilai pada [`koneksi.php`](./koneksi.php) sesuai dengan konfigurasi lokal.
+- **Login atau manajemen akun belum disiapkan:** Jalankan [`migrasi-login.sql`](./migrasi-login.sql) dan [`migrasi-manajemen-akses.sql`](./migrasi-manajemen-akses.sql), lalu buat akun administrator dari komputer server melalui `setup-admin.php`.
+- **Guru lupa kata sandi:** Minta administrator meresetnya melalui Manajemen akses. Bagikan sandi sementara secara pribadi; pengguna wajib menggantinya saat masuk.
 - **Tabel atau kolom tidak ditemukan:** Jalankan [`absensi.sql`](./absensi.sql) untuk instalasi baru atau jalankan file migrasi yang sesuai untuk database lama.
 - **Halaman tidak dapat dibuka:** Pastikan folder proyek berada di document root Laragon/XAMPP atau jalankan server PHP dari folder proyek.
 
 ## Catatan
 
 - Konfigurasi bawaan menggunakan akun database lokal tanpa password. Gunakan kredensial yang aman untuk lingkungan selain pengembangan lokal.
-- Aplikasi belum menyediakan autentikasi pengguna.
+- Sesi pengguna berakhir setelah 30 menit tidak aktif. Lima percobaan login yang gagal menahan percobaan berikutnya selama 15 menit.
 - Seluruh alur data siswa, absensi, dashboard, dan rekap menggunakan struktur MVC ringan di folder `app/` (`Models`, `Controllers`, dan `Views`). Berkas PHP di root dipertahankan sebagai adapter untuk menjaga URL lama.

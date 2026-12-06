@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . "/../Models/Dashboard.php";
 require_once __DIR__ . "/../../app-helpers.php";
+auth_require_authenticated();
+require_once __DIR__ . "/../Models/Dashboard.php";
 require_once __DIR__ . "/../../koneksi.php";
 
 class DashboardController
@@ -13,6 +14,7 @@ class DashboardController
         }
 
         $today = date("Y-m-d");
+        $currentUser = auth_current_user();
         $weekStart = date("Y-m-d", strtotime("-6 days"));
         try {
             $model = new Dashboard($GLOBALS["koneksi"]);

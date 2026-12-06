@@ -78,7 +78,11 @@
                         <td class="actions whitespace-nowrap px-3 py-3.5">
                             <a href="index.php?page=detail&amp;id=<?= urlencode($student["nis"]) ?>" class="btn btn-light inline-flex items-center rounded-md border border-slate-200 px-2.5 py-1.5 text-[11px] font-medium text-slate-600 no-underline transition hover:bg-slate-50">Detail</a>
                             <a href="form-edit.php?id=<?= urlencode($student["nis"]) ?>" class="btn btn-soft-primary ml-1 inline-flex items-center rounded-md border border-blue-100 bg-blue-50 px-2.5 py-1.5 text-[11px] font-medium text-blue-700 no-underline transition hover:bg-blue-100">Edit</a>
-                            <a href="hapus.php?id=<?= urlencode($student["nis"]) ?>" class="btn btn-soft-danger ml-1 inline-flex items-center rounded-md border border-rose-100 bg-rose-50 px-2.5 py-1.5 text-[11px] font-medium text-rose-700 no-underline transition hover:bg-rose-100" onclick="return confirm('Hapus data siswa ini?')">Hapus</a>
+                            <form action="hapus.php" method="post" class="ml-1 inline-flex" onsubmit="return confirm('Hapus data siswa ini?')">
+                                <input type="hidden" name="id" value="<?= htmlspecialchars($student["nis"], ENT_QUOTES, "UTF-8") ?>">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
+                                <button type="submit" name="hapus" value="hapus" class="btn btn-soft-danger inline-flex items-center rounded-md border border-rose-100 bg-rose-50 px-2.5 py-1.5 text-[11px] font-medium text-rose-700 transition hover:bg-rose-100">Hapus</button>
+                            </form>
                         </td>
                     </tr>
                 <?php } ?>

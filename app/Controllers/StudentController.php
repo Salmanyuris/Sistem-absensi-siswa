@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . "/../Models/Student.php";
 require_once __DIR__ . "/../../app-helpers.php";
+auth_require_authenticated();
+require_once __DIR__ . "/../Models/Student.php";
 require_once __DIR__ . "/../../koneksi.php";
 
 class StudentController
@@ -192,7 +193,11 @@ class StudentController
 
     public function delete()
     {
-        $nis = request_string($_GET, "id");
+        if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["hapus"])) {
+            show_page_error(405, "Permintaan tidak valid", "Penghapusan siswa harus dikirim melalui formulir konfirmasi.", "index.php?page=data");
+        }
+        require_csrf_token($_POST);
+        $nis = request_string($_POST, "id");
         if (!is_valid_nis($nis)) {
             show_page_error(400, "NIS tidak valid", "Data siswa tidak dapat dihapus karena NIS tidak valid.", "index.php?page=data");
         }
@@ -237,5 +242,6 @@ class StudentController
         if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["simpan"])) {
             show_page_error(405, "Permintaan tidak valid", $message, "index.php?page=data");
         }
+        require_csrf_token($_POST);
     }
 }

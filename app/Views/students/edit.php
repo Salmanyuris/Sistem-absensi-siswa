@@ -15,6 +15,7 @@
             <h1 class="text-xl font-semibold tracking-tight text-slate-800">Edit data siswa</h1>
             <p class="edit-subtitle mt-2 text-sm text-slate-500">Perbarui informasi siswa, lalu simpan perubahan.</p>
             <form action="proses-edit.php" method="post" class="mt-6 space-y-4">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
                 <input type="hidden" name="nis_awal" value="<?= htmlspecialchars($student["nis"], ENT_QUOTES, "UTF-8") ?>">
                 <div>
                     <label class="form-label mb-1.5 block text-xs font-medium text-slate-700" for="nis">NIS</label>

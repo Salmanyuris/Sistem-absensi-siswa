@@ -15,6 +15,7 @@
             <h1 class="text-xl font-semibold tracking-tight text-slate-800">Edit data absensi</h1>
             <p class="edit-subtitle mt-2 text-sm text-slate-500" id="edit-subtitle">Perbarui detail kehadiran siswa, lalu simpan perubahan.</p>
             <form action="proses-edit-absensi.php" method="post" class="mt-6 space-y-4" aria-labelledby="edit-subtitle">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="nis_awal" value="<?= htmlspecialchars($attendance['nis'], ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="tanggal_awal" value="<?= htmlspecialchars($attendance['tanggal'], ENT_QUOTES, 'UTF-8') ?>">
                 <div>
