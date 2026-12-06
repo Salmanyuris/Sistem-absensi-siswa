@@ -33,6 +33,29 @@
         transition: width 320ms cubic-bezier(.2, .75, .25, 1), transform 320ms cubic-bezier(.2, .75, .25, 1);
     }
 
+    .brand-mark svg,
+    .sidebar-collapse-toggle svg,
+    .nav-icon svg {
+        @apply h-5 w-5 shrink-0 fill-none stroke-current;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.75;
+    }
+
+    .brand-mark svg {
+        @apply h-7 w-7;
+        stroke-width: 2.2;
+    }
+
+    .brand-mark .brand-mark-check {
+        stroke: #c9f3ff;
+        stroke-width: 2.8;
+    }
+
+    .menu-toggle span {
+        @apply h-0.5 w-4 rounded-full bg-current;
+    }
+
     .main-content {
         margin-left: var(--sidebar-width);
         min-height: 100vh;
@@ -53,6 +76,7 @@
 
     .app-shell.sidebar-collapsed .sidebar {
         @apply px-3;
+        width: var(--sidebar-width);
     }
 
     .app-shell.sidebar-collapsed .sidebar-head {

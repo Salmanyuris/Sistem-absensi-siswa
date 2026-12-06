@@ -22,15 +22,16 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/tailwind.css">
     <script src="assets/js/app.js" defer></script>
 </head>
 
 <body>
     <div class="app-shell">
         <aside class="sidebar" id="primary-sidebar">
-            <div class="sidebar-head">
-                <a class="brand" href="index.php?page=home">
-                    <span class="brand-mark">
+            <div class="sidebar-head mb-9 flex min-w-0 items-center gap-2">
+                <a class="brand flex min-w-0 flex-1 items-center gap-3 px-1.5 text-white no-underline hover:text-white" href="index.php?page=home">
+                    <span class="brand-mark inline-flex h-[42px] w-[42px] flex-none items-center justify-center rounded-xl bg-blue-500 text-white shadow-lg shadow-blue-950/30">
                         <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
                             <path d="M24 14c-4-4-10-5-16-3v20c6-2 12-1 16 3" />
                             <path d="M24 14c4-4 10-5 16-3v20c-6-2-12-1-16 3" />
@@ -38,37 +39,37 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
                             <path d="m17 24 4 4 9-10" class="brand-mark-check" />
                         </svg>
                     </span>
-                    <span class="brand-copy">
-                        <strong>RuangKelas</strong>
-                        <small>Portal sekolah</small>
+                    <span class="brand-copy min-w-0 whitespace-nowrap">
+                        <strong class="block font-semibold tracking-tight">RuangKelas</strong>
+                        <small class="mt-1 block text-[11px] text-slate-400">Portal sekolah</small>
                     </span>
                 </a>
-                <button class="sidebar-collapse-toggle" type="button" aria-controls="primary-sidebar" aria-expanded="true" aria-label="Ciutkan sidebar" title="Ciutkan sidebar">
+                <button class="sidebar-collapse-toggle inline-flex h-9 w-8 flex-none items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white focus-visible:outline-white" type="button" aria-controls="primary-sidebar" aria-expanded="true" aria-label="Ciutkan sidebar" title="Ciutkan sidebar">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="m14.5 5-7 7 7 7" />
                     </svg>
                 </button>
             </div>
 
-            <p class="nav-caption">MENU UTAMA</p>
-            <nav class="side-nav" id="primary-navigation" aria-label="Navigasi utama">
-                <a class="<?= $page === 'dashboard' ? 'active' : '' ?>" href="index.php?page=dashboard" aria-label="Dashboard" data-tooltip="Dashboard">
-                    <span class="nav-icon" aria-hidden="true">
+            <p class="nav-caption mb-3 px-2 text-[10px] font-semibold tracking-[.16em] text-slate-400">MENU</p>
+            <nav class="side-nav grid gap-1.5" id="primary-navigation" aria-label="Navigasi utama">
+                <a class="<?= $page === 'dashboard' ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= $page === 'dashboard' ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=dashboard" aria-label="Dashboard" data-tooltip="Dashboard" <?= $page === 'dashboard' ? 'aria-current="page"' : '' ?>>
+                    <span class="nav-icon inline-flex h-6 w-6 flex-none items-center justify-center text-slate-400 transition-colors group-hover:text-white" aria-hidden="true">
                         <svg viewBox="0 0 24 24" focusable="false">
                             <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
                         </svg>
                     </span><span class="nav-label">Dashboard</span>
                 </a>
-                <a class="<?= $page === 'home' ? 'active' : '' ?>" href="index.php?page=home" aria-label="Absensi" data-tooltip="Absensi">
-                    <span class="nav-icon" aria-hidden="true">
+                <a class="<?= $page === 'home' ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= $page === 'home' ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=home" aria-label="Absensi" data-tooltip="Absensi" <?= $page === 'home' ? 'aria-current="page"' : '' ?>>
+                    <span class="nav-icon inline-flex h-6 w-6 flex-none items-center justify-center text-slate-400 transition-colors" aria-hidden="true">
                         <svg viewBox="0 0 24 24" focusable="false">
                             <path d="M7 3v3m10-3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z" />
                             <path d="m9 15 2 2 4-4" />
                         </svg>
                     </span><span class="nav-label">Absensi</span>
                 </a>
-                <a class="<?= in_array($page, array('data', 'detail'), true) ? 'active' : '' ?>" href="index.php?page=data" aria-label="Data siswa" data-tooltip="Data siswa">
-                    <span class="nav-icon" aria-hidden="true">
+                <a class="<?= in_array($page, array('data', 'detail'), true) ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= in_array($page, array('data', 'detail'), true) ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=data" aria-label="Data siswa" data-tooltip="Data siswa" <?= in_array($page, array('data', 'detail'), true) ? 'aria-current="page"' : '' ?>>
+                    <span class="nav-icon inline-flex h-6 w-6 flex-none items-center justify-center text-slate-400 transition-colors" aria-hidden="true">
                         <svg viewBox="0 0 24 24" focusable="false">
                             <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20" />
                             <circle cx="10" cy="8" r="3.5" />
@@ -76,8 +77,8 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
                         </svg>
                     </span><span class="nav-label">Data siswa</span>
                 </a>
-                <a class="<?= $page === 'rekap' ? 'active' : '' ?>" href="index.php?page=rekap" aria-label="Rekap absensi" data-tooltip="Rekap absensi">
-                    <span class="nav-icon" aria-hidden="true">
+                <a class="<?= $page === 'rekap' ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= $page === 'rekap' ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=rekap" aria-label="Rekap absensi" data-tooltip="Rekap absensi" <?= $page === 'rekap' ? 'aria-current="page"' : '' ?>>
+                    <span class="nav-icon inline-flex h-6 w-6 flex-none items-center justify-center text-slate-400 transition-colors" aria-hidden="true">
                         <svg viewBox="0 0 24 24" focusable="false">
                             <path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
                             <path d="M14 3v5h5M8 17v-3m4 3v-5m4 5v-7" />
@@ -86,36 +87,36 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
                 </a>
             </nav>
 
-            <div class="sidebar-note">
-                <span class="note-dot"></span>
-                <div>
-                    <strong>SMK Warna Dunia</strong>
-                    <small>Sistem informasi sekolah</small>
+            <div class="sidebar-note mt-auto flex items-center gap-3 border-t border-white/10 px-2 pt-4">
+                <span class="note-dot h-2 w-2 flex-none rounded-full bg-emerald-400 ring-4 ring-emerald-400/10"></span>
+                <div class="min-w-0">
+                    <strong class="block truncate text-[11px] font-semibold">SMK Warna Dunia</strong>
+                    <small class="mt-1 block text-[10px] text-slate-400">Sistem informasi sekolah</small>
                 </div>
             </div>
         </aside>
         <button class="sidebar-backdrop" type="button" aria-label="Tutup menu navigasi" hidden></button>
 
         <main class="main-content">
-            <header class="topbar">
-                <div class="topbar-heading">
-                    <button class="menu-toggle" type="button" aria-controls="primary-sidebar" aria-expanded="false" aria-label="Buka menu navigasi">
+            <header class="topbar flex min-h-[88px] items-center justify-between border-b border-slate-200 bg-white px-4 py-4 sm:px-6 lg:px-9">
+                <div class="topbar-heading flex items-center gap-3">
+                    <button class="menu-toggle hidden h-10 w-10 flex-none flex-col items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50" type="button" aria-controls="primary-sidebar" aria-expanded="false" aria-label="Buka menu navigasi">
                         <span></span>
                         <span></span>
                         <span></span>
                     </button>
                     <div>
-                        <span class="eyebrow">MANAJEMEN SEKOLAH</span>
-                        <h1><?= htmlspecialchars($pageTitles[$page], ENT_QUOTES, 'UTF-8') ?></h1>
+                        <span class="eyebrow text-[9px] font-semibold tracking-[.16em] text-slate-400">MANAJEMEN SEKOLAH</span>
+                        <h1 class="mt-1 text-lg font-semibold tracking-tight text-slate-800"><?= htmlspecialchars($pageTitles[$page], ENT_QUOTES, 'UTF-8') ?></h1>
                     </div>
                 </div>
-                <div class="profile-chip">
-                    <span class="profile-avatar">A</span>
-                    <span><strong>Administrator</strong><small>Panel sekolah</small></span>
+                <div class="profile-chip flex items-center gap-2.5">
+                    <span class="profile-avatar inline-flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700">A</span>
+                    <span><strong class="block text-[11px] font-semibold text-slate-700">Administrator</strong><small class="mt-0.5 block text-[10px] text-slate-400">Panel sekolah</small></span>
                 </div>
             </header>
 
-            <section class="content-area">
+            <section class="content-area mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-9 lg:py-8">
                 <?php
                 switch ($page) {
                     case 'dashboard':
@@ -141,7 +142,7 @@ $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'home';
                 ?>
             </section>
 
-            <footer class="app-footer">© <?= date('Y') ?> SMK Warna Dunia <span>•</span> Sistem Absensi</footer>
+            <footer class="app-footer mx-auto w-full max-w-[1440px] px-4 pb-6 text-center text-[11px] text-slate-400 sm:px-6 lg:px-9">© <?= date('Y') ?> SMK Warna Dunia <span class="px-1">·</span> Sistem Absensi</footer>
         </main>
     </div>
 </body>
