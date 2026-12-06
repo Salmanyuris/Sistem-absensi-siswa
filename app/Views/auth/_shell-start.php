@@ -1,6 +1,7 @@
 <?php
 $authPageTitle = isset($authPageTitle) ? $authPageTitle : "Akun";
 $authFooterText = isset($authFooterText) ? $authFooterText : "Portal administrasi sekolah · SMK Warna Dunia";
+$authCompactDesktop = isset($authCompactDesktop) && $authCompactDesktop === true;
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -20,7 +21,7 @@ $authFooterText = isset($authFooterText) ? $authFooterText : "Portal administras
     <script src="assets/js/auth-transition.js" defer></script>
 </head>
 <body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
-    <main class="auth-page mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 px-3 py-1 sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-8 lg:p-10">
+    <main class="auth-page <?= $authCompactDesktop ? "auth-page-register" : "" ?> mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 px-3 py-1 sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-8 lg:p-10">
         <section class="relative hidden min-h-[680px] overflow-hidden rounded-3xl bg-blue-800 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14" aria-label="Informasi aplikasi">
             <div class="absolute right-[-4rem] top-[-4rem] h-64 w-64 rounded-full border-[36px] border-blue-700/70" aria-hidden="true"></div>
             <div class="absolute bottom-28 right-14 h-28 w-28 rotate-12 rounded-3xl bg-blue-700" aria-hidden="true"></div>

@@ -1,6 +1,7 @@
 <?php
 $authPageTitle = "Daftar sebagai guru";
 $authFooterText = "Akun guru aktif setelah disetujui administrator.";
+$authCompactDesktop = true;
 include __DIR__ . "/_shell-start.php";
 ?>
 <div class="auth-heading mb-3 sm:mb-5">
