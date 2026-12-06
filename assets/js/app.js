@@ -4,7 +4,76 @@ document.addEventListener("DOMContentLoaded", function () {
     var menuToggle = document.querySelector(".menu-toggle");
     var collapseToggle = document.querySelector(".sidebar-collapse-toggle");
     var backdrop = document.querySelector(".sidebar-backdrop");
+    var profileMenu = document.querySelector(".profile-menu");
+    var profileTrigger = document.querySelector(".profile-trigger");
+    var profilePanel = document.querySelector(".profile-menu-panel");
     var backdropTimeout;
+    var profileAnimationVersion = 0;
+    var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function setProfileMenuOpen(isOpen, restoreFocus) {
+        if (!profileMenu || !profileTrigger || !profilePanel) {
+            return;
+        }
+
+        var animationVersion = ++profileAnimationVersion;
+        profileMenu.classList.toggle("is-open", isOpen);
+        profileTrigger.setAttribute("aria-expanded", String(isOpen));
+
+        if (isOpen) {
+            profilePanel.hidden = false;
+            if (window.anime && !prefersReducedMotion) {
+                window.anime.remove(profilePanel);
+                window.anime({
+                    targets: profilePanel,
+                    opacity: [0, 1],
+                    translateY: [-8, 0],
+                    scale: [0.98, 1],
+                    duration: 220,
+                    easing: "easeOutCubic"
+                });
+            }
+        } else if (profilePanel.hidden || !window.anime || prefersReducedMotion) {
+            profilePanel.hidden = true;
+        } else {
+            window.anime.remove(profilePanel);
+            window.anime({
+                targets: profilePanel,
+                opacity: [1, 0],
+                translateY: [0, -6],
+                scale: [1, 0.985],
+                duration: 140,
+                easing: "easeInQuad",
+                complete: function () {
+                    if (animationVersion === profileAnimationVersion) {
+                        profilePanel.hidden = true;
+                    }
+                }
+            });
+        }
+
+        if (restoreFocus) {
+            profileTrigger.focus();
+        }
+    }
+
+    if (profileMenu && profileTrigger && profilePanel) {
+        profileTrigger.addEventListener("click", function () {
+            setProfileMenuOpen(!profileMenu.classList.contains("is-open"), false);
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!profileMenu.contains(event.target) && profileMenu.classList.contains("is-open")) {
+                setProfileMenuOpen(false, false);
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && profileMenu.classList.contains("is-open")) {
+                setProfileMenuOpen(false, true);
+            }
+        });
+    }
 
     if (!sidebar || !menuToggle || !backdrop) {
         return;

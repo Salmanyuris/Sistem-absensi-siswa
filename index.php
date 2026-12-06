@@ -36,6 +36,7 @@ $csrfToken = csrf_token();
     <link rel="icon" type="image/png" href="assets/images/logo-biru.png">
     <link rel="icon" type="image/png" href="assets/images/logo-putih.png" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="assets/css/tailwind.css">
+    <script src="assets/js/anime.min.js" defer></script>
     <script src="assets/js/app.js" defer></script>
 </head>
 
@@ -129,20 +130,37 @@ $csrfToken = csrf_token();
                         <h1 class="mt-1 truncate text-base font-semibold tracking-tight text-slate-800 sm:text-lg"><?= htmlspecialchars($pageTitles[$page], ENT_QUOTES, 'UTF-8') ?></h1>
                     </div>
                 </div>
-                <div class="profile-chip flex flex-none items-center gap-1.5 sm:gap-2.5">
-                    <span class="profile-avatar inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700 sm:h-9 sm:w-9" role="img" aria-label="Pengguna <?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?>, <?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?>"><?= htmlspecialchars($avatarLabel, ENT_QUOTES, "UTF-8") ?></span>
-                    <span class="hidden min-w-0 sm:block"><strong class="block truncate text-[11px] font-semibold text-slate-700"><?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?></strong><small class="mt-0.5 block text-[10px] text-slate-400"><?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?></small></span>
-                    <a href="change-password.php" aria-label="Ubah kata sandi" title="Ubah kata sandi" class="ml-0 inline-flex h-9 w-9 items-center justify-center rounded-lg text-blue-700 no-underline hover:bg-blue-50 sm:ml-1 sm:w-auto sm:px-2 sm:text-xs sm:font-medium">
-                        <span class="hidden sm:inline">Ubah sandi</span>
-                        <svg class="h-4 w-4 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5a4 4 0 1 0 3 3.9L21 7v-3h-3l-2 2.5"/><path d="m4 20 7.5-7.5"/></svg>
-                    </a>
-                    <form action="logout.php" method="post" class="ml-0 sm:ml-2">
-                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
-                        <button type="submit" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 sm:w-auto sm:px-3 sm:text-xs sm:font-medium">
-                            <span class="hidden sm:inline">Keluar</span>
-                            <svg class="h-4 w-4 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
-                        </button>
-                    </form>
+                <div class="profile-menu relative flex-none">
+                    <button class="profile-trigger inline-flex min-h-10 items-center gap-2 rounded-xl border border-transparent px-1.5 py-1 text-left transition hover:border-slate-200 hover:bg-slate-50" type="button" aria-label="Buka menu profil" aria-controls="profile-menu-panel" aria-expanded="false" aria-haspopup="true">
+                        <span class="profile-avatar inline-flex h-8 w-8 flex-none items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700 sm:h-9 sm:w-9" role="img" aria-label="<?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?>"><?= htmlspecialchars($avatarLabel, ENT_QUOTES, "UTF-8") ?></span>
+                        <span class="hidden min-w-0 sm:block"><strong class="block max-w-32 truncate text-[11px] font-semibold text-slate-700"><?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?></strong><small class="mt-0.5 block text-[10px] text-slate-400"><?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?></small></span>
+                        <svg class="profile-chevron h-4 w-4 flex-none text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="profile-menu-panel absolute right-0 top-[calc(100%+0.5rem)] z-50 w-64 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-xl" id="profile-menu-panel" hidden>
+                        <div class="border-b border-slate-100 px-3 py-2.5">
+                            <p class="text-[10px] font-semibold tracking-[.12em] text-slate-400">AKUN AKTIF</p>
+                            <strong class="mt-1 block truncate text-sm font-semibold text-slate-800"><?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?></strong>
+                            <small class="mt-0.5 block text-xs text-slate-500"><?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?></small>
+                        </div>
+                        <a href="change-password.php" class="mt-1 flex min-h-11 items-center gap-3 rounded-lg px-3 text-slate-700 no-underline transition hover:bg-blue-50 hover:text-blue-800">
+                            <svg class="h-5 w-5 flex-none text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5a4 4 0 1 0 3 3.9L21 7v-3h-3l-2 2.5"/><path d="m4 20 7.5-7.5"/></svg>
+                            <span><strong class="block text-xs font-semibold">Pengaturan akun</strong><small class="text-[10px] text-slate-500">Ubah kata sandi</small></span>
+                        </a>
+                        <?php if ($currentUser["role"] === "admin") { ?>
+                            <a href="index.php?page=access" class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-slate-700 no-underline transition hover:bg-blue-50 hover:text-blue-800">
+                                <svg class="h-5 w-5 flex-none text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M17 8v6m-3-3h6"/></svg>
+                                <span><strong class="block text-xs font-semibold">Manajemen akses</strong><small class="text-[10px] text-slate-500">Kelola akun guru</small></span>
+                            </a>
+                        <?php } ?>
+                        <div class="my-1 border-t border-slate-100"></div>
+                        <form action="logout.php" method="post">
+                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
+                            <button type="submit" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-rose-700 transition hover:bg-rose-50">
+                                <svg class="h-5 w-5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+                                <span class="text-xs font-semibold">Keluar</span>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </header>
 

@@ -22,12 +22,15 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 - Menyediakan reset sandi oleh administrator dengan sandi sementara yang wajib diganti saat login.
 - Membatasi percobaan login dan pendaftaran, mengamankan sesi, dan memvalidasi token CSRF pada aksi perubahan data.
 - Menampilkan logo sekolah pada sidebar, halaman login, dan halaman pendaftaran.
+- Menyediakan menu profil untuk pengaturan akun, manajemen akses, dan keluar.
+- Menggunakan animasi transisi lokal dengan Anime.js pada halaman autentikasi dan menu profil.
 
 ## Teknologi
 
 - **Bahasa:** PHP dengan ekstensi MySQLi
 - **Database:** MySQL atau MariaDB
 - **Antarmuka:** Tailwind CSS (stylesheet lokal, tanpa CDN)
+- **Animasi:** Anime.js (file lokal, tanpa CDN)
 - **Arsitektur:** MVC ringan dalam folder `app/`
 
 ## Persyaratan

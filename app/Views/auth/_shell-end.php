@@ -1,5 +1,5 @@
             </div>
-            <p class="mt-6 text-center text-xs text-slate-500"><?= htmlspecialchars($authFooterText, ENT_QUOTES, "UTF-8") ?></p>
+            <p class="auth-footer mt-2 text-center text-[11px] leading-4 text-slate-500 sm:mt-6 sm:text-xs"><?= htmlspecialchars($authFooterText, ENT_QUOTES, "UTF-8") ?></p>
         </section>
     </main>
 </body>

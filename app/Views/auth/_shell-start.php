@@ -15,15 +15,16 @@ $authFooterText = isset($authFooterText) ? $authFooterText : "Portal administras
     <link rel="icon" type="image/png" href="assets/images/logo-biru.png">
     <link rel="icon" type="image/png" href="assets/images/logo-putih.png" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="assets/css/tailwind.css">
+    <script src="assets/js/anime.min.js" defer></script>
     <script src="assets/js/password-toggle.js" defer></script>
     <script src="assets/js/auth-transition.js" defer></script>
 </head>
 <body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
-    <main class="auth-page mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 p-4 sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-8 lg:p-10">
+    <main class="auth-page mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 p-3 sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-8 lg:p-10">
         <section class="relative hidden min-h-[680px] overflow-hidden rounded-3xl bg-blue-800 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14" aria-label="Informasi aplikasi">
             <div class="absolute right-[-4rem] top-[-4rem] h-64 w-64 rounded-full border-[36px] border-blue-700/70" aria-hidden="true"></div>
             <div class="absolute bottom-28 right-14 h-28 w-28 rotate-12 rounded-3xl bg-blue-700" aria-hidden="true"></div>
-            <div class="relative z-10 flex items-center gap-3">
+            <div class="auth-desktop-brand relative z-10 flex items-center gap-3">
                 <img src="assets/images/logo-putih.png" alt="" width="58" height="46" class="h-[46px] w-[58px] flex-none object-contain" aria-hidden="true">
                 <span>
                     <strong class="block text-base font-semibold tracking-tight">RuangKelas</strong>
@@ -42,9 +43,9 @@ $authFooterText = isset($authFooterText) ? $authFooterText : "Portal administras
             <p class="relative z-10 text-xs text-blue-200">Sistem Absensi Siswa <span class="px-1">·</span> <?= date("Y") ?></p>
         </section>
 
-        <section class="mx-auto flex w-full max-w-md flex-col justify-center py-8 lg:max-w-[440px] lg:px-5">
-            <a href="login.php" class="mb-6 flex items-center gap-3 text-slate-800 no-underline lg:hidden">
-                <img src="assets/images/logo-hitam.png" alt="" width="48" height="38" class="h-[38px] w-12 flex-none object-contain" aria-hidden="true">
+        <section class="auth-panel mx-auto flex w-full max-w-md flex-col justify-center py-1 sm:py-8 lg:max-w-[440px] lg:px-5">
+            <a href="login.php" class="auth-brand mb-2 flex items-center gap-2 text-slate-800 no-underline sm:mb-6 sm:gap-3 lg:hidden">
+                <img src="assets/images/logo-hitam.png" alt="" width="40" height="31" class="h-8 w-10 flex-none object-contain" aria-hidden="true">
                 <span><strong class="block text-sm font-semibold">RuangKelas</strong><small class="text-xs text-slate-500">Portal administrasi sekolah</small></span>
             </a>
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div class="auth-card rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-8">

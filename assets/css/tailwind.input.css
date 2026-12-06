@@ -38,6 +38,18 @@
         transition: gap 260ms cubic-bezier(.2, .75, .25, 1);
     }
 
+    .profile-menu-panel {
+        transform-origin: top right;
+    }
+
+    .profile-chevron {
+        transition: transform 180ms ease;
+    }
+
+    .profile-menu.is-open .profile-chevron {
+        transform: rotate(180deg);
+    }
+
     .sidebar-collapse-toggle {
         position: absolute;
         top: 1.75rem;
@@ -200,33 +212,6 @@
         opacity: 1;
     }
 
-    html.auth-motion-ready .auth-page {
-        animation: auth-page-enter 280ms cubic-bezier(.2, .75, .25, 1) both;
-    }
-
-    html.auth-motion-ready body.auth-page-leaving .auth-page {
-        animation: auth-page-leave 170ms ease-in both;
-        pointer-events: none;
-    }
-}
-
-@keyframes auth-page-enter {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes auth-page-leave {
-    to {
-        opacity: 0;
-        transform: translateY(-5px);
-    }
 }
 
 @media (max-width: 820px) {
@@ -283,6 +268,55 @@
 
     .profile-chip {
         gap: .25rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .auth-page {
+        min-height: 100svh;
+    }
+
+    .auth-card {
+        padding: .875rem;
+    }
+
+    .auth-footer {
+        margin-top: .75rem;
+    }
+}
+
+@media (max-height: 820px) and (max-width: 640px) {
+    .auth-panel {
+        justify-content: flex-start;
+    }
+
+    .auth-brand {
+        margin-bottom: .375rem;
+    }
+
+    .auth-card {
+        padding: .625rem;
+    }
+
+    .auth-heading {
+        margin-bottom: .5rem;
+    }
+
+    .auth-heading > p:last-child {
+        display: none;
+    }
+
+    .auth-register-form > :not([hidden]) ~ :not([hidden]) {
+        margin-top: .5rem;
+    }
+
+    .auth-form input {
+        padding-top: .5rem;
+        padding-bottom: .5rem;
+    }
+
+    .auth-footer {
+        margin-top: .375rem;
     }
 }
 
