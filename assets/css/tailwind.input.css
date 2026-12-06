@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@view-transition {
-    navigation: auto;
-}
-
 @layer base {
     body {
         @apply m-0 bg-slate-50 font-sans text-slate-800 antialiased;
@@ -50,37 +46,48 @@
         transition: transform 180ms ease;
     }
 
-    .auth-panel {
-        position: relative;
-        isolation: isolate;
-    }
-
-    .auth-panel::before,
-    .auth-panel::after {
+    .auth-background-art span {
         position: absolute;
-        z-index: -1;
-        content: "";
-        pointer-events: none;
+        display: block;
     }
 
-    .auth-panel::before {
-        top: 3rem;
-        right: .25rem;
-        width: 7rem;
-        height: 7rem;
-        border: 1px solid rgb(37 99 235 / 18%);
-        border-radius: 9999px;
-        box-shadow: 0 0 0 12px rgb(219 234 254 / 38%);
+    .auth-accent-ring {
+        top: 3%;
+        right: 2%;
+        width: 9rem;
+        height: 9rem;
+        border: 1px solid rgb(37 99 235 / 16%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 14px rgb(219 234 254 / 24%);
     }
 
-    .auth-panel::after {
-        bottom: 4rem;
-        left: .25rem;
+    .auth-accent-square {
+        right: 7%;
+        bottom: 4%;
+        width: 4rem;
+        height: 4rem;
+        transform: rotate(18deg);
+        border-radius: 1rem;
+        background: rgb(191 219 254 / 38%);
+    }
+
+    .auth-accent-dot {
+        top: 39%;
+        right: 5%;
+        width: .875rem;
+        height: .875rem;
+        border-radius: 50%;
+        background: rgb(96 165 250 / 48%);
+    }
+
+    .auth-accent-outline {
+        right: 39%;
+        bottom: 18%;
         width: 2.75rem;
         height: 2.75rem;
-        transform: rotate(18deg);
+        transform: rotate(-12deg);
+        border: 1px solid rgb(37 99 235 / 16%);
         border-radius: .75rem;
-        background: rgb(191 219 254 / 55%);
     }
 
     .profile-menu.is-open .profile-chevron {
@@ -322,6 +329,27 @@
     }
 }
 
+@media (max-width: 1023px) {
+    .auth-accent-ring {
+        top: 2%;
+        right: 1%;
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .auth-accent-square {
+        right: 2%;
+        bottom: 2%;
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .auth-accent-dot,
+    .auth-accent-outline {
+        display: none;
+    }
+}
+
 @media (max-height: 820px) and (max-width: 640px) {
     .auth-panel {
         justify-content: flex-start;
@@ -358,44 +386,6 @@
 }
 
 @media (min-width: 1024px) {
-    .auth-page-register .auth-visual-panel {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .auth-page-register .auth-panel {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .auth-visual-panel {
-        view-transition-name: auth-visual-panel;
-    }
-
-    .auth-panel {
-        view-transition-name: auth-form-panel;
-    }
-
-    ::view-transition-group(auth-visual-panel),
-    ::view-transition-group(auth-form-panel),
-    ::view-transition-old(auth-visual-panel),
-    ::view-transition-new(auth-visual-panel),
-    ::view-transition-old(auth-form-panel),
-    ::view-transition-new(auth-form-panel) {
-        animation-duration: 760ms;
-        animation-timing-function: cubic-bezier(.65, 0, .35, 1);
-    }
-
-    .auth-page-register .auth-panel::before {
-        right: auto;
-        left: .25rem;
-    }
-
-    .auth-page-register .auth-panel::after {
-        right: .25rem;
-        left: auto;
-    }
-
     .auth-page-register .auth-panel {
         padding-top: 1rem;
         padding-bottom: 1rem;
@@ -472,12 +462,4 @@
         transition-duration: 0.01ms !important;
     }
 
-    ::view-transition-group(auth-visual-panel),
-    ::view-transition-group(auth-form-panel),
-    ::view-transition-old(auth-visual-panel),
-    ::view-transition-new(auth-visual-panel),
-    ::view-transition-old(auth-form-panel),
-    ::view-transition-new(auth-form-panel) {
-        animation-duration: 0.01ms !important;
-    }
 }

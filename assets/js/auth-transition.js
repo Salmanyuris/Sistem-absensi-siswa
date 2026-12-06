@@ -6,21 +6,12 @@
     var navigationStarted = false;
     var authPathPattern = /\/(?:login|register|setup-admin|change-password)\.php$/;
 
-    function canUseNativeDesktopTransition() {
-        return window.innerWidth >= 1024
-            && typeof document.startViewTransition === "function"
-            && typeof window.CSS !== "undefined"
-            && typeof window.CSS.supports === "function"
-            && window.CSS.supports("view-transition-name: auth-form-panel")
-            && !prefersReducedMotion;
-    }
-
     if ("scrollRestoration" in window.history) {
         window.history.scrollRestoration = "manual";
     }
     window.scrollTo(0, 0);
 
-    if (authPage && authCard && anime && !prefersReducedMotion && !canUseNativeDesktopTransition()) {
+    if (authPage && authCard && anime && !prefersReducedMotion) {
         var isRegisterPage = /\/register\.php$/.test(window.location.pathname);
         var enteringFrom = isRegisterPage ? 22 : -22;
         var formElements = authCard.querySelectorAll(".auth-form > div, .auth-form > button");
@@ -57,10 +48,6 @@
     }
 
     document.addEventListener("click", function (event) {
-        if (canUseNativeDesktopTransition()) {
-            return;
-        }
-
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
             return;
         }
