@@ -1,66 +1,66 @@
-<div class="page-intro">
+<div class="page-intro mb-6 flex flex-wrap items-end justify-between gap-4">
     <div>
-        <h2>Dashboard kehadiran</h2>
-        <p>Ringkasan absensi hari ini dan tren tujuh hari terakhir.</p>
+        <h2 class="text-xl font-semibold tracking-tight text-slate-800">Dashboard kehadiran</h2>
+        <p class="mt-1 text-sm text-slate-500">Ringkasan absensi hari ini dan tren tujuh hari terakhir.</p>
     </div>
-    <span class="date-pill"><?= htmlspecialchars(date('d M Y'), ENT_QUOTES, 'UTF-8') ?></span>
+    <span class="date-pill inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600">
+        <?= htmlspecialchars(date('d M Y'), ENT_QUOTES, 'UTF-8') ?>
+    </span>
 </div>
 
-<section class="panel table-panel">
-    <div class="panel-heading panel-heading-between">
+<section class="panel table-panel overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="panel-heading panel-heading-between flex items-center justify-between gap-4 px-5 py-5 sm:px-6">
         <div>
-            <h3>Ringkasan hari ini</h3>
-            <p><?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?></p>
+            <h3 class="text-sm font-semibold text-slate-800">Ringkasan hari ini</h3>
+            <p class="mt-1 text-xs text-slate-500"><?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?></p>
         </div>
-        <span class="table-label">DASHBOARD</span>
+        <span class="table-label rounded-md bg-slate-100 px-2.5 py-1.5 text-[10px] font-semibold tracking-wide text-slate-500">HARI INI</span>
     </div>
-    <div class="attendance-summary dashboard-kpis" aria-live="polite">
-        <div><span>Total siswa</span><strong><?= $summary["students"] ?></strong></div>
-        <div><span>Siswa tercatat</span><strong><?= $summary["recorded_students"] ?></strong></div>
-        <div><span>Belum tercatat</span><strong><?= $summary["unrecorded_students"] ?></strong></div>
-        <div><span>Catatan hari ini</span><strong><?= $summary["records"] ?></strong></div>
-        <div><span>Hadir</span><strong><?= $summary["present"] ?></strong></div>
-        <div><span>Izin</span><strong><?= $summary["excused"] ?></strong></div>
-        <div><span>Sakit</span><strong><?= $summary["sick"] ?></strong></div>
-        <div><span>Alpa</span><strong><?= $summary["absent"] ?></strong></div>
+    <div class="attendance-summary dashboard-kpis grid grid-cols-2 gap-3 px-5 pb-5 sm:grid-cols-4 sm:px-6" aria-live="polite">
+        <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Total siswa</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-slate-800"><?= $summary["students"] ?></strong></div>
+        <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Siswa tercatat</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-blue-700"><?= $summary["recorded_students"] ?></strong></div>
+        <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Belum tercatat</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-amber-600"><?= $summary["unrecorded_students"] ?></strong></div>
+        <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Catatan hari ini</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-slate-800"><?= $summary["records"] ?></strong></div>
+        <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Hadir</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-emerald-700"><?= $summary["present"] ?></strong></div>
+        <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Izin</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-sky-700"><?= $summary["excused"] ?></strong></div>
+        <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Sakit</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-violet-700"><?= $summary["sick"] ?></strong></div>
+        <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Alpa</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-rose-700"><?= $summary["absent"] ?></strong></div>
     </div>
 </section>
 
-<section class="panel table-panel dashboard-week-panel">
-    <div class="panel-heading">
-        <div>
-            <h3>Tren tujuh hari</h3>
-            <p>Jumlah catatan absensi per hari dan rincian statusnya.</p>
-        </div>
+<section class="panel table-panel dashboard-week-panel mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="panel-heading px-5 py-5 sm:px-6">
+        <h3 class="text-sm font-semibold text-slate-800">Tren tujuh hari</h3>
+        <p class="mt-1 text-xs text-slate-500">Jumlah catatan absensi per hari dan rincian statusnya.</p>
     </div>
-    <div class="table-responsive">
-        <table class="table modern-table align-middle">
+    <div class="table-responsive overflow-x-auto px-4 pb-2 sm:px-6">
+        <table class="table modern-table w-full min-w-[640px] table-fixed border-collapse text-xs text-slate-600">
             <thead>
-                <tr>
-                    <th>Tanggal</th>
-                    <th>Total catatan</th>
-                    <th>Hadir</th>
-                    <th>Izin</th>
-                    <th>Sakit</th>
-                    <th>Alpa</th>
+                <tr class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                    <th scope="col" class="w-[28%] rounded-l-lg px-4 py-3 text-left">Tanggal</th>
+                    <th scope="col" class="w-[14.4%] px-2 py-3 text-center">Total catatan</th>
+                    <th scope="col" class="w-[14.4%] px-2 py-3 text-center">Hadir</th>
+                    <th scope="col" class="w-[14.4%] px-2 py-3 text-center">Izin</th>
+                    <th scope="col" class="w-[14.4%] px-2 py-3 text-center">Sakit</th>
+                    <th scope="col" class="w-[14.4%] rounded-r-lg px-2 py-3 text-center">Alpa</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-slate-100">
                 <?php foreach ($weeklyAttendance as $day) { ?>
-                    <tr>
-                        <td><?= htmlspecialchars($day["tanggal"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td><?= $day["summary"]["records"] ?></td>
-                        <td><?= $day["summary"]["present"] ?></td>
-                        <td><?= $day["summary"]["excused"] ?></td>
-                        <td><?= $day["summary"]["sick"] ?></td>
-                        <td><?= $day["summary"]["absent"] ?></td>
+                    <tr class="transition-colors hover:bg-slate-50/80">
+                        <td class="whitespace-nowrap px-4 py-3.5 text-left font-medium text-slate-700"><?= htmlspecialchars($day["tanggal"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["records"] ?></td>
+                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["present"] ?></td>
+                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["excused"] ?></td>
+                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["sick"] ?></td>
+                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["absent"] ?></td>
                     </tr>
                 <?php } ?>
             </tbody>
         </table>
     </div>
-    <div class="dashboard-links">
-        <a href="index.php?page=home" class="btn btn-primary">Catat absensi</a>
-        <a href="index.php?page=rekap" class="btn btn-light">Buka rekap</a>
+    <div class="dashboard-links flex flex-wrap gap-2 px-5 py-4 sm:px-6">
+        <a href="index.php?page=home" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white no-underline transition hover:bg-blue-800">Catat absensi</a>
+        <a href="index.php?page=rekap" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 no-underline transition hover:bg-slate-50">Buka rekap</a>
     </div>
 </section>
