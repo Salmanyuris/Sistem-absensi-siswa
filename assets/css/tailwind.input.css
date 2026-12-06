@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply m-0 bg-slate-50 font-sans text-slate-800 antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        @apply font-sans;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-blue-400;
+    }
+}
+
+@layer components {
+    .app-shell {
+        --sidebar-width: 16rem;
+        @apply min-h-screen bg-slate-50 text-slate-800;
+    }
+
+    .sidebar {
+        @apply fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-visible bg-slate-900 px-4 py-5 text-white shadow-xl;
+        transition: width 320ms cubic-bezier(.2, .75, .25, 1), transform 320ms cubic-bezier(.2, .75, .25, 1);
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-width);
+        min-height: 100vh;
+        transition: margin-left 320ms cubic-bezier(.2, .75, .25, 1);
+    }
+
+    .sidebar-backdrop[hidden] {
+        display: none;
+    }
+
+    .sidebar-backdrop:not([hidden]) {
+        @apply fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-[2px];
+    }
+
+    .app-shell.sidebar-collapsed {
+        --sidebar-width: 5.125rem;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar {
+        @apply px-3;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-head {
+        @apply justify-center;
+    }
+
+    .app-shell.sidebar-collapsed .brand {
+        @apply flex-none px-0;
+    }
+
+    .app-shell.sidebar-collapsed .brand-copy,
+    .app-shell.sidebar-collapsed .nav-caption,
+    .app-shell.sidebar-collapsed .nav-label,
+    .app-shell.sidebar-collapsed .sidebar-note > div {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-collapse-toggle {
+        @apply absolute right-[-0.7rem] top-7 z-10 border-slate-600 bg-slate-800 shadow-lg;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-collapse-toggle svg {
+        transform: rotate(180deg);
+    }
+
+    .app-shell.sidebar-collapsed .side-nav a {
+        @apply justify-center px-0;
+    }
+
+    .app-shell.sidebar-collapsed .side-nav a::after {
+        position: absolute;
+        top: 50%;
+        left: calc(100% + 12px);
+        z-index: 10;
+        padding: 8px 11px;
+        transform: translate(-4px, -50%);
+        border: 1px solid rgb(255 255 255 / 8%);
+        border-radius: 8px;
+        background: #0f172a;
+        box-shadow: 0 8px 22px rgb(11 24 45 / 20%);
+        color: #fff;
+        content: attr(data-tooltip);
+        font-size: 11px;
+        font-weight: 600;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms ease, transform 160ms ease;
+        white-space: nowrap;
+    }
+
+    .app-shell.sidebar-collapsed .side-nav a:hover::after,
+    .app-shell.sidebar-collapsed .side-nav a:focus-visible::after {
+        transform: translate(0, -50%);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 820px) {
+    .app-shell {
+        --sidebar-width: 0;
+    }
+
+    .sidebar {
+        width: min(17rem, calc(100vw - 3rem));
+        transform: translateX(-105%);
+    }
+
+    .sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .sidebar-collapse-toggle {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: inline-flex !important;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
