@@ -39,7 +39,7 @@ class AuthController
             $loginError = "Database absensi tidak dapat dihubungkan. Pastikan MySQL aktif dan koneksi database benar.";
         } elseif (!$schemaReady) {
             http_response_code(503);
-            $loginError = "Login belum disiapkan. Jalankan migrasi-login.sql dan migrasi-manajemen-akses.sql pada database absensi.";
+            $loginError = "Login belum disiapkan. Jalankan migrasi-login.sql, migrasi-manajemen-akses.sql, dan migrasi-pengaturan-profil.sql pada database absensi.";
         }
 
         $hasAdmin = $schemaReady ? $this->hasAdmin() : null;
@@ -123,7 +123,7 @@ class AuthController
             $registerError = "Database absensi tidak dapat dihubungkan. Coba lagi nanti.";
         } elseif (!$schemaReady) {
             http_response_code(503);
-            $registerError = "Login belum disiapkan. Jalankan migrasi-login.sql dan migrasi-manajemen-akses.sql.";
+            $registerError = "Login belum disiapkan. Jalankan migrasi-login.sql, migrasi-manajemen-akses.sql, dan migrasi-pengaturan-profil.sql.";
         }
 
         $hasActiveAdmin = $schemaReady ? $this->hasActiveAdmin() : null;
@@ -281,7 +281,7 @@ class AuthController
             $setupError = "Database absensi tidak dapat dihubungkan. Pastikan MySQL aktif dan koneksi database benar.";
         } elseif (!$schemaReady) {
             http_response_code(503);
-            $setupError = "Login belum disiapkan. Jalankan migrasi-login.sql dan migrasi-manajemen-akses.sql pada database absensi.";
+            $setupError = "Login belum disiapkan. Jalankan migrasi-login.sql, migrasi-manajemen-akses.sql, dan migrasi-pengaturan-profil.sql pada database absensi.";
         }
 
         $hasAdmin = $schemaReady ? $this->hasAdmin() : null;
@@ -351,7 +351,7 @@ class AuthController
 
         foreach (array(
             "SELECT 1 FROM auth_login_attempts LIMIT 0",
-            "SELECT display_name, role, status, must_change_password FROM admin_users LIMIT 0",
+            "SELECT display_name, job_title, profile_photo, role, status, must_change_password FROM admin_users LIMIT 0",
         ) as $query) {
             $result = mysqli_query($this->connection, $query);
             if (!$result) {
@@ -394,7 +394,7 @@ class AuthController
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT id, username, display_name, password_hash, role, status, must_change_password
+            "SELECT id, username, display_name, password_hash, job_title, profile_photo, role, status, must_change_password
              FROM admin_users WHERE username = ? LIMIT 1"
         );
         if (!$statement) {
@@ -408,7 +408,7 @@ class AuthController
             return false;
         }
 
-        mysqli_stmt_bind_result($statement, $id, $storedUsername, $displayName, $passwordHash, $role, $status, $mustChangePassword);
+        mysqli_stmt_bind_result($statement, $id, $storedUsername, $displayName, $passwordHash, $jobTitle, $profilePhoto, $role, $status, $mustChangePassword);
         $user = null;
         $fetched = mysqli_stmt_fetch($statement);
         if ($fetched === false) {
@@ -422,6 +422,8 @@ class AuthController
                 "username" => $storedUsername,
                 "display_name" => $displayName,
                 "password_hash" => $passwordHash,
+                "job_title" => $jobTitle,
+                "profile_photo" => $profilePhoto,
                 "role" => $role,
                 "status" => $status,
                 "must_change_password" => (bool) $mustChangePassword,

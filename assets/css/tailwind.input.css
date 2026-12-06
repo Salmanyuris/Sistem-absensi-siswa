@@ -277,11 +277,11 @@
     }
 
     .auth-card {
-        padding: .875rem;
+        padding: .75rem;
     }
 
     .auth-footer {
-        margin-top: .75rem;
+        margin-top: .5rem;
     }
 }
 
@@ -295,18 +295,18 @@
     }
 
     .auth-card {
-        padding: .625rem;
+        padding: .5rem;
     }
 
     .auth-heading {
-        margin-bottom: .5rem;
+        margin-bottom: .375rem;
     }
 
     .auth-heading > p:last-child {
         display: none;
     }
 
-    .auth-register-form > :not([hidden]) ~ :not([hidden]) {
+    .auth-form > :not([hidden]) ~ :not([hidden]) {
         margin-top: .5rem;
     }
 
@@ -316,7 +316,7 @@
     }
 
     .auth-footer {
-        margin-top: .375rem;
+        margin-top: .25rem;
     }
 }
 

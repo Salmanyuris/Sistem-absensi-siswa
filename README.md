@@ -23,11 +23,12 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 - Membatasi percobaan login dan pendaftaran, mengamankan sesi, dan memvalidasi token CSRF pada aksi perubahan data.
 - Menampilkan logo sekolah pada sidebar, halaman login, dan halaman pendaftaran.
 - Menyediakan menu profil untuk pengaturan akun, manajemen akses, dan keluar.
+- Mengizinkan pengguna memperbarui nama lengkap, jabatan sekolah, dan foto profil JPG/PNG/WebP hingga 2 MB; jenis akses tetap dikelola administrator.
 - Menggunakan animasi transisi lokal dengan Anime.js pada halaman autentikasi dan menu profil.
 
 ## Teknologi
 
-- **Bahasa:** PHP dengan ekstensi MySQLi
+- **Bahasa:** PHP dengan ekstensi MySQLi dan Fileinfo
 - **Database:** MySQL atau MariaDB
 - **Antarmuka:** Tailwind CSS (stylesheet lokal, tanpa CDN)
 - **Animasi:** Anime.js (file lokal, tanpa CDN)
@@ -35,7 +36,7 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 
 ## Persyaratan
 
-- PHP 7.3 atau lebih baru beserta ekstensi `mysqli`
+- PHP 7.3 atau lebih baru beserta ekstensi `mysqli` dan `fileinfo`
 - MySQL atau MariaDB
 - Web server lokal, seperti Laragon atau XAMPP
 - PHP built-in server dapat digunakan sebagai alternatif
@@ -62,9 +63,11 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 
 4. Pada database baru maupun yang sudah ada, jalankan [`migrasi-login.sql`](./migrasi-login.sql) sekali untuk membuat tabel administrator dan pembatasan percobaan login.
 
-5. Jalankan [`migrasi-manajemen-akses.sql`](./migrasi-manajemen-akses.sql) sekali untuk menambahkan profil, peran, status persetujuan, dan penggantian sandi wajib pada akun. Migrasi ini mempertahankan akun administrator yang sudah ada.
+5. Jalankan [`migrasi-manajemen-akses.sql`](./migrasi-manajemen-akses.sql) sekali untuk menambahkan nama tampilan, peran, status persetujuan, dan penggantian sandi wajib pada akun. Migrasi ini mempertahankan akun administrator yang sudah ada.
 
-6. Sesuaikan pengaturan koneksi di [`koneksi.php`](./koneksi.php) jika konfigurasi MySQL lokal Anda berbeda. Nilai bawaan:
+6. Jalankan [`migrasi-pengaturan-profil.sql`](./migrasi-pengaturan-profil.sql) sekali untuk mengaktifkan penyimpanan jabatan dan foto profil.
+
+7. Sesuaikan pengaturan koneksi di [`koneksi.php`](./koneksi.php) jika konfigurasi MySQL lokal Anda berbeda. Nilai bawaan:
 
    | Pengaturan | Nilai |
    | --- | --- |
@@ -73,13 +76,13 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
    | Password | kosong |
    | Database | `absensi` |
 
-7. Buka aplikasi melalui web server. Contoh URL untuk Laragon:
+8. Buka aplikasi melalui web server. Contoh URL untuk Laragon:
 
    ```text
    http://localhost/Sistem-absensi-siswa/
    ```
 
-8. Buka `setup-admin.php` dari komputer yang menjalankan web server. Buat nama, nama pengguna, dan kata sandi administrator pertama. Halaman setup hanya tersedia dari localhost dan terkunci setelah akun dibuat. Setelah administrator aktif, guru lain dapat mendaftar melalui `register.php`; aksesnya menunggu persetujuan di halaman Manajemen akses.
+9. Buka `setup-admin.php` dari komputer yang menjalankan web server. Buat nama, nama pengguna, dan kata sandi administrator pertama. Halaman setup hanya tersedia dari localhost dan terkunci setelah akun dibuat. Setelah administrator aktif, guru lain dapat mendaftar melalui `register.php`; aksesnya menunggu persetujuan di halaman Manajemen akses.
 
    Tidak ada akun atau kata sandi bawaan. Kata sandi disimpan menggunakan `password_hash`; gunakan HTTPS saat aplikasi diakses melalui jaringan.
 
@@ -111,6 +114,7 @@ Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/`.
 | Login | `login.php` | Masuk sebagai administrator atau guru |
 | Setup administrator | `setup-admin.php` | Membuat akun pertama sekali dari localhost |
 | Pendaftaran guru | `register.php` | Mengirim pendaftaran yang menunggu persetujuan admin |
+| Pengaturan profil | `index.php?page=profile` | Mengubah nama lengkap, jabatan, dan foto profil |
 | Ubah kata sandi | `change-password.php` | Mengganti kata sandi akun yang sedang masuk |
 | Manajemen akses | `index.php?page=access` | Menyetujui guru, mengatur peran, status, dan reset sandi |
 | Absensi | `index.php?page=home` | Mencatat dan mengelola kehadiran siswa |
@@ -132,6 +136,7 @@ assets/
   css/          # Stylesheet Tailwind hasil build
   images/       # Logo sekolah PNG transparan dan gambar sumber
   js/           # Interaksi antarmuka
+  uploads/      # Foto profil yang diunggah pengguna
 absensi.sql     # Skema database dan data awal
 index.php       # Titik masuk utama
 koneksi.php     # Konfigurasi koneksi database
@@ -140,7 +145,8 @@ koneksi.php     # Konfigurasi koneksi database
 ## Pemecahan Masalah
 
 - **Koneksi database gagal:** Pastikan MySQL/MariaDB aktif dan nilai pada [`koneksi.php`](./koneksi.php) sesuai dengan konfigurasi lokal.
-- **Login atau manajemen akun belum disiapkan:** Jalankan [`migrasi-login.sql`](./migrasi-login.sql) dan [`migrasi-manajemen-akses.sql`](./migrasi-manajemen-akses.sql), lalu buat akun administrator dari komputer server melalui `setup-admin.php`.
+- **Foto profil gagal disimpan:** Pastikan ekstensi PHP `fileinfo` aktif dan folder `assets/uploads/profiles` dapat ditulis oleh web server.
+- **Login atau manajemen akun belum disiapkan:** Jalankan migrasi login, akses, dan profil sesuai urutan di bagian Instalasi, lalu buat akun administrator dari komputer server melalui `setup-admin.php`.
 - **Guru lupa kata sandi:** Minta administrator meresetnya melalui Manajemen akses. Bagikan sandi sementara secara pribadi; pengguna wajib menggantinya saat masuk.
 - **Tabel atau kolom tidak ditemukan:** Jalankan [`absensi.sql`](./absensi.sql) untuk instalasi baru atau jalankan file migrasi yang sesuai untuk database lama.
 - **Halaman tidak dapat dibuka:** Pastikan folder proyek berada di document root Laragon/XAMPP atau jalankan server PHP dari folder proyek.

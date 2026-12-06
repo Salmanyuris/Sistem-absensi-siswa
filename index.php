@@ -10,6 +10,7 @@ $pageTitles = array(
     'tambah' => 'Tambah siswa',
     'rekap' => 'Rekap absensi',
     'access' => 'Manajemen akses',
+    'profile' => 'Pengaturan profil',
 );
 $requestedPage = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'dashboard';
 $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'dashboard';
@@ -18,9 +19,20 @@ if ($page === 'access') {
     $accessController = new AccessController();
     $accessController->handlePost();
 }
+if ($page === 'profile') {
+    require_once __DIR__ . "/app/Controllers/ProfileController.php";
+    $profileController = new ProfileController();
+    $profileController->handlePost();
+}
 $currentUser = auth_current_user();
 $roleLabel = $currentUser["role"] === "admin" ? "Administrator" : "Guru";
+$profileTitle = isset($currentUser["job_title"]) && $currentUser["job_title"] !== ""
+    ? $currentUser["job_title"]
+    : $roleLabel;
 $avatarLabel = preg_match('/^./us', $currentUser["display_name"], $avatarMatch) ? $avatarMatch[0] : "U";
+$profilePhotoUrl = auth_profile_photo_url(
+    isset($currentUser["profile_photo"]) ? $currentUser["profile_photo"] : ""
+);
 $csrfToken = csrf_token();
 ?>
 <!DOCTYPE html>
@@ -132,8 +144,14 @@ $csrfToken = csrf_token();
                 </div>
                 <div class="profile-menu relative flex-none">
                     <button class="profile-trigger inline-flex min-h-10 items-center gap-2 rounded-xl border border-transparent px-1.5 py-1 text-left transition hover:border-slate-200 hover:bg-slate-50" type="button" aria-label="Buka menu profil" aria-controls="profile-menu-panel" aria-expanded="false" aria-haspopup="true">
-                        <span class="profile-avatar inline-flex h-8 w-8 flex-none items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700 sm:h-9 sm:w-9" role="img" aria-label="<?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?>"><?= htmlspecialchars($avatarLabel, ENT_QUOTES, "UTF-8") ?></span>
-                        <span class="hidden min-w-0 sm:block"><strong class="block max-w-32 truncate text-[11px] font-semibold text-slate-700"><?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?></strong><small class="mt-0.5 block text-[10px] text-slate-400"><?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?></small></span>
+                        <span class="profile-avatar inline-flex h-8 w-8 flex-none items-center justify-center overflow-hidden rounded-full bg-blue-50 text-sm font-semibold text-blue-700 sm:h-9 sm:w-9">
+                            <?php if ($profilePhotoUrl !== "") { ?>
+                                <img src="<?= htmlspecialchars($profilePhotoUrl, ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?>" class="h-full w-full object-cover">
+                            <?php } else { ?>
+                                <span role="img" aria-label="<?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?>"><?= htmlspecialchars($avatarLabel, ENT_QUOTES, "UTF-8") ?></span>
+                            <?php } ?>
+                        </span>
+                        <span class="hidden min-w-0 sm:block"><strong class="block max-w-32 truncate text-[11px] font-semibold text-slate-700"><?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?></strong><small class="mt-0.5 block max-w-32 truncate text-[10px] text-slate-400"><?= htmlspecialchars($profileTitle, ENT_QUOTES, "UTF-8") ?></small></span>
                         <svg class="profile-chevron h-4 w-4 flex-none text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                     </button>
                     <div class="profile-menu-panel absolute right-0 top-[calc(100%+0.5rem)] z-50 w-64 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-xl" id="profile-menu-panel" hidden>
@@ -141,10 +159,17 @@ $csrfToken = csrf_token();
                             <p class="text-[10px] font-semibold tracking-[.12em] text-slate-400">AKUN AKTIF</p>
                             <strong class="mt-1 block truncate text-sm font-semibold text-slate-800"><?= htmlspecialchars($currentUser["display_name"], ENT_QUOTES, "UTF-8") ?></strong>
                             <small class="mt-0.5 block text-xs text-slate-500"><?= htmlspecialchars($roleLabel, ENT_QUOTES, "UTF-8") ?></small>
+                            <?php if (isset($currentUser["job_title"]) && $currentUser["job_title"] !== "") { ?>
+                                <small class="mt-0.5 block truncate text-xs text-slate-500"><?= htmlspecialchars($currentUser["job_title"], ENT_QUOTES, "UTF-8") ?></small>
+                            <?php } ?>
                         </div>
-                        <a href="change-password.php" class="mt-1 flex min-h-11 items-center gap-3 rounded-lg px-3 text-slate-700 no-underline transition hover:bg-blue-50 hover:text-blue-800">
-                            <svg class="h-5 w-5 flex-none text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5a4 4 0 1 0 3 3.9L21 7v-3h-3l-2 2.5"/><path d="m4 20 7.5-7.5"/></svg>
-                            <span><strong class="block text-xs font-semibold">Pengaturan akun</strong><small class="text-[10px] text-slate-500">Ubah kata sandi</small></span>
+                        <a href="index.php?page=profile" class="mt-1 flex min-h-11 items-center gap-3 rounded-lg px-3 text-slate-700 no-underline transition hover:bg-blue-50 hover:text-blue-800">
+                            <svg class="h-5 w-5 flex-none text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>
+                            <span><strong class="block text-xs font-semibold">Pengaturan profil</strong><small class="text-[10px] text-slate-500">Nama, foto, dan jabatan</small></span>
+                        </a>
+                        <a href="change-password.php" class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-slate-700 no-underline transition hover:bg-blue-50 hover:text-blue-800">
+                            <svg class="h-5 w-5 flex-none text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+                            <span><strong class="block text-xs font-semibold">Ubah kata sandi</strong><small class="text-[10px] text-slate-500">Keamanan akun</small></span>
                         </a>
                         <?php if ($currentUser["role"] === "admin") { ?>
                             <a href="index.php?page=access" class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-slate-700 no-underline transition hover:bg-blue-50 hover:text-blue-800">
@@ -184,6 +209,9 @@ $csrfToken = csrf_token();
                         break;
                     case 'access':
                         $accessController->index();
+                        break;
+                    case 'profile':
+                        $profileController->index();
                         break;
                     case 'home':
                     default:

@@ -165,7 +165,8 @@ function auth_require_authenticated($allowPasswordChange = false)
 
     $statement = mysqli_prepare(
         $connection,
-        "SELECT username, display_name, role, status, must_change_password FROM admin_users WHERE id = ? LIMIT 1"
+        "SELECT username, display_name, job_title, profile_photo, role, status, must_change_password
+         FROM admin_users WHERE id = ? LIMIT 1"
     );
     if (!$statement) {
         error_log("Authenticated user lookup preparation failed: " . mysqli_error($connection));
@@ -180,7 +181,7 @@ function auth_require_authenticated($allowPasswordChange = false)
         show_page_error(503, "Akun tidak dapat diperiksa", "Coba lagi nanti.", "login.php");
     }
 
-    mysqli_stmt_bind_result($statement, $username, $displayName, $role, $status, $mustChangePassword);
+    mysqli_stmt_bind_result($statement, $username, $displayName, $jobTitle, $profilePhoto, $role, $status, $mustChangePassword);
     $userFetch = mysqli_stmt_fetch($statement);
     mysqli_stmt_close($statement);
     if ($userFetch === false) {
@@ -196,6 +197,8 @@ function auth_require_authenticated($allowPasswordChange = false)
         "id" => $userId,
         "username" => $username,
         "display_name" => $displayName,
+        "job_title" => $jobTitle,
+        "profile_photo" => $profilePhoto,
         "role" => $role,
         "must_change_password" => (bool) $mustChangePassword,
     );
@@ -226,11 +229,23 @@ function auth_set_authenticated_user($user)
         "id" => (int) $user["id"],
         "username" => $user["username"],
         "display_name" => $user["display_name"],
+        "job_title" => isset($user["job_title"]) ? $user["job_title"] : "",
+        "profile_photo" => isset($user["profile_photo"]) ? $user["profile_photo"] : null,
         "role" => $user["role"],
         "must_change_password" => (bool) $user["must_change_password"],
     );
     $_SESSION["auth_last_activity"] = time();
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+}
+
+function auth_profile_photo_url($filename)
+{
+    if (!is_string($filename) || !preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $filename)) {
+        return "";
+    }
+
+    $path = __DIR__ . "/assets/uploads/profiles/" . $filename;
+    return is_file($path) ? "assets/uploads/profiles/" . $filename : "";
 }
 
 function auth_clear_session()

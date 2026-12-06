@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var profileMenu = document.querySelector(".profile-menu");
     var profileTrigger = document.querySelector(".profile-trigger");
     var profilePanel = document.querySelector(".profile-menu-panel");
+    var profilePhotoInput = document.getElementById("profile_photo");
+    var profilePhotoFilename = document.getElementById("profile-photo-filename");
     var backdropTimeout;
     var profileAnimationVersion = 0;
     var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -72,6 +74,15 @@ document.addEventListener("DOMContentLoaded", function () {
             if (event.key === "Escape" && profileMenu.classList.contains("is-open")) {
                 setProfileMenuOpen(false, true);
             }
+        });
+    }
+
+    if (profilePhotoInput && profilePhotoFilename) {
+        profilePhotoInput.addEventListener("change", function () {
+            var selectedFile = profilePhotoInput.files && profilePhotoInput.files.length > 0
+                ? profilePhotoInput.files[0]
+                : null;
+            profilePhotoFilename.textContent = selectedFile ? selectedFile.name : "Belum ada foto baru dipilih.";
         });
     }
 
