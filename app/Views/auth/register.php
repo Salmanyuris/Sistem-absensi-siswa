@@ -11,19 +11,48 @@ include __DIR__ . "/_shell-start.php";
 </div>
 
 <?php if ($registerError !== "") { ?>
-    <div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-800" role="alert"><?= htmlspecialchars($registerError, ENT_QUOTES, "UTF-8") ?></div>
+    <div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-800" role="alert">
+        <?= htmlspecialchars($registerError, ENT_QUOTES, "UTF-8") ?>
+    </div>
 <?php } ?>
 
 <?php if ($schemaReady && $hasActiveAdmin === true) { ?>
 <form action="register.php" method="post" class="auth-form space-y-2.5 sm:space-y-4">
-    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>"
+    >
     <div>
         <label for="display_name" class="mb-1 block text-sm font-medium text-slate-700 sm:mb-2">Nama lengkap</label>
-        <input id="display_name" name="display_name" type="text" value="<?= htmlspecialchars(request_string($_POST, "display_name"), ENT_QUOTES, "UTF-8") ?>" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100 sm:py-3" autocomplete="name" minlength="2" maxlength="80" required>
+        <input
+            id="display_name"
+            name="display_name"
+            type="text"
+            value="<?= htmlspecialchars(request_string($_POST, "display_name"), ENT_QUOTES, "UTF-8") ?>"
+            class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100 sm:py-3"
+            autocomplete="name"
+            minlength="2"
+            maxlength="80"
+            required
+        >
     </div>
     <div>
         <label for="username" class="mb-1 block text-sm font-medium text-slate-700 sm:mb-2">Nama pengguna</label>
-        <input id="username" name="username" type="text" value="<?= htmlspecialchars(request_string($_POST, "username"), ENT_QUOTES, "UTF-8") ?>" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100 sm:py-3" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]{3,32}" required>
+        <input
+            id="username"
+            name="username"
+            type="text"
+            value="<?= htmlspecialchars(request_string($_POST, "username"), ENT_QUOTES, "UTF-8") ?>"
+            class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100 sm:py-3"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            minlength="3"
+            maxlength="32"
+            pattern="[A-Za-z0-9._-]{3,32}"
+            required
+        >
         <p class="auth-helper mt-0.5 text-[10px] leading-4 text-slate-500 sm:mt-1.5 sm:text-xs">3–32 karakter: huruf, angka, titik, _ atau -.</p>
     </div>
     <div>
