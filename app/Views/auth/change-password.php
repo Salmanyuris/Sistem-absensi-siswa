@@ -10,7 +10,9 @@ include __DIR__ . "/_shell-start.php";
 </div>
 
 <?php if ($changeError !== "") { ?>
-    <div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-800" role="alert"><?= htmlspecialchars($changeError, ENT_QUOTES, "UTF-8") ?></div>
+    <div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-800" role="alert">
+        <?= htmlspecialchars($changeError, ENT_QUOTES, "UTF-8") ?>
+    </div>
 <?php } ?>
 
 <form action="change-password.php" method="post" class="space-y-4">

@@ -1,7 +1,7 @@
 <?php
-$authPageTitle = isset($authPageTitle) ? $authPageTitle : "Akun";
-$authFooterText = isset($authFooterText) ? $authFooterText : "Portal administrasi sekolah · SMK Warna Dunia";
-$authCompactDesktop = isset($authCompactDesktop) && $authCompactDesktop === true;
+$authPageTitle = $authPageTitle ?? "Akun";
+$authFooterText = $authFooterText ?? "Portal administrasi sekolah · SMK Warna Dunia";
+$authCompactDesktop = ($authCompactDesktop ?? false) === true;
 ?>
 <!DOCTYPE html>
 <html lang="id">
