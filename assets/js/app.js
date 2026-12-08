@@ -1,24 +1,24 @@
 document.addEventListener("DOMContentLoaded", function () {
-    var sidebar = document.getElementById("primary-sidebar");
-    var appShell = document.querySelector(".app-shell");
-    var menuToggle = document.querySelector(".menu-toggle");
-    var collapseToggle = document.querySelector(".sidebar-collapse-toggle");
-    var backdrop = document.querySelector(".sidebar-backdrop");
-    var profileMenu = document.querySelector(".profile-menu");
-    var profileTrigger = document.querySelector(".profile-trigger");
-    var profilePanel = document.querySelector(".profile-menu-panel");
-    var profilePhotoInput = document.getElementById("profile_photo");
-    var profilePhotoFilename = document.getElementById("profile-photo-filename");
-    var backdropTimeout;
-    var profileAnimationVersion = 0;
-    var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sidebar = document.getElementById("primary-sidebar");
+    const appShell = document.querySelector(".app-shell");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const collapseToggle = document.querySelector(".sidebar-collapse-toggle");
+    const backdrop = document.querySelector(".sidebar-backdrop");
+    const profileMenu = document.querySelector(".profile-menu");
+    const profileTrigger = document.querySelector(".profile-trigger");
+    const profilePanel = document.querySelector(".profile-menu-panel");
+    const profilePhotoInput = document.getElementById("profile_photo");
+    const profilePhotoFilename = document.getElementById("profile-photo-filename");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let backdropTimeout;
+    let profileAnimationVersion = 0;
 
     function setProfileMenuOpen(isOpen, restoreFocus) {
         if (!profileMenu || !profileTrigger || !profilePanel) {
             return;
         }
 
-        var animationVersion = ++profileAnimationVersion;
+        const animationVersion = ++profileAnimationVersion;
         profileMenu.classList.toggle("is-open", isOpen);
         profileTrigger.setAttribute("aria-expanded", String(isOpen));
 
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (profilePhotoInput && profilePhotoFilename) {
         profilePhotoInput.addEventListener("change", function () {
-            var selectedFile = profilePhotoInput.files && profilePhotoInput.files.length > 0
+            const selectedFile = profilePhotoInput.files && profilePhotoInput.files.length > 0
                 ? profilePhotoInput.files[0]
                 : null;
             profilePhotoFilename.textContent = selectedFile ? selectedFile.name : "Belum ada foto baru dipilih.";
@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    var collapseStorageKey = "absensi-sidebar-collapsed";
+    const collapseStorageKey = "absensi-sidebar-collapsed";
 
     function setCollapsedState(isCollapsed) {
         if (!appShell || !collapseToggle) {
@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
         setCollapsedState(window.innerWidth > 820 && window.localStorage.getItem(collapseStorageKey) === "true");
 
         collapseToggle.addEventListener("click", function () {
-            var isCollapsed = !appShell.classList.contains("sidebar-collapsed");
+            const isCollapsed = !appShell.classList.contains("sidebar-collapsed");
             setCollapsedState(isCollapsed);
             window.localStorage.setItem(collapseStorageKey, String(isCollapsed));
         });
@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
         menuToggle.setAttribute("aria-label", "Tutup menu navigasi");
         document.body.classList.add("sidebar-open");
 
-        var firstLink = sidebar.querySelector(".side-nav a");
+        const firstLink = sidebar.querySelector(".side-nav a");
         if (firstLink) {
             firstLink.focus();
         }
