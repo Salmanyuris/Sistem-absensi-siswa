@@ -1,21 +1,23 @@
 document.addEventListener("click", function (event) {
-    var button = event.target.closest("[data-password-toggle]");
+    const target = event.target instanceof Element ? event.target : null;
+    const button = target ? target.closest("[data-password-toggle]") : null;
     if (!button) {
         return;
     }
 
-    var input = document.getElementById(button.getAttribute("aria-controls"));
+    const inputId = button.getAttribute("aria-controls");
+    const input = inputId ? document.getElementById(inputId) : null;
     if (!input) {
         return;
     }
 
-    var isVisible = input.type === "password";
+    const isVisible = input.type === "password";
     input.type = isVisible ? "text" : "password";
     button.setAttribute("aria-pressed", String(isVisible));
     button.setAttribute("aria-label", isVisible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
 
-    var visibleIcon = button.querySelector("[data-password-visible]");
-    var hiddenIcon = button.querySelector("[data-password-hidden]");
+    const visibleIcon = button.querySelector("[data-password-visible]");
+    const hiddenIcon = button.querySelector("[data-password-hidden]");
     if (visibleIcon && hiddenIcon) {
         visibleIcon.classList.toggle("hidden", isVisible);
         hiddenIcon.classList.toggle("hidden", !isVisible);

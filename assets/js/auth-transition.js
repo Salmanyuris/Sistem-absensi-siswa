@@ -1,10 +1,10 @@
 (function () {
-    var authPage = document.querySelector(".auth-page");
-    var authCard = document.querySelector(".auth-card");
-    var anime = window.anime;
-    var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var navigationStarted = false;
-    var authPathPattern = /\/(?:login|register|setup-admin|change-password)\.php$/;
+    const authPage = document.querySelector(".auth-page");
+    const authCard = document.querySelector(".auth-card");
+    const anime = window.anime;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const authPathPattern = /\/(?:login|register|setup-admin|change-password)\.php$/;
+    let navigationStarted = false;
 
     if ("scrollRestoration" in window.history) {
         window.history.scrollRestoration = "manual";
@@ -12,10 +12,10 @@
     window.scrollTo(0, 0);
 
     if (authPage && authCard && anime && !prefersReducedMotion) {
-        var isRegisterPage = /\/register\.php$/.test(window.location.pathname);
-        var enteringFrom = isRegisterPage ? 22 : -22;
-        var formElements = authCard.querySelectorAll(".auth-form > div, .auth-form > button");
-        var intro = anime.timeline({ easing: "easeOutExpo" });
+        const isRegisterPage = /\/register\.php$/.test(window.location.pathname);
+        const enteringFrom = isRegisterPage ? 22 : -22;
+        const formElements = authCard.querySelectorAll(".auth-form > div, .auth-form > button");
+        const intro = anime.timeline({ easing: "easeOutExpo" });
 
         anime.set(authPage, { opacity: 0, translateX: enteringFrom, scale: 0.99 });
         anime.set(authCard, { opacity: 0, translateY: 14, scale: 0.985 });
@@ -52,13 +52,13 @@
             return;
         }
 
-        var target = event.target instanceof Element ? event.target : event.target.parentElement;
-        var link = target && target.closest("a[href]");
+        const target = event.target instanceof Element ? event.target : event.target.parentElement;
+        const link = target ? target.closest("a[href]") : null;
         if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) {
             return;
         }
 
-        var destination = new URL(link.href, window.location.href);
+        const destination = new URL(link.href, window.location.href);
         if (
             destination.origin !== window.location.origin ||
             !authPathPattern.test(destination.pathname) ||
@@ -77,7 +77,7 @@
             return;
         }
 
-        var exitDirection = /\/register\.php$/.test(destination.pathname) ? -1 : 1;
+        const exitDirection = /\/register\.php$/.test(destination.pathname) ? -1 : 1;
         anime.remove(authPage);
         anime({
             targets: authPage,
