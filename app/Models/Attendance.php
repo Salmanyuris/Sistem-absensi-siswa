@@ -10,10 +10,14 @@ class Attendance
         $this->connection = $connection;
     }
 
-    public function countAll()
+    public function countAll($grade = "all")
     {
+        $gradeCondition = $this->gradeCondition($grade);
         $statement = $this->prepareStatement(
-            "SELECT COUNT(*) FROM absen",
+            "SELECT COUNT(*)
+             FROM absen a
+             LEFT JOIN siswa s ON s.nis = a.nis
+             WHERE " . $gradeCondition,
             "Gagal menyiapkan jumlah data absensi"
         );
         $this->executeStatement($statement, "Gagal menghitung data absensi");
@@ -29,19 +33,23 @@ class Attendance
         return (int) $count;
     }
 
-    public function paginate($limit, $offset)
+    public function paginate($limit, $offset, $grade = "all")
     {
+        $gradeCondition = $this->gradeCondition($grade);
         $statement = $this->prepareStatement(
-            "SELECT nis, nama, jam_absen, tanggal, status_kehadiran
-             FROM absen ORDER BY tanggal DESC, jam_absen DESC, nis ASC
+            "SELECT a.nis, a.nama, a.jam_absen, a.tanggal, a.status_kehadiran, s.kelas
+             FROM absen a
+             LEFT JOIN siswa s ON s.nis = a.nis
+             WHERE " . $gradeCondition . "
+             ORDER BY a.tanggal DESC, a.jam_absen DESC, a.nis ASC
              LIMIT ? OFFSET ?",
             "Gagal menyiapkan daftar absensi"
         );
         mysqli_stmt_bind_param($statement, "ii", $limit, $offset);
         $this->executeStatement($statement, "Gagal memuat daftar absensi");
 
-        $nis = $name = $time = $date = $status = null;
-        mysqli_stmt_bind_result($statement, $nis, $name, $time, $date, $status);
+        $nis = $name = $time = $date = $status = $class = null;
+        mysqli_stmt_bind_result($statement, $nis, $name, $time, $date, $status, $class);
         $rows = array();
         while (mysqli_stmt_fetch($statement)) {
             $rows[] = array(
@@ -50,11 +58,33 @@ class Attendance
                 "jam_absen" => $time,
                 "tanggal" => $date,
                 "status_kehadiran" => $status,
+                "kelas" => $class,
             );
         }
         $this->closeAfterFetch($statement, "Gagal membaca daftar absensi");
 
         return $rows;
+    }
+
+    private function gradeCondition($grade)
+    {
+        $conditions = array(
+            "X" => "UPPER(TRIM(COALESCE(s.kelas, ''))) REGEXP '^X([[:space:]]|[-/]|$)'",
+            "XI" => "UPPER(TRIM(COALESCE(s.kelas, ''))) REGEXP '^XI([[:space:]]|[-/]|$)'",
+            "XII" => "UPPER(TRIM(COALESCE(s.kelas, ''))) REGEXP '^XII([[:space:]]|[-/]|$)'",
+        );
+
+        if (isset($conditions[$grade])) {
+            return $conditions[$grade];
+        }
+
+        if ($grade === "lainnya") {
+            return "(s.nis IS NULL
+                OR TRIM(COALESCE(s.kelas, '')) = ''
+                OR NOT (" . implode(" OR ", $conditions) . "))";
+        }
+
+        return "1 = 1";
     }
 
     public function find($nis, $date)
