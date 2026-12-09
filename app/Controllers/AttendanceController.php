@@ -28,8 +28,22 @@ class AttendanceController
         $attendanceStatuses = Attendance::STATUSES;
         $pageSize = 10;
         $pageInput = request_string($_GET, "p");
+        $gradeInput = request_string($_GET, "tingkat");
+        $gradeOptions = array(
+            "all" => "Semua tingkat",
+            "X" => "Kelas X",
+            "XI" => "Kelas XI",
+            "XII" => "Kelas XII",
+            "lainnya" => "Lainnya",
+        );
+        $attendanceGrade = $gradeInput === "" ? "all" : $gradeInput;
         $currentPage = 1;
         $filterError = "";
+        if (!isset($gradeOptions[$attendanceGrade])) {
+            $filterError = "Tingkat kelas tidak valid. Pilih kelas yang tersedia.";
+            $attendanceGrade = "all";
+        }
+
         if ($pageInput !== "") {
             $validatedPage = filter_var(
                 $pageInput,
@@ -47,11 +61,11 @@ class AttendanceController
         }
 
         try {
-            $totalRows = $this->model->countAll();
+            $totalRows = $this->model->countAll($attendanceGrade);
             $totalPages = max(1, (int) ceil($totalRows / $pageSize));
             $currentPage = min($currentPage, $totalPages);
             $offset = ($currentPage - 1) * $pageSize;
-            $attendanceRows = $this->model->paginate($pageSize, $offset);
+            $attendanceRows = $this->model->paginate($pageSize, $offset, $attendanceGrade);
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             show_page_error(500, "Absensi gagal dimuat", "Daftar absensi tidak dapat dimuat saat ini.", "index.php?page=home");
@@ -60,8 +74,13 @@ class AttendanceController
         $totalRows = (int) $totalRows;
         $firstResult = $totalRows === 0 ? 0 : $offset + 1;
         $lastResult = min($offset + $pageSize, $totalRows);
-        $pageUrl = function ($targetPage) {
-            return "index.php?" . http_build_query(array("page" => "home", "p" => $targetPage));
+        $pageUrl = function ($targetPage) use ($attendanceGrade) {
+            $parameters = array("page" => "home", "p" => $targetPage);
+            if ($attendanceGrade !== "all") {
+                $parameters["tingkat"] = $attendanceGrade;
+            }
+
+            return "index.php?" . http_build_query($parameters);
         };
 
         include __DIR__ . "/../Views/attendance/index.php";
