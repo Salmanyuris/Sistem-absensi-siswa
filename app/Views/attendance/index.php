@@ -53,13 +53,32 @@
         <div class="panel-heading panel-heading-between flex items-center justify-between gap-4 px-5 py-5">
             <div>
                 <h3 class="text-sm font-semibold text-slate-800">Riwayat absensi</h3>
-                <p class="mt-1 text-xs text-slate-500">Data kehadiran siswa terbaru</p>
+                <p class="mt-1 text-xs text-slate-500"><?= htmlspecialchars($gradeOptions[$attendanceGrade], ENT_QUOTES, "UTF-8") ?> · data kehadiran siswa terbaru</p>
             </div>
             <span class="table-label shrink-0 rounded-md bg-slate-100 px-2.5 py-1.5 text-[10px] font-semibold tracking-wide text-slate-500">TERCATAT</span>
         </div>
         <?php if ($filterError !== "") { ?>
             <div class="student-filter-error mx-5 mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-700" role="alert"><?= htmlspecialchars($filterError, ENT_QUOTES, "UTF-8") ?></div>
         <?php } ?>
+        <nav class="flex flex-wrap gap-2 border-y border-slate-100 bg-slate-50/60 px-5 py-3" aria-label="Kelompok tingkat kelas">
+            <?php foreach ($gradeOptions as $gradeValue => $gradeLabel) { ?>
+                <?php
+                $gradeUrl = $gradeValue === "all"
+                    ? "index.php?page=home"
+                    : "index.php?" . http_build_query(array("page" => "home", "tingkat" => $gradeValue));
+                $gradeIsSelected = $attendanceGrade === $gradeValue;
+                ?>
+                <a
+                    href="<?= htmlspecialchars($gradeUrl, ENT_QUOTES, "UTF-8") ?>"
+                    class="inline-flex min-h-9 items-center rounded-lg border px-3 py-2 text-xs font-medium no-underline transition <?= $gradeIsSelected
+                        ? "border-blue-700 bg-blue-700 text-white"
+                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-100" ?>"
+                    <?= $gradeIsSelected ? 'aria-current="page"' : "" ?>
+                >
+                    <?= htmlspecialchars($gradeLabel, ENT_QUOTES, "UTF-8") ?>
+                </a>
+            <?php } ?>
+        </nav>
         <div class="table-responsive overflow-x-auto px-4 sm:px-5">
             <table class="table modern-table w-full min-w-[760px] border-collapse text-left text-xs text-slate-600">
                 <thead class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
