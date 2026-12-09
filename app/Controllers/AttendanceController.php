@@ -61,7 +61,8 @@ class AttendanceController
         }
 
         try {
-            $totalRows = $this->model->countAll($attendanceGrade);
+            $gradeCounts = $this->model->countsByGrade();
+            $totalRows = $gradeCounts[$attendanceGrade];
             $totalPages = max(1, (int) ceil($totalRows / $pageSize));
             $currentPage = min($currentPage, $totalPages);
             $offset = ($currentPage - 1) * $pageSize;

@@ -10,27 +10,39 @@ class Attendance
         $this->connection = $connection;
     }
 
-    public function countAll($grade = "all")
+    public function countsByGrade()
     {
-        $gradeCondition = $this->gradeCondition($grade);
-        $statement = $this->prepareStatement(
-            "SELECT COUNT(*)
+        $gradeCase = "CASE
+            WHEN " . $this->gradeCondition("XII") . " THEN 'XII'
+            WHEN " . $this->gradeCondition("XI") . " THEN 'XI'
+            WHEN " . $this->gradeCondition("X") . " THEN 'X'
+            ELSE 'lainnya'
+        END";
+        $result = mysqli_query(
+            $this->connection,
+            "SELECT " . $gradeCase . " AS tingkat, COUNT(*) AS jumlah
              FROM absen a
              LEFT JOIN siswa s ON s.nis = a.nis
-             WHERE " . $gradeCondition,
-            "Gagal menyiapkan jumlah data absensi"
+             GROUP BY tingkat"
         );
-        $this->executeStatement($statement, "Gagal menghitung data absensi");
-
-        $count = 0;
-        mysqli_stmt_bind_result($statement, $count);
-        $fetched = mysqli_stmt_fetch($statement);
-        $this->closeAfterFetch($statement, "Gagal membaca jumlah data absensi");
-        if (!$fetched) {
-            throw new RuntimeException("Jumlah data absensi tidak tersedia.");
+        if (!$result) {
+            throw new RuntimeException("Gagal menghitung absensi per tingkat: " . mysqli_error($this->connection));
         }
 
-        return (int) $count;
+        $counts = array(
+            "all" => 0,
+            "X" => 0,
+            "XI" => 0,
+            "XII" => 0,
+            "lainnya" => 0,
+        );
+        while ($row = mysqli_fetch_assoc($result)) {
+            $counts[$row["tingkat"]] = (int) $row["jumlah"];
+            $counts["all"] += (int) $row["jumlah"];
+        }
+        mysqli_free_result($result);
+
+        return $counts;
     }
 
     public function paginate($limit, $offset, $grade = "all")

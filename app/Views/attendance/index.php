@@ -76,6 +76,9 @@
                     <?= $gradeIsSelected ? 'aria-current="page"' : "" ?>
                 >
                     <?= htmlspecialchars($gradeLabel, ENT_QUOTES, "UTF-8") ?>
+                    <span class="ml-2 rounded-full px-1.5 py-0.5 text-[10px] tabular-nums <?= $gradeIsSelected ? "bg-white/15 text-white" : "bg-slate-100 text-slate-500" ?>">
+                        <?= (int) $gradeCounts[$gradeValue] ?>
+                    </span>
                 </a>
             <?php } ?>
         </nav>
