@@ -21,7 +21,7 @@ $authCompactDesktop = ($authCompactDesktop ?? false) === true;
     <script src="assets/js/auth-transition.js" defer></script>
 </head>
 <body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
-    <main class="auth-page <?= $authCompactDesktop ? "auth-page-register" : "" ?> relative isolate mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 px-3 py-1 sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-8 lg:p-10">
+    <main class="auth-page <?= $authCompactDesktop ? "auth-page-register" : "" ?> relative isolate mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 px-4 py-5 sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-8 lg:p-10">
         <div class="auth-background-art pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
             <span class="auth-accent-ring"></span>
             <span class="auth-accent-square"></span>
