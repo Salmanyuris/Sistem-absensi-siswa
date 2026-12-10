@@ -353,35 +353,8 @@
 @media (max-height: 820px) and (max-width: 640px) {
     .auth-panel {
         justify-content: flex-start;
-    }
-
-    .auth-brand {
-        margin-bottom: .375rem;
-    }
-
-    .auth-card {
-        padding: 1rem;
-    }
-
-    .auth-heading {
-        margin-bottom: .375rem;
-    }
-
-    .auth-heading > p:last-child {
-        display: none;
-    }
-
-    .auth-form > :not([hidden]) ~ :not([hidden]) {
-        margin-top: .5rem;
-    }
-
-    .auth-form input {
-        padding-top: .5rem;
-        padding-bottom: .5rem;
-    }
-
-    .auth-footer {
-        margin-top: .25rem;
+        padding-top: .75rem;
+        padding-bottom: .75rem;
     }
 }
 
