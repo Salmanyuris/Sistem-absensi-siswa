@@ -55,4 +55,4 @@ $authCompactDesktop = ($authCompactDesktop ?? false) === true;
                 <img src="assets/images/logo-hitam.png" alt="" width="40" height="31" class="h-8 w-10 flex-none object-contain" aria-hidden="true">
                 <span><strong class="block text-sm font-semibold">RuangKelas</strong><small class="text-xs text-slate-500">Portal administrasi sekolah</small></span>
             </a>
-            <div class="auth-card rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-8">
+            <div class="auth-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
