@@ -319,6 +319,7 @@
     .auth-page {
         min-height: 100svh;
         overflow-x: clip;
+        padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
     }
 
     .auth-card {
