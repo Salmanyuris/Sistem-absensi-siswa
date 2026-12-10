@@ -51,7 +51,7 @@ $authCompactDesktop = ($authCompactDesktop ?? false) === true;
         </section>
 
         <section class="auth-panel relative z-10 mx-auto flex w-full max-w-md flex-col justify-center py-3 sm:py-8 lg:max-w-[440px] lg:px-5">
-            <a href="login.php" class="auth-brand mb-2 flex items-center gap-2 text-slate-800 no-underline sm:mb-6 sm:gap-3 lg:hidden">
+            <a href="login.php" class="auth-brand mb-4 flex items-center gap-2 text-slate-800 no-underline sm:mb-6 sm:gap-3 lg:hidden">
                 <img src="assets/images/logo-hitam.png" alt="" width="40" height="31" class="h-8 w-10 flex-none object-contain" aria-hidden="true">
                 <span><strong class="block text-sm font-semibold">RuangKelas</strong><small class="text-xs text-slate-500">Portal administrasi sekolah</small></span>
             </a>
