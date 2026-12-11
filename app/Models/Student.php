@@ -1,11 +1,15 @@
 <?php
+require_once __DIR__ . "/ActivityLog.php";
+
 class Student
 {
     private $connection;
+    private $activityLog;
 
     public function __construct($connection)
     {
         $this->connection = $connection;
+        $this->activityLog = new ActivityLog($connection);
     }
 
     public function countMatching($search, $gender)
@@ -205,27 +209,41 @@ class Student
         return $history;
     }
 
-    public function create($nis, $name, $class, $address, $gender, $religion)
+    public function create($nis, $name, $class, $address, $gender, $religion, $actor)
     {
-        $statement = mysqli_prepare(
-            $this->connection,
-            "INSERT INTO siswa (nis, nama, kelas, alamat, jenis_kelamin, agama)
-             VALUES (?, ?, ?, ?, ?, ?)"
-        );
-        if (!$statement) {
-            throw new RuntimeException("Gagal menyiapkan penyimpanan siswa: " . mysqli_error($this->connection));
+        if (!mysqli_begin_transaction($this->connection)) {
+            throw new RuntimeException("Gagal memulai penyimpanan siswa: " . mysqli_error($this->connection));
         }
 
-        mysqli_stmt_bind_param($statement, "isssss", $nis, $name, $class, $address, $gender, $religion);
-        $saved = mysqli_stmt_execute($statement);
-        $message = mysqli_stmt_error($statement);
-        mysqli_stmt_close($statement);
-        if (!$saved) {
-            throw new RuntimeException("Gagal menyimpan siswa: " . $message);
+        try {
+            $statement = mysqli_prepare(
+                $this->connection,
+                "INSERT INTO siswa (nis, nama, kelas, alamat, jenis_kelamin, agama)
+                 VALUES (?, ?, ?, ?, ?, ?)"
+            );
+            if (!$statement) {
+                throw new RuntimeException("Gagal menyiapkan penyimpanan siswa: " . mysqli_error($this->connection));
+            }
+
+            mysqli_stmt_bind_param($statement, "isssss", $nis, $name, $class, $address, $gender, $religion);
+            $saved = mysqli_stmt_execute($statement);
+            $message = mysqli_stmt_error($statement);
+            mysqli_stmt_close($statement);
+            if (!$saved) {
+                throw new RuntimeException("Gagal menyimpan siswa: " . $message);
+            }
+
+            $this->activityLog->record($actor, "create", "student", (string) $nis, "Data siswa ditambahkan");
+            if (!mysqli_commit($this->connection)) {
+                throw new RuntimeException("Gagal menyelesaikan penyimpanan siswa: " . mysqli_error($this->connection));
+            }
+        } catch (RuntimeException $exception) {
+            mysqli_rollback($this->connection);
+            throw $exception;
         }
     }
 
-    public function update($nis, $originalNis, $name, $class, $address, $gender, $religion)
+    public function update($nis, $originalNis, $name, $class, $address, $gender, $religion, $actor)
     {
         if (!mysqli_begin_transaction($this->connection)) {
             throw new RuntimeException("Gagal memulai perubahan data siswa: " . mysqli_error($this->connection));
@@ -281,6 +299,19 @@ class Student
             }
         }
 
+        try {
+            $this->activityLog->record(
+                $actor,
+                "update",
+                "student",
+                (string) $originalNis,
+                "Data siswa diperbarui"
+            );
+        } catch (RuntimeException $exception) {
+            mysqli_rollback($this->connection);
+            throw $exception;
+        }
+
         if (!mysqli_commit($this->connection)) {
             $message = mysqli_error($this->connection);
             mysqli_rollback($this->connection);
@@ -288,22 +319,38 @@ class Student
         }
     }
 
-    public function delete($nis)
+    public function delete($nis, $actor)
     {
-        $statement = mysqli_prepare($this->connection, "DELETE FROM siswa WHERE nis = ?");
-        if (!$statement) {
-            throw new RuntimeException("Gagal menyiapkan penghapusan siswa: " . mysqli_error($this->connection));
+        if (!mysqli_begin_transaction($this->connection)) {
+            throw new RuntimeException("Gagal memulai penghapusan siswa: " . mysqli_error($this->connection));
         }
 
-        mysqli_stmt_bind_param($statement, "i", $nis);
-        $deleted = mysqli_stmt_execute($statement);
-        $message = mysqli_stmt_error($statement);
-        $affectedRows = mysqli_stmt_affected_rows($statement);
-        mysqli_stmt_close($statement);
-        if (!$deleted) {
-            throw new RuntimeException("Gagal menghapus siswa: " . $message);
-        }
+        try {
+            $statement = mysqli_prepare($this->connection, "DELETE FROM siswa WHERE nis = ?");
+            if (!$statement) {
+                throw new RuntimeException("Gagal menyiapkan penghapusan siswa: " . mysqli_error($this->connection));
+            }
 
-        return $affectedRows > 0;
+            mysqli_stmt_bind_param($statement, "i", $nis);
+            $deleted = mysqli_stmt_execute($statement);
+            $message = mysqli_stmt_error($statement);
+            $affectedRows = mysqli_stmt_affected_rows($statement);
+            mysqli_stmt_close($statement);
+            if (!$deleted) {
+                throw new RuntimeException("Gagal menghapus siswa: " . $message);
+            }
+
+            if ($affectedRows > 0) {
+                $this->activityLog->record($actor, "delete", "student", (string) $nis, "Data siswa dihapus");
+            }
+            if (!mysqli_commit($this->connection)) {
+                throw new RuntimeException("Gagal menyelesaikan penghapusan siswa: " . mysqli_error($this->connection));
+            }
+
+            return $affectedRows > 0;
+        } catch (RuntimeException $exception) {
+            mysqli_rollback($this->connection);
+            throw $exception;
+        }
     }
 }

@@ -156,7 +156,8 @@ class StudentController
                 $data["kelas"],
                 $data["alamat"],
                 $data["jenis_kelamin"],
-                $data["agama"]
+                $data["agama"],
+                auth_current_user()
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -182,7 +183,8 @@ class StudentController
                 $data["kelas"],
                 $data["alamat"],
                 $data["jenis_kelamin"],
-                $data["agama"]
+                $data["agama"],
+                auth_current_user()
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -202,7 +204,7 @@ class StudentController
             show_page_error(400, "NIS tidak valid", "Data siswa tidak dapat dihapus karena NIS tidak valid.", "index.php?page=data");
         }
         try {
-            $deleted = $this->model->delete($nis);
+            $deleted = $this->model->delete($nis, auth_current_user());
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             show_page_error(500, "Siswa gagal dihapus", "Terjadi kesalahan saat menghapus data siswa.", "index.php?page=data");
