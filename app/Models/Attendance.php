@@ -1,13 +1,17 @@
 <?php
+require_once __DIR__ . "/ActivityLog.php";
+
 class Attendance
 {
-    public const STATUSES = array("Hadir", "Izin", "Sakit", "Alpa");
+    public const STATUSES = array("Hadir", "Terlambat", "Izin", "Sakit", "Alpa");
 
     private $connection;
+    private $activityLog;
 
     public function __construct($connection)
     {
         $this->connection = $connection;
+        $this->activityLog = new ActivityLog($connection);
     }
 
     public function countsByGrade()
@@ -22,7 +26,6 @@ class Attendance
             $this->connection,
             "SELECT " . $gradeCase . " AS tingkat, COUNT(*) AS jumlah
              FROM absen a
-             LEFT JOIN siswa s ON s.nis = a.nis
              GROUP BY tingkat"
         );
         if (!$result) {
@@ -49,9 +52,8 @@ class Attendance
     {
         $gradeCondition = $this->gradeCondition($grade);
         $statement = $this->prepareStatement(
-            "SELECT a.nis, a.nama, a.jam_absen, a.tanggal, a.status_kehadiran, s.kelas
+            "SELECT a.nis, a.nama, a.jam_absen, a.tanggal, a.status_kehadiran, a.kelas
              FROM absen a
-             LEFT JOIN siswa s ON s.nis = a.nis
              WHERE " . $gradeCondition . "
              ORDER BY a.tanggal DESC, a.jam_absen DESC, a.nis ASC
              LIMIT ? OFFSET ?",
@@ -81,9 +83,9 @@ class Attendance
     private function gradeCondition($grade)
     {
         $conditions = array(
-            "X" => "UPPER(TRIM(COALESCE(s.kelas, ''))) REGEXP '^X([[:space:]]|[-/]|$)'",
-            "XI" => "UPPER(TRIM(COALESCE(s.kelas, ''))) REGEXP '^XI([[:space:]]|[-/]|$)'",
-            "XII" => "UPPER(TRIM(COALESCE(s.kelas, ''))) REGEXP '^XII([[:space:]]|[-/]|$)'",
+            "X" => "UPPER(TRIM(COALESCE(a.kelas, ''))) REGEXP '^X([[:space:]]|[-/]|$)'",
+            "XI" => "UPPER(TRIM(COALESCE(a.kelas, ''))) REGEXP '^XI([[:space:]]|[-/]|$)'",
+            "XII" => "UPPER(TRIM(COALESCE(a.kelas, ''))) REGEXP '^XII([[:space:]]|[-/]|$)'",
         );
 
         if (isset($conditions[$grade])) {
@@ -91,8 +93,7 @@ class Attendance
         }
 
         if ($grade === "lainnya") {
-            return "(s.nis IS NULL
-                OR TRIM(COALESCE(s.kelas, '')) = ''
+            return "(TRIM(COALESCE(a.kelas, '')) = ''
                 OR NOT (" . implode(" OR ", $conditions) . "))";
         }
 
@@ -102,15 +103,15 @@ class Attendance
     public function find($nis, $date)
     {
         $statement = $this->prepareStatement(
-            "SELECT nis, nama, jam_absen, tanggal, status_kehadiran
+            "SELECT nis, nama, jam_absen, tanggal, status_kehadiran, kelas
              FROM absen WHERE nis = ? AND tanggal = ?",
             "Gagal menyiapkan data absensi"
         );
         mysqli_stmt_bind_param($statement, "is", $nis, $date);
         $this->executeStatement($statement, "Gagal memuat data absensi");
 
-        $foundNis = $name = $time = $foundDate = $status = null;
-        mysqli_stmt_bind_result($statement, $foundNis, $name, $time, $foundDate, $status);
+        $foundNis = $name = $time = $foundDate = $status = $class = null;
+        mysqli_stmt_bind_result($statement, $foundNis, $name, $time, $foundDate, $status, $class);
         $found = mysqli_stmt_fetch($statement);
         $this->closeAfterFetch($statement, "Gagal membaca data absensi");
 
@@ -120,56 +121,162 @@ class Attendance
             "jam_absen" => $time,
             "tanggal" => $foundDate,
             "status_kehadiran" => $status,
+            "kelas" => $class,
         ) : null;
     }
 
-    public function create($nis, $name, $time, $date, $status)
+    public function create($nis, $name, $time, $date, $status, $actor)
     {
-        $statement = $this->prepareStatement(
-            "INSERT INTO absen (nis, nama, jam_absen, tanggal, status_kehadiran)
-             VALUES (?, ?, ?, ?, ?)",
-            "Gagal menyiapkan penyimpanan absensi"
-        );
-        mysqli_stmt_bind_param($statement, "issss", $nis, $name, $time, $date, $status);
-        $this->executeStatement($statement, "Gagal menyimpan absensi");
-        mysqli_stmt_close($statement);
+        $this->beginTransaction("Gagal memulai pencatatan absensi");
+        try {
+            $class = $this->studentClass($nis);
+            $statement = $this->prepareStatement(
+                "INSERT INTO absen (nis, nama, kelas, jam_absen, tanggal, status_kehadiran)
+                 VALUES (?, ?, ?, ?, ?, ?)",
+                "Gagal menyiapkan penyimpanan absensi"
+            );
+            mysqli_stmt_bind_param($statement, "isssss", $nis, $name, $class, $time, $date, $status);
+            $this->executeStatement($statement, "Gagal menyimpan absensi");
+            mysqli_stmt_close($statement);
+
+            $this->activityLog->record(
+                $actor,
+                "create",
+                "attendance",
+                $nis . "|" . $date,
+                "Absensi ditambahkan"
+            );
+            $this->commitTransaction("Gagal menyelesaikan pencatatan absensi");
+        } catch (RuntimeException $exception) {
+            mysqli_rollback($this->connection);
+            throw $exception;
+        }
     }
 
-    public function update($nis, $name, $time, $date, $status, $originalNis, $originalDate)
+    public function update($nis, $name, $time, $date, $status, $originalNis, $originalDate, $actor)
     {
-        $statement = $this->prepareStatement(
-            "UPDATE absen SET nis = ?, nama = ?, jam_absen = ?, tanggal = ?, status_kehadiran = ?
-             WHERE nis = ? AND tanggal = ?",
-            "Gagal menyiapkan perubahan absensi"
-        );
-        mysqli_stmt_bind_param(
-            $statement,
-            "issssis",
-            $nis,
-            $name,
-            $time,
-            $date,
-            $status,
-            $originalNis,
-            $originalDate
-        );
-        $this->executeStatement($statement, "Gagal menyimpan perubahan absensi");
-        mysqli_stmt_close($statement);
+        $this->beginTransaction("Gagal memulai perubahan absensi");
+        try {
+            $originalClass = $this->attendanceClass($originalNis, $originalDate);
+            if ($originalClass === null) {
+                throw new RuntimeException("Absensi yang akan diubah sudah tidak tersedia.");
+            }
+            $class = (int) $nis === (int) $originalNis
+                ? $originalClass
+                : $this->studentClass($nis);
+
+            $statement = $this->prepareStatement(
+                "UPDATE absen
+                 SET nis = ?, nama = ?, jam_absen = ?, tanggal = ?, status_kehadiran = ?, kelas = ?
+                 WHERE nis = ? AND tanggal = ?",
+                "Gagal menyiapkan perubahan absensi"
+            );
+            mysqli_stmt_bind_param(
+                $statement,
+                "isssssis",
+                $nis,
+                $name,
+                $time,
+                $date,
+                $status,
+                $class,
+                $originalNis,
+                $originalDate
+            );
+            $this->executeStatement($statement, "Gagal menyimpan perubahan absensi");
+            mysqli_stmt_close($statement);
+
+            $this->activityLog->record(
+                $actor,
+                "update",
+                "attendance",
+                $originalNis . "|" . $originalDate,
+                "Absensi diperbarui"
+            );
+            $this->commitTransaction("Gagal menyelesaikan perubahan absensi");
+        } catch (RuntimeException $exception) {
+            mysqli_rollback($this->connection);
+            throw $exception;
+        }
     }
 
-    public function delete($nis, $date)
+    public function delete($nis, $date, $actor)
+    {
+        $this->beginTransaction("Gagal memulai penghapusan absensi");
+        try {
+            $statement = $this->prepareStatement(
+                "DELETE FROM absen WHERE nis = ? AND tanggal = ?",
+                "Gagal menyiapkan penghapusan absensi"
+            );
+            mysqli_stmt_bind_param($statement, "is", $nis, $date);
+            $this->executeStatement($statement, "Gagal menghapus absensi");
+
+            $deleted = mysqli_stmt_affected_rows($statement) > 0;
+            mysqli_stmt_close($statement);
+            if ($deleted) {
+                $this->activityLog->record(
+                    $actor,
+                    "delete",
+                    "attendance",
+                    $nis . "|" . $date,
+                    "Absensi dihapus"
+                );
+            }
+            $this->commitTransaction("Gagal menyelesaikan penghapusan absensi");
+
+            return $deleted;
+        } catch (RuntimeException $exception) {
+            mysqli_rollback($this->connection);
+            throw $exception;
+        }
+    }
+
+    private function studentClass($nis)
     {
         $statement = $this->prepareStatement(
-            "DELETE FROM absen WHERE nis = ? AND tanggal = ?",
-            "Gagal menyiapkan penghapusan absensi"
+            "SELECT kelas FROM siswa WHERE nis = ?",
+            "Gagal menyiapkan pembacaan kelas siswa"
+        );
+        mysqli_stmt_bind_param($statement, "i", $nis);
+        $this->executeStatement($statement, "Gagal membaca kelas siswa");
+        $class = null;
+        mysqli_stmt_bind_result($statement, $class);
+        $found = mysqli_stmt_fetch($statement);
+        $this->closeAfterFetch($statement, "Gagal membaca kelas siswa");
+
+        return $found && $class !== null ? $class : "";
+    }
+
+    private function attendanceClass($nis, $date)
+    {
+        $statement = $this->prepareStatement(
+            "SELECT kelas FROM absen WHERE nis = ? AND tanggal = ? FOR UPDATE",
+            "Gagal menyiapkan pembacaan kelas absensi"
         );
         mysqli_stmt_bind_param($statement, "is", $nis, $date);
-        $this->executeStatement($statement, "Gagal menghapus absensi");
+        $this->executeStatement($statement, "Gagal membaca kelas absensi");
+        $class = null;
+        mysqli_stmt_bind_result($statement, $class);
+        $found = mysqli_stmt_fetch($statement);
+        $this->closeAfterFetch($statement, "Gagal membaca kelas absensi");
 
-        $affectedRows = mysqli_stmt_affected_rows($statement);
-        mysqli_stmt_close($statement);
+        return $found ? $class : null;
+    }
 
-        return $affectedRows > 0;
+    private function beginTransaction($failureMessage)
+    {
+        if (!mysqli_begin_transaction($this->connection)) {
+            throw new RuntimeException($failureMessage . ": " . mysqli_error($this->connection));
+        }
+    }
+
+    private function commitTransaction($failureMessage)
+    {
+        if (!mysqli_commit($this->connection)) {
+            $message = mysqli_error($this->connection);
+            mysqli_rollback($this->connection);
+            throw new RuntimeException($failureMessage . ": " . $message);
+        }
     }
 
     private function prepareStatement($sql, $failureMessage)

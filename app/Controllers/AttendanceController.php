@@ -123,7 +123,8 @@ class AttendanceController
                 $attendance["nama"],
                 $attendance["jam_absen"],
                 $attendance["tanggal"],
-                $attendance["status_kehadiran"]
+                $attendance["status_kehadiran"],
+                auth_current_user()
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -154,7 +155,8 @@ class AttendanceController
                 $attendance["tanggal"],
                 $attendance["status_kehadiran"],
                 $originalNis,
-                $originalDate
+                $originalDate,
+                auth_current_user()
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -176,7 +178,7 @@ class AttendanceController
         }
 
         try {
-            $deleted = $this->model->delete($nis, $date);
+            $deleted = $this->model->delete($nis, $date, auth_current_user());
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             show_page_error(500, "Absensi gagal dihapus", "Terjadi kesalahan saat menghapus data absensi.", "index.php?page=home");
