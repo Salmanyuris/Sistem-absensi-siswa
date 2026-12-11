@@ -26,6 +26,7 @@
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Belum tercatat</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-amber-600"><?= $summary["unrecorded_students"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Catatan hari ini</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-slate-800"><?= $summary["records"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Hadir</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-emerald-700"><?= $summary["present"] ?></strong></div>
+        <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Terlambat</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-amber-600"><?= $summary["late"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Izin</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-sky-700"><?= $summary["excused"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Sakit</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-violet-700"><?= $summary["sick"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-4"><span class="block text-xs text-slate-500">Alpa</span><strong class="mt-2 block text-2xl font-semibold tabular-nums text-rose-700"><?= $summary["absent"] ?></strong></div>
@@ -38,15 +39,16 @@
         <p class="mt-1 text-xs text-slate-500">Jumlah catatan absensi per hari dan rincian statusnya.</p>
     </div>
     <div class="table-responsive overflow-x-auto px-4 pb-2 sm:px-6">
-        <table class="table modern-table w-full min-w-[640px] table-fixed border-collapse text-xs text-slate-600">
+        <table class="table modern-table w-full min-w-[720px] table-fixed border-collapse text-xs text-slate-600">
             <thead>
                 <tr class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                     <th scope="col" class="w-[28%] rounded-l-lg px-4 py-3 text-left">Tanggal</th>
-                    <th scope="col" class="w-[14.4%] px-2 py-3 text-center">Total catatan</th>
-                    <th scope="col" class="w-[14.4%] px-2 py-3 text-center">Hadir</th>
-                    <th scope="col" class="w-[14.4%] px-2 py-3 text-center">Izin</th>
-                    <th scope="col" class="w-[14.4%] px-2 py-3 text-center">Sakit</th>
-                    <th scope="col" class="w-[14.4%] rounded-r-lg px-2 py-3 text-center">Alpa</th>
+                    <th scope="col" class="w-[12%] px-2 py-3 text-center">Total catatan</th>
+                    <th scope="col" class="w-[12%] px-2 py-3 text-center">Hadir</th>
+                    <th scope="col" class="w-[12%] px-2 py-3 text-center">Terlambat</th>
+                    <th scope="col" class="w-[12%] px-2 py-3 text-center">Izin</th>
+                    <th scope="col" class="w-[12%] px-2 py-3 text-center">Sakit</th>
+                    <th scope="col" class="w-[12%] rounded-r-lg px-2 py-3 text-center">Alpa</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -55,6 +57,7 @@
                         <td class="whitespace-nowrap px-4 py-3.5 text-left font-medium text-slate-700"><?= htmlspecialchars($day["tanggal"], ENT_QUOTES, "UTF-8") ?></td>
                         <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["records"] ?></td>
                         <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["present"] ?></td>
+                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["late"] ?></td>
                         <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["excused"] ?></td>
                         <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["sick"] ?></td>
                         <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["absent"] ?></td>

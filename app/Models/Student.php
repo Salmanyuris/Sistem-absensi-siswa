@@ -170,7 +170,7 @@ class Student
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT tanggal, jam_absen, status_kehadiran
+            "SELECT tanggal, kelas, jam_absen, status_kehadiran
              FROM absen WHERE nis = ? ORDER BY tanggal DESC, jam_absen DESC LIMIT 10"
         );
         if (!$statement) {
@@ -184,12 +184,13 @@ class Student
             throw new RuntimeException("Gagal memuat riwayat absensi siswa: " . $message);
         }
 
-        $date = $time = $status = null;
-        mysqli_stmt_bind_result($statement, $date, $time, $status);
+        $date = $class = $time = $status = null;
+        mysqli_stmt_bind_result($statement, $date, $class, $time, $status);
         $history = array();
         while (mysqli_stmt_fetch($statement)) {
             $history[] = array(
                 "tanggal" => $date,
+                "kelas" => $class,
                 "jam_absen" => $time,
                 "status_kehadiran" => $status,
             );

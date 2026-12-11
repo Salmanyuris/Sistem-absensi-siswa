@@ -12,7 +12,13 @@ class AttendanceReport
     {
         $result = mysqli_query(
             $this->connection,
-            "SELECT DISTINCT kelas FROM siswa WHERE kelas <> '' ORDER BY kelas ASC"
+            "SELECT kelas
+             FROM (
+                SELECT kelas FROM siswa WHERE TRIM(kelas) <> ''
+                UNION
+                SELECT kelas FROM absen WHERE TRIM(kelas) <> ''
+             ) AS available_classes
+             ORDER BY kelas ASC"
         );
         if (!$result) {
             throw new RuntimeException("Gagal memuat pilihan kelas: " . mysqli_error($this->connection));
@@ -32,14 +38,14 @@ class AttendanceReport
             $this->connection,
             "SELECT COUNT(*), COUNT(DISTINCT a.nis),
                 SUM(a.status_kehadiran = 'Hadir'),
+                SUM(a.status_kehadiran = 'Terlambat'),
                 SUM(a.status_kehadiran = 'Izin'),
                 SUM(a.status_kehadiran = 'Sakit'),
                 SUM(a.status_kehadiran = 'Alpa')
              FROM absen a
-             LEFT JOIN siswa s ON s.nis = a.nis
              WHERE (? = '' OR a.tanggal >= ?)
                AND (? = '' OR a.tanggal <= ?)
-               AND (? = '' OR s.kelas = ?)
+               AND (? = '' OR a.kelas = ?)
                AND (? = '' OR a.status_kehadiran = ?)"
         );
         if (!$statement) {
@@ -64,8 +70,8 @@ class AttendanceReport
             throw new RuntimeException("Gagal menghitung ringkasan rekap: " . $message);
         }
 
-        $records = $students = $present = $excused = $sick = $absent = 0;
-        mysqli_stmt_bind_result($statement, $records, $students, $present, $excused, $sick, $absent);
+        $records = $students = $present = $late = $excused = $sick = $absent = 0;
+        mysqli_stmt_bind_result($statement, $records, $students, $present, $late, $excused, $sick, $absent);
         $fetched = mysqli_stmt_fetch($statement);
         $fetchError = mysqli_stmt_errno($statement);
         $fetchMessage = mysqli_stmt_error($statement);
@@ -78,6 +84,7 @@ class AttendanceReport
             "records" => (int) $records,
             "students" => (int) $students,
             "present" => (int) $present,
+            "late" => (int) $late,
             "excused" => (int) $excused,
             "sick" => (int) $sick,
             "absent" => (int) $absent,
@@ -88,12 +95,11 @@ class AttendanceReport
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT a.nis, a.nama, a.jam_absen, a.tanggal, a.status_kehadiran, s.kelas
+            "SELECT a.nis, a.nama, a.jam_absen, a.tanggal, a.status_kehadiran, a.kelas
              FROM absen a
-             LEFT JOIN siswa s ON s.nis = a.nis
              WHERE (? = '' OR a.tanggal >= ?)
                AND (? = '' OR a.tanggal <= ?)
-               AND (? = '' OR s.kelas = ?)
+               AND (? = '' OR a.kelas = ?)
                AND (? = '' OR a.status_kehadiran = ?)
              ORDER BY a.tanggal DESC, a.jam_absen DESC, a.nis ASC"
         );

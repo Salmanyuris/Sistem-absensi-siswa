@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../../app-helpers.php";
 auth_require_authenticated();
+require_once __DIR__ . "/../Models/Attendance.php";
 require_once __DIR__ . "/../Models/AttendanceReport.php";
 require_once __DIR__ . "/../../koneksi.php";
 
@@ -34,6 +35,7 @@ class ReportController
             "records" => 0,
             "students" => 0,
             "present" => 0,
+            "late" => 0,
             "excused" => 0,
             "sick" => 0,
             "absent" => 0,
@@ -147,7 +149,7 @@ class ReportController
 
     private function attendanceStatuses()
     {
-        return array("Hadir", "Izin", "Sakit", "Alpa");
+        return Attendance::STATUSES;
     }
 
     private function safeCsvCell($value)

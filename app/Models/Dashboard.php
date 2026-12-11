@@ -17,6 +17,7 @@ class Dashboard
                 COUNT(*),
                 COUNT(DISTINCT nis),
                 SUM(status_kehadiran = 'Hadir'),
+                SUM(status_kehadiran = 'Terlambat'),
                 SUM(status_kehadiran = 'Izin'),
                 SUM(status_kehadiran = 'Sakit'),
                 SUM(status_kehadiran = 'Alpa')
@@ -34,13 +35,14 @@ class Dashboard
             throw new RuntimeException("Gagal menghitung ringkasan dashboard: " . $message);
         }
 
-        $students = $records = $recordedStudents = $present = $excused = $sick = $absent = 0;
+        $students = $records = $recordedStudents = $present = $late = $excused = $sick = $absent = 0;
         mysqli_stmt_bind_result(
             $statement,
             $students,
             $records,
             $recordedStudents,
             $present,
+            $late,
             $excused,
             $sick,
             $absent
@@ -59,6 +61,7 @@ class Dashboard
             "recorded_students" => (int) $recordedStudents,
             "unrecorded_students" => max(0, (int) $students - (int) $recordedStudents),
             "present" => (int) $present,
+            "late" => (int) $late,
             "excused" => (int) $excused,
             "sick" => (int) $sick,
             "absent" => (int) $absent,
@@ -71,6 +74,7 @@ class Dashboard
             $this->connection,
             "SELECT tanggal, COUNT(*),
                 SUM(status_kehadiran = 'Hadir'),
+                SUM(status_kehadiran = 'Terlambat'),
                 SUM(status_kehadiran = 'Izin'),
                 SUM(status_kehadiran = 'Sakit'),
                 SUM(status_kehadiran = 'Alpa')
@@ -90,13 +94,14 @@ class Dashboard
             throw new RuntimeException("Gagal memuat tren kehadiran: " . $message);
         }
 
-        $date = $records = $present = $excused = $sick = $absent = null;
-        mysqli_stmt_bind_result($statement, $date, $records, $present, $excused, $sick, $absent);
+        $date = $records = $present = $late = $excused = $sick = $absent = null;
+        mysqli_stmt_bind_result($statement, $date, $records, $present, $late, $excused, $sick, $absent);
         $days = array();
         while (mysqli_stmt_fetch($statement)) {
             $days[$date] = array(
                 "records" => (int) $records,
                 "present" => (int) $present,
+                "late" => (int) $late,
                 "excused" => (int) $excused,
                 "sick" => (int) $sick,
                 "absent" => (int) $absent,

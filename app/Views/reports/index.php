@@ -54,10 +54,11 @@
         <p class="attendance-filter-note mx-5 mt-4 rounded-lg bg-amber-50 px-3 py-2.5 text-xs text-amber-800">Belum ada kelas. Lengkapi data kelas pada menu Data siswa.</p>
     <?php } ?>
 
-    <div class="attendance-summary grid grid-cols-2 gap-3 px-5 py-5 sm:grid-cols-3 xl:grid-cols-6">
+    <div class="attendance-summary grid grid-cols-2 gap-3 px-5 py-5 sm:grid-cols-3 xl:grid-cols-7">
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3.5"><span class="block text-xs text-slate-500">Catatan absensi</span><strong class="mt-1.5 block text-xl font-semibold tabular-nums text-slate-800"><?= $summary["records"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3.5"><span class="block text-xs text-slate-500">Siswa tercatat</span><strong class="mt-1.5 block text-xl font-semibold tabular-nums text-blue-700"><?= $summary["students"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3.5"><span class="block text-xs text-slate-500">Hadir</span><strong class="mt-1.5 block text-xl font-semibold tabular-nums text-emerald-700"><?= $summary["present"] ?></strong></div>
+        <div class="rounded-lg border border-amber-100 bg-amber-50/70 p-3.5"><span class="block text-xs text-amber-700">Terlambat</span><strong class="mt-1.5 block text-xl font-semibold tabular-nums text-amber-700"><?= $summary["late"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3.5"><span class="block text-xs text-slate-500">Izin</span><strong class="mt-1.5 block text-xl font-semibold tabular-nums text-sky-700"><?= $summary["excused"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3.5"><span class="block text-xs text-slate-500">Sakit</span><strong class="mt-1.5 block text-xl font-semibold tabular-nums text-violet-700"><?= $summary["sick"] ?></strong></div>
         <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3.5"><span class="block text-xs text-slate-500">Alpa</span><strong class="mt-1.5 block text-xl font-semibold tabular-nums text-rose-700"><?= $summary["absent"] ?></strong></div>
@@ -87,7 +88,7 @@
                             ? htmlspecialchars($attendance["kelas"], ENT_QUOTES, "UTF-8")
                             : "Belum diatur" ?></td>
                         <td class="whitespace-nowrap px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance["jam_absen"], ENT_QUOTES, "UTF-8") ?></span></td>
-                        <td class="px-3 py-3.5"><span class="attendance-status inline-flex whitespace-nowrap rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-medium text-blue-700"><?= htmlspecialchars($attendance["status_kehadiran"], ENT_QUOTES, "UTF-8") ?></span></td>
+                        <td class="px-3 py-3.5"><span class="attendance-status inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium <?= $attendance["status_kehadiran"] === "Terlambat" ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700" ?>"><?= htmlspecialchars($attendance["status_kehadiran"], ENT_QUOTES, "UTF-8") ?></span></td>
                     </tr>
                 <?php } ?>
                 <?php if ($filterError === "" && count($attendanceRows) === 0) { ?>
