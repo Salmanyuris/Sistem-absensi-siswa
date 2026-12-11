@@ -10,6 +10,7 @@ $pageTitles = array(
     'tambah' => 'Tambah siswa',
     'rekap' => 'Rekap absensi',
     'access' => 'Manajemen akses',
+    'activity' => 'Log aktivitas',
     'profile' => 'Pengaturan profil',
 );
 $requestedPage = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'dashboard';
@@ -23,6 +24,10 @@ if ($page === 'profile') {
     require_once __DIR__ . "/app/Controllers/ProfileController.php";
     $profileController = new ProfileController();
     $profileController->handlePost();
+}
+if ($page === 'activity') {
+    require_once __DIR__ . "/app/Controllers/ActivityController.php";
+    $activityController = new ActivityController();
 }
 $currentUser = auth_current_user();
 $roleLabel = $currentUser["role"] === "admin" ? "Administrator" : "Guru";
@@ -115,6 +120,14 @@ $csrfToken = csrf_token();
                                 <path d="M17 8v6m-3-3h6" />
                             </svg>
                         </span><span class="nav-label">Manajemen akses</span>
+                    </a>
+                    <a class="<?= $page === 'activity' ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= $page === 'activity' ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=activity" aria-label="Log aktivitas" data-tooltip="Log aktivitas" <?= $page === 'activity' ? 'aria-current="page"' : '' ?>>
+                        <span class="nav-icon inline-flex h-6 w-6 flex-none items-center justify-center text-slate-400 transition-colors" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M4 5h16M4 12h16M4 19h16" />
+                                <circle cx="7" cy="5" r="1" /><circle cx="7" cy="12" r="1" /><circle cx="7" cy="19" r="1" />
+                            </svg>
+                        </span><span class="nav-label">Log aktivitas</span>
                     </a>
                 <?php } ?>
             </nav>
@@ -212,6 +225,9 @@ $csrfToken = csrf_token();
                         break;
                     case 'profile':
                         $profileController->index();
+                        break;
+                    case 'activity':
+                        $activityController->index();
                         break;
                     case 'home':
                     default:
