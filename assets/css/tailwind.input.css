@@ -358,6 +358,39 @@
         padding-left: .875rem;
     }
 
+    .dashboard-hero {
+        align-items: stretch;
+        padding: 1.125rem;
+    }
+
+    .dashboard-hero-copy,
+    .dashboard-hero-actions {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dashboard-hero-copy h2 {
+        font-size: 1.2rem;
+        line-height: 1.55rem;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem;
+    }
+
+    .dashboard-hero-actions .date-pill,
+    .dashboard-hero-actions a {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        padding-right: .5rem;
+        padding-left: .5rem;
+        text-align: center;
+    }
+
     .page-intro {
         gap: .75rem;
     }
@@ -370,6 +403,98 @@
     .page-intro-actions > *,
     .dashboard-links > * {
         flex: 1 1 auto;
+    }
+
+    .dashboard-kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .5rem;
+        padding-right: .75rem;
+        padding-bottom: .75rem;
+        padding-left: .75rem;
+    }
+
+    .dashboard-kpi {
+        min-width: 0;
+        padding: .625rem;
+    }
+
+    .dashboard-kpi-label {
+        min-height: 2rem;
+        font-size: .625rem;
+        line-height: .9rem;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-kpi-value {
+        margin-top: .25rem;
+        font-size: 1.25rem;
+        line-height: 1.5rem;
+    }
+
+    .dashboard-week-panel > .panel-heading {
+        padding: 1rem .875rem .75rem;
+    }
+
+    .dashboard-week-panel .dashboard-week-table tbody > tr:not(.mobile-empty-row) {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+
+    .dashboard-week-table td[data-label="Tanggal"] {
+        grid-column: span 6;
+        align-items: flex-start;
+        padding-right: .5rem !important;
+        padding-left: .75rem !important;
+    }
+
+    .dashboard-week-table td[data-label="Total catatan"] {
+        grid-column: span 4;
+        align-items: flex-end;
+        padding-right: .75rem !important;
+        padding-left: .25rem !important;
+        text-align: right;
+    }
+
+    .dashboard-week-table td[data-label="Hadir"],
+    .dashboard-week-table td[data-label="Terlambat"],
+    .dashboard-week-table td[data-label="Izin"],
+    .dashboard-week-table td[data-label="Sakit"],
+    .dashboard-week-table td[data-label="Alpa"] {
+        grid-column: span 2;
+        align-items: center;
+        padding: .45rem .125rem .55rem !important;
+        text-align: center;
+        font-size: .875rem;
+        font-weight: 600;
+        line-height: 1rem;
+    }
+
+    .dashboard-week-table td[data-label="Hadir"]::before,
+    .dashboard-week-table td[data-label="Terlambat"]::before,
+    .dashboard-week-table td[data-label="Izin"]::before,
+    .dashboard-week-table td[data-label="Sakit"]::before,
+    .dashboard-week-table td[data-label="Alpa"]::before {
+        font-size: .5625rem;
+        line-height: .75rem;
+        letter-spacing: 0;
+    }
+
+    .dashboard-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem;
+        padding-right: .75rem;
+        padding-left: .75rem;
+    }
+
+    .dashboard-links > a {
+        min-width: 0;
+        padding-right: .5rem;
+        padding-left: .5rem;
+        text-align: center;
+    }
+
+    .dashboard-links > .dashboard-primary-link {
+        grid-column: 1 / -1;
     }
 
     .table-responsive {
