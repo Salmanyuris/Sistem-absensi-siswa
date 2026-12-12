@@ -33,6 +33,7 @@ class DashboardController
                 "summary" => isset($weeklyRows[$date]) ? $weeklyRows[$date] : array(
                     "records" => 0,
                     "present" => 0,
+                    "late" => 0,
                     "excused" => 0,
                     "sick" => 0,
                     "absent" => 0,
