@@ -4,7 +4,10 @@
         <p class="mt-1 text-sm text-slate-500">Filter catatan berdasarkan tanggal, kelas, dan status kehadiran.</p>
     </div>
     <?php if ($filterError === "") { ?>
-        <a href="<?= htmlspecialchars($exportUrl, ENT_QUOTES, "UTF-8") ?>" class="btn btn-light inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 no-underline transition hover:bg-slate-50">Unduh CSV</a>
+        <div class="flex flex-wrap gap-2">
+            <a href="<?= htmlspecialchars($exportUrl, ENT_QUOTES, "UTF-8") ?>" class="btn btn-light inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 no-underline transition hover:bg-slate-50">Unduh CSV</a>
+            <a href="<?= htmlspecialchars($exportPdfUrl, ENT_QUOTES, "UTF-8") ?>" class="btn inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white no-underline transition hover:bg-blue-800">Unduh PDF</a>
+        </div>
     <?php } ?>
 </div>
 

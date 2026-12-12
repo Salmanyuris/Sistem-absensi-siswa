@@ -4,15 +4,17 @@ Sistem Absensi Siswa adalah aplikasi web untuk mencatat kehadiran, mengelola dat
 
 ## Gambaran Umum
 
-Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta menyediakan dashboard ringkasan dan ekspor rekap dalam format CSV.
+Aplikasi ini mendukung pencatatan status hadir, terlambat, izin, sakit, atau alpa, serta menyediakan dashboard ringkasan, log aktivitas, dan ekspor rekap dalam format CSV maupun PDF.
 
 ## Fitur
 
 - Mengelola data absensi melalui alur tambah, lihat, ubah, dan hapus.
-- Mencatat status kehadiran: **Hadir**, **Izin**, **Sakit**, atau **Alpa**.
+- Mencatat status kehadiran: **Hadir**, **Terlambat**, **Izin**, **Sakit**, atau **Alpa**.
+- Menyimpan snapshot kelas pada setiap absensi agar laporan historis tetap akurat saat siswa naik kelas.
 - Menampilkan ringkasan harian dan tren kehadiran tujuh hari terakhir.
 - Memfilter dan merekap absensi berdasarkan rentang tanggal, kelas, serta status.
-- Mengunduh hasil rekap dalam format CSV.
+- Mengunduh hasil rekap dalam format CSV atau PDF dengan filter yang sama.
+- Mencatat aktivitas tambah, ubah, dan hapus data siswa maupun absensi; log tersedia untuk administrator.
 - Mengelola data siswa beserta kelas, riwayat kehadiran, dan informasi detail.
 - Mencari siswa berdasarkan NIS atau nama dengan filter jenis kelamin.
 - Mengurutkan dan membagi daftar siswa serta absensi ke dalam halaman.
@@ -30,13 +32,15 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
 
 - **Bahasa:** PHP dengan ekstensi MySQLi dan Fileinfo
 - **Database:** MySQL atau MariaDB
+- **PDF:** Dompdf melalui Composer
 - **Antarmuka:** Tailwind CSS (stylesheet lokal, tanpa CDN)
 - **Animasi:** Anime.js (file lokal, tanpa CDN)
 - **Arsitektur:** MVC ringan dalam folder `app/`
 
 ## Persyaratan
 
-- PHP 7.3 atau lebih baru beserta ekstensi `mysqli` dan `fileinfo`
+- PHP 7.3 atau lebih baru beserta ekstensi `mysqli`, `fileinfo`, dan `dom`
+- Composer untuk memasang Dompdf
 - MySQL atau MariaDB
 - Web server lokal, seperti Laragon atau XAMPP
 - PHP built-in server dapat digunakan sebagai alternatif
@@ -51,6 +55,14 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
    cd Sistem-absensi-siswa
    ```
 
+   Pasang dependensi PDF sebelum menjalankan aplikasi:
+
+   ```bash
+   composer install --no-interaction
+   ```
+
+   Folder `vendor/` dibuat oleh Composer dan tidak perlu dimasukkan ke repository.
+
 2. Jalankan MySQL/MariaDB.
 
 3. Buat database beserta tabel dengan mengimpor file [`absensi.sql`](./absensi.sql) melalui phpMyAdmin atau MySQL client. File ini membuat database `absensi`, tabel `siswa` dan `absen`, serta beberapa data contoh. Impor file satu kali untuk instalasi baru.
@@ -58,6 +70,7 @@ Aplikasi ini mendukung pencatatan status hadir, izin, sakit, atau alpa, serta me
    Untuk database yang sudah ada:
    - Jalankan [`migrasi-kelas-siswa.sql`](./migrasi-kelas-siswa.sql) sekali untuk menambah informasi kelas.
    - Jalankan [`migrasi-status-kehadiran.sql`](./migrasi-status-kehadiran.sql) sekali untuk menambahkan status kehadiran.
+   - Setelah kedua migrasi tersebut, jalankan [`migrasi-kehadiran-lanjutan.sql`](./migrasi-kehadiran-lanjutan.sql) sekali untuk menambahkan status terlambat, snapshot kelas absensi, dan tabel log aktivitas. Migrasi ini menyalin kelas siswa saat ini ke catatan absensi lama; jalankan hanya satu kali.
    
    Data absensi lama akan otomatis diberi status `Hadir`.
 
@@ -122,6 +135,8 @@ Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/`.
 | Data siswa | `index.php?page=data` | Melihat dan mengelola informasi siswa |
 | Rekap | `index.php?page=rekap` | Memfilter catatan berdasarkan tanggal, kelas, dan status |
 | Ekspor rekap | `export-rekap.php` | Mengunduh hasil filter rekap sebagai CSV |
+| Ekspor PDF | `export-rekap-pdf.php` | Mengunduh hasil filter rekap sebagai PDF |
+| Log aktivitas | `index.php?page=activity` | Melihat perubahan data siswa dan absensi (administrator) |
 | Detail siswa | `index.php?page=detail&id=<NIS>` | Melihat identitas dan riwayat kehadiran |
 | Tambah siswa | `index.php?page=tambah` | Memasukkan data siswa baru |
 
@@ -149,6 +164,7 @@ koneksi.php     # Konfigurasi koneksi database
 - **Login atau manajemen akun belum disiapkan:** Jalankan migrasi login, akses, dan profil sesuai urutan di bagian Instalasi, lalu buat akun administrator dari komputer server melalui `setup-admin.php`.
 - **Guru lupa kata sandi:** Minta administrator meresetnya melalui Manajemen akses. Bagikan sandi sementara secara pribadi; pengguna wajib menggantinya saat masuk.
 - **Tabel atau kolom tidak ditemukan:** Jalankan [`absensi.sql`](./absensi.sql) untuk instalasi baru atau jalankan file migrasi yang sesuai untuk database lama.
+- **Ekspor PDF gagal:** Pastikan `composer install --no-interaction` sudah dijalankan dan ekstensi PHP `dom` aktif.
 - **Halaman tidak dapat dibuka:** Pastikan folder proyek berada di document root Laragon/XAMPP atau jalankan server PHP dari folder proyek.
 
 ## Catatan
