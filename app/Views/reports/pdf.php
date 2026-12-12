@@ -95,6 +95,7 @@
                 <th>Nama siswa</th>
                 <th>Kelas</th>
                 <th>Jam masuk</th>
+                <th>Jam keluar</th>
                 <th>Status</th>
             </tr>
         </thead>
@@ -107,12 +108,13 @@
                     <td><?= htmlspecialchars($attendance["nama"], ENT_QUOTES, "UTF-8") ?></td>
                     <td><?= htmlspecialchars($attendance["kelas"] !== null && $attendance["kelas"] !== "" ? $attendance["kelas"] : "Belum diatur", ENT_QUOTES, "UTF-8") ?></td>
                     <td><?= htmlspecialchars($attendance["jam_absen"], ENT_QUOTES, "UTF-8") ?></td>
+                    <td><?= htmlspecialchars($attendance["jam_keluar"] === null ? "—" : $attendance["jam_keluar"], ENT_QUOTES, "UTF-8") ?></td>
                     <td><?= htmlspecialchars($attendance["status_kehadiran"], ENT_QUOTES, "UTF-8") ?></td>
                 </tr>
             <?php } ?>
             <?php if (count($rows) === 0) { ?>
                 <tr>
-                    <td class="center muted" colspan="7">Tidak ada catatan absensi yang sesuai dengan filter.</td>
+                    <td class="center muted" colspan="8">Tidak ada catatan absensi yang sesuai dengan filter.</td>
                 </tr>
             <?php } ?>
         </tbody>

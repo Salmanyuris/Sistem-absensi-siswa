@@ -52,7 +52,7 @@ class Attendance
     {
         $gradeCondition = $this->gradeCondition($grade);
         $statement = $this->prepareStatement(
-            "SELECT a.nis, a.nama, a.jam_absen, a.tanggal, a.status_kehadiran, a.kelas
+            "SELECT a.nis, a.nama, a.jam_absen, a.jam_keluar, a.tanggal, a.status_kehadiran, a.kelas
              FROM absen a
              WHERE " . $gradeCondition . "
              ORDER BY a.tanggal DESC, a.jam_absen DESC, a.nis ASC
@@ -62,14 +62,15 @@ class Attendance
         mysqli_stmt_bind_param($statement, "ii", $limit, $offset);
         $this->executeStatement($statement, "Gagal memuat daftar absensi");
 
-        $nis = $name = $time = $date = $status = $class = null;
-        mysqli_stmt_bind_result($statement, $nis, $name, $time, $date, $status, $class);
+        $nis = $name = $time = $checkoutTime = $date = $status = $class = null;
+        mysqli_stmt_bind_result($statement, $nis, $name, $time, $checkoutTime, $date, $status, $class);
         $rows = array();
         while (mysqli_stmt_fetch($statement)) {
             $rows[] = array(
                 "nis" => $nis,
                 "nama" => $name,
                 "jam_absen" => $time,
+                "jam_keluar" => $checkoutTime,
                 "tanggal" => $date,
                 "status_kehadiran" => $status,
                 "kelas" => $class,
@@ -103,15 +104,15 @@ class Attendance
     public function find($nis, $date)
     {
         $statement = $this->prepareStatement(
-            "SELECT nis, nama, jam_absen, tanggal, status_kehadiran, kelas
+            "SELECT nis, nama, jam_absen, jam_keluar, tanggal, status_kehadiran, kelas
              FROM absen WHERE nis = ? AND tanggal = ?",
             "Gagal menyiapkan data absensi"
         );
         mysqli_stmt_bind_param($statement, "is", $nis, $date);
         $this->executeStatement($statement, "Gagal memuat data absensi");
 
-        $foundNis = $name = $time = $foundDate = $status = $class = null;
-        mysqli_stmt_bind_result($statement, $foundNis, $name, $time, $foundDate, $status, $class);
+        $foundNis = $name = $time = $checkoutTime = $foundDate = $status = $class = null;
+        mysqli_stmt_bind_result($statement, $foundNis, $name, $time, $checkoutTime, $foundDate, $status, $class);
         $found = mysqli_stmt_fetch($statement);
         $this->closeAfterFetch($statement, "Gagal membaca data absensi");
 
@@ -119,6 +120,7 @@ class Attendance
             "nis" => $foundNis,
             "nama" => $name,
             "jam_absen" => $time,
+            "jam_keluar" => $checkoutTime,
             "tanggal" => $foundDate,
             "status_kehadiran" => $status,
             "kelas" => $class,
@@ -153,7 +155,7 @@ class Attendance
         }
     }
 
-    public function update($nis, $name, $time, $date, $status, $originalNis, $originalDate, $actor)
+    public function update($nis, $name, $time, $checkoutTime, $date, $status, $originalNis, $originalDate, $actor)
     {
         $this->beginTransaction("Gagal memulai perubahan absensi");
         try {
@@ -167,16 +169,17 @@ class Attendance
 
             $statement = $this->prepareStatement(
                 "UPDATE absen
-                 SET nis = ?, nama = ?, jam_absen = ?, tanggal = ?, status_kehadiran = ?, kelas = ?
+                 SET nis = ?, nama = ?, jam_absen = ?, jam_keluar = ?, tanggal = ?, status_kehadiran = ?, kelas = ?
                  WHERE nis = ? AND tanggal = ?",
                 "Gagal menyiapkan perubahan absensi"
             );
             mysqli_stmt_bind_param(
                 $statement,
-                "isssssis",
+                "issssssis",
                 $nis,
                 $name,
                 $time,
+                $checkoutTime,
                 $date,
                 $status,
                 $class,

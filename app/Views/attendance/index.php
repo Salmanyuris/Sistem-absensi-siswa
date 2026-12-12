@@ -3,7 +3,10 @@
         <h2 class="text-xl font-semibold tracking-tight text-slate-800">Ringkasan kehadiran</h2>
         <p class="mt-1 text-sm text-slate-500">Catat kehadiran dan pantau data absensi siswa.</p>
     </div>
-    <span class="date-pill rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600"><?= htmlspecialchars(date('d M Y'), ENT_QUOTES, 'UTF-8') ?></span>
+    <div class="flex flex-wrap gap-2">
+        <a href="index.php?page=qr" class="btn inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white no-underline transition hover:bg-blue-800">Buka QR absensi</a>
+        <span class="date-pill inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600"><?= htmlspecialchars(date('d M Y'), ENT_QUOTES, 'UTF-8') ?></span>
+    </div>
 </div>
 
 <div class="workspace-grid grid grid-cols-1 items-start gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
@@ -83,7 +86,7 @@
             <?php } ?>
         </nav>
         <div class="table-responsive overflow-x-auto px-4 sm:px-5">
-            <table class="table modern-table w-full min-w-[820px] border-collapse text-left text-xs text-slate-600">
+            <table class="table modern-table mobile-card-table w-full min-w-[940px] border-collapse text-left text-xs text-slate-600">
                 <thead class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                     <tr>
                         <th scope="col" class="px-3 py-3">No.</th>
@@ -91,6 +94,7 @@
                         <th scope="col" class="px-3 py-3">Nama siswa</th>
                         <th scope="col" class="px-3 py-3">Kelas</th>
                         <th scope="col" class="px-3 py-3">Jam masuk</th>
+                        <th scope="col" class="px-3 py-3">Jam keluar</th>
                         <th scope="col" class="px-3 py-3">Status</th>
                         <th scope="col" class="px-3 py-3">Tanggal</th>
                         <th scope="col" class="px-3 py-3">Aksi</th>
@@ -99,16 +103,17 @@
                 <tbody class="divide-y divide-slate-100">
                     <?php foreach ($attendanceRows as $index => $attendance) { ?>
                         <tr class="transition-colors hover:bg-slate-50/80">
-                            <td class="row-number px-3 py-3.5 tabular-nums text-slate-400"><?= $firstResult + $index ?></td>
-                            <td class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance['nis'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td class="student-name px-3 py-3.5 font-medium text-slate-700"><?= htmlspecialchars($attendance['nama'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td class="whitespace-nowrap px-3 py-3.5"><?= $attendance["kelas"] !== null && trim($attendance["kelas"]) !== ""
+                            <td data-label="No." class="row-number px-3 py-3.5 tabular-nums text-slate-400"><?= $firstResult + $index ?></td>
+                            <td data-label="NIS" class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance['nis'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td data-label="Nama siswa" class="student-name px-3 py-3.5 font-medium text-slate-700"><?= htmlspecialchars($attendance['nama'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td data-label="Kelas" class="whitespace-nowrap px-3 py-3.5"><?= $attendance["kelas"] !== null && trim($attendance["kelas"]) !== ""
                                 ? htmlspecialchars($attendance["kelas"], ENT_QUOTES, "UTF-8")
                                 : "Belum diatur" ?></td>
-                            <td class="px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance['jam_absen'], ENT_QUOTES, 'UTF-8') ?></span></td>
-                            <td class="px-3 py-3.5"><span class="attendance-status inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium <?= $attendance["status_kehadiran"] === "Terlambat" ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700" ?>"><?= htmlspecialchars($attendance['status_kehadiran'], ENT_QUOTES, 'UTF-8') ?></span></td>
-                            <td class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance['tanggal'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td class="actions whitespace-nowrap px-3 py-3.5">
+                            <td data-label="Jam masuk" class="px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance['jam_absen'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                            <td data-label="Jam keluar" class="px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance['jam_keluar'] === null ? "—" : $attendance['jam_keluar'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                            <td data-label="Status" class="px-3 py-3.5"><span class="attendance-status inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium <?= $attendance["status_kehadiran"] === "Terlambat" ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700" ?>"><?= htmlspecialchars($attendance['status_kehadiran'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                            <td data-label="Tanggal" class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance['tanggal'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td data-label="Aksi" class="actions whitespace-nowrap px-3 py-3.5">
                                 <a href="form-edit-absensi.php?nis=<?= urlencode($attendance['nis']) ?>&amp;tanggal=<?= urlencode($attendance['tanggal']) ?>" class="btn btn-sm btn-soft-primary inline-flex items-center rounded-md border border-blue-100 bg-blue-50 px-2.5 py-1.5 text-[11px] font-medium text-blue-700 no-underline transition hover:bg-blue-100">Edit</a>
                                 <form action="hapus-absensi.php" method="post" class="inline-flex" onsubmit="return confirm('Hapus data absensi ini?')">
                                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
@@ -120,7 +125,7 @@
                         </tr>
                     <?php } ?>
                     <?php if (count($attendanceRows) === 0) { ?>
-                        <tr><td colspan="8" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Belum ada catatan absensi untuk <?= htmlspecialchars($gradeOptions[$attendanceGrade], ENT_QUOTES, "UTF-8") ?>.</td></tr>
+                        <tr class="mobile-empty-row"><td colspan="9" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Belum ada catatan absensi untuk <?= htmlspecialchars($gradeOptions[$attendanceGrade], ENT_QUOTES, "UTF-8") ?>.</td></tr>
                     <?php } ?>
                 </tbody>
             </table>

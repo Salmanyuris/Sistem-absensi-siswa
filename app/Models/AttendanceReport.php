@@ -95,7 +95,7 @@ class AttendanceReport
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT a.nis, a.nama, a.jam_absen, a.tanggal, a.status_kehadiran, a.kelas
+            "SELECT a.nis, a.nama, a.jam_absen, a.jam_keluar, a.tanggal, a.status_kehadiran, a.kelas
              FROM absen a
              WHERE (? = '' OR a.tanggal >= ?)
                AND (? = '' OR a.tanggal <= ?)
@@ -125,14 +125,15 @@ class AttendanceReport
             throw new RuntimeException("Gagal memuat daftar rekap: " . $message);
         }
 
-        $nis = $name = $time = $date = $attendanceStatus = $studentClass = null;
-        mysqli_stmt_bind_result($statement, $nis, $name, $time, $date, $attendanceStatus, $studentClass);
+        $nis = $name = $time = $checkoutTime = $date = $attendanceStatus = $studentClass = null;
+        mysqli_stmt_bind_result($statement, $nis, $name, $time, $checkoutTime, $date, $attendanceStatus, $studentClass);
         $rows = array();
         while (mysqli_stmt_fetch($statement)) {
             $rows[] = array(
                 "nis" => $nis,
                 "nama" => $name,
                 "jam_absen" => $time,
+                "jam_keluar" => $checkoutTime,
                 "tanggal" => $date,
                 "status_kehadiran" => $attendanceStatus,
                 "kelas" => $studentClass,

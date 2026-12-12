@@ -5,6 +5,7 @@ auth_require_authenticated();
 $pageTitles = array(
     'dashboard' => 'Dashboard',
     'home' => 'Absensi',
+    'qr' => 'QR absensi',
     'data' => 'Data siswa',
     'detail' => 'Detail siswa',
     'tambah' => 'Tambah siswa',
@@ -28,6 +29,11 @@ if ($page === 'profile') {
 if ($page === 'activity') {
     require_once __DIR__ . "/app/Controllers/ActivityController.php";
     $activityController = new ActivityController();
+}
+if ($page === 'qr') {
+    require_once __DIR__ . "/app/Controllers/AttendanceQrController.php";
+    $attendanceQrController = new AttendanceQrController();
+    $attendanceQrController->handleAdminPost();
 }
 $currentUser = auth_current_user();
 $roleLabel = $currentUser["role"] === "admin" ? "Administrator" : "Guru";
@@ -55,6 +61,9 @@ $csrfToken = csrf_token();
     <link rel="stylesheet" href="assets/css/tailwind.css">
     <script src="assets/js/anime.min.js" defer></script>
     <script src="assets/js/app.js" defer></script>
+    <?php if ($page === 'qr') { ?>
+        <script src="assets/js/attendance-qr.js" defer></script>
+    <?php } ?>
 </head>
 
 <body>
@@ -93,6 +102,13 @@ $csrfToken = csrf_token();
                             <path d="m9 15 2 2 4-4" />
                         </svg>
                     </span><span class="nav-label">Absensi</span>
+                </a>
+                <a class="<?= $page === 'qr' ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= $page === 'qr' ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=qr" aria-label="QR absensi" data-tooltip="QR absensi" <?= $page === 'qr' ? 'aria-current="page"' : '' ?>>
+                    <span class="nav-icon inline-flex h-6 w-6 flex-none items-center justify-center text-slate-400 transition-colors" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" />
+                        </svg>
+                    </span><span class="nav-label">QR absensi</span>
                 </a>
                 <a class="<?= in_array($page, array('data', 'detail'), true) ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= in_array($page, array('data', 'detail'), true) ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=data" aria-label="Data siswa" data-tooltip="Data siswa" <?= in_array($page, array('data', 'detail'), true) ? 'aria-current="page"' : '' ?>>
                     <span class="nav-icon inline-flex h-6 w-6 flex-none items-center justify-center text-slate-400 transition-colors" aria-hidden="true">
@@ -228,6 +244,9 @@ $csrfToken = csrf_token();
                         break;
                     case 'activity':
                         $activityController->index();
+                        break;
+                    case 'qr':
+                        $attendanceQrController->adminIndex();
                         break;
                     case 'home':
                     default:

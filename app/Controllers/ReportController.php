@@ -81,7 +81,7 @@ class ReportController
         header("Content-Type: text/csv; charset=UTF-8");
         header("Content-Disposition: attachment; filename=\"rekap-absensi-" . date("Ymd-His") . ".csv\"");
         fwrite($output, "\xEF\xBB\xBF");
-        fputcsv($output, array("Tanggal", "NIS", "Nama siswa", "Kelas", "Jam masuk", "Status"));
+        fputcsv($output, array("Tanggal", "NIS", "Nama siswa", "Kelas", "Jam masuk", "Jam keluar", "Status"));
         foreach ($rows as $row) {
             fputcsv($output, array(
                 $this->safeCsvCell($row["tanggal"]),
@@ -89,6 +89,7 @@ class ReportController
                 $this->safeCsvCell($row["nama"]),
                 $this->safeCsvCell($row["kelas"] === null ? "" : $row["kelas"]),
                 $this->safeCsvCell($row["jam_absen"]),
+                $this->safeCsvCell($row["jam_keluar"] === null ? "" : $row["jam_keluar"]),
                 $this->safeCsvCell($row["status_kehadiran"]),
             ));
         }

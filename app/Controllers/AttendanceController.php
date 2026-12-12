@@ -122,6 +122,7 @@ class AttendanceController
                 $attendance["nis"],
                 $attendance["nama"],
                 $attendance["jam_absen"],
+                $attendance["jam_keluar"] !== "" ? $attendance["jam_keluar"] : null,
                 $attendance["tanggal"],
                 $attendance["status_kehadiran"],
                 auth_current_user()
@@ -152,6 +153,7 @@ class AttendanceController
                 $attendance["nis"],
                 $attendance["nama"],
                 $attendance["jam_absen"],
+                $attendance["jam_keluar"] !== "" ? $attendance["jam_keluar"] : null,
                 $attendance["tanggal"],
                 $attendance["status_kehadiran"],
                 $originalNis,
@@ -203,6 +205,7 @@ class AttendanceController
             "nis" => request_string($source, "nis"),
             "nama" => request_string($source, "nama"),
             "jam_absen" => request_string($source, "jam_absen"),
+            "jam_keluar" => request_string($source, "jam_keluar"),
             "tanggal" => request_string($source, "tanggal"),
             "status_kehadiran" => request_string($source, "status_kehadiran"),
         );
@@ -213,6 +216,7 @@ class AttendanceController
         return is_valid_nis($attendance["nis"])
             && $attendance["nama"] !== ""
             && is_valid_time($attendance["jam_absen"])
+            && ($attendance["jam_keluar"] === "" || is_valid_time($attendance["jam_keluar"]))
             && is_valid_date($attendance["tanggal"])
             && in_array($attendance["status_kehadiran"], Attendance::STATUSES, true);
     }

@@ -68,7 +68,7 @@
     </div>
 
     <div class="table-responsive overflow-x-auto px-4 pb-4 sm:px-5">
-        <table class="table modern-table w-full min-w-[820px] border-collapse text-left text-xs text-slate-600">
+        <table class="table modern-table mobile-card-table w-full min-w-[900px] border-collapse text-left text-xs text-slate-600">
             <thead class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
                     <th scope="col" class="px-3 py-3">No.</th>
@@ -77,27 +77,29 @@
                     <th scope="col" class="px-3 py-3">Nama siswa</th>
                     <th scope="col" class="px-3 py-3">Kelas</th>
                     <th scope="col" class="px-3 py-3">Jam masuk</th>
+                    <th scope="col" class="px-3 py-3">Jam keluar</th>
                     <th scope="col" class="px-3 py-3">Status</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
                 <?php foreach ($attendanceRows as $index => $attendance) { ?>
                     <tr class="transition-colors hover:bg-slate-50/80">
-                        <td class="row-number px-3 py-3.5 tabular-nums text-slate-400"><?= $index + 1 ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance["tanggal"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance["nis"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="student-name px-3 py-3.5 font-medium text-slate-700"><?= htmlspecialchars($attendance["nama"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5"><?= $attendance["kelas"] !== null && $attendance["kelas"] !== ""
+                        <td data-label="No." class="row-number px-3 py-3.5 tabular-nums text-slate-400"><?= $index + 1 ?></td>
+                        <td data-label="Tanggal" class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance["tanggal"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="NIS" class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance["nis"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Nama siswa" class="student-name px-3 py-3.5 font-medium text-slate-700"><?= htmlspecialchars($attendance["nama"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Kelas" class="whitespace-nowrap px-3 py-3.5"><?= $attendance["kelas"] !== null && $attendance["kelas"] !== ""
                             ? htmlspecialchars($attendance["kelas"], ENT_QUOTES, "UTF-8")
                             : "Belum diatur" ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance["jam_absen"], ENT_QUOTES, "UTF-8") ?></span></td>
-                        <td class="px-3 py-3.5"><span class="attendance-status inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium <?= $attendance["status_kehadiran"] === "Terlambat" ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700" ?>"><?= htmlspecialchars($attendance["status_kehadiran"], ENT_QUOTES, "UTF-8") ?></span></td>
+                        <td data-label="Jam masuk" class="whitespace-nowrap px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance["jam_absen"], ENT_QUOTES, "UTF-8") ?></span></td>
+                        <td data-label="Jam keluar" class="whitespace-nowrap px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance["jam_keluar"] === null ? "—" : $attendance["jam_keluar"], ENT_QUOTES, "UTF-8") ?></span></td>
+                        <td data-label="Status" class="px-3 py-3.5"><span class="attendance-status inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium <?= $attendance["status_kehadiran"] === "Terlambat" ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700" ?>"><?= htmlspecialchars($attendance["status_kehadiran"], ENT_QUOTES, "UTF-8") ?></span></td>
                     </tr>
                 <?php } ?>
                 <?php if ($filterError === "" && count($attendanceRows) === 0) { ?>
-                    <tr><td colspan="7" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Tidak ada catatan absensi yang sesuai dengan filter.</td></tr>
+                    <tr class="mobile-empty-row"><td colspan="8" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Tidak ada catatan absensi yang sesuai dengan filter.</td></tr>
                 <?php } elseif ($filterError !== "") { ?>
-                    <tr><td colspan="7" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Perbaiki filter untuk menampilkan rekap absensi.</td></tr>
+                    <tr class="mobile-empty-row"><td colspan="8" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Perbaiki filter untuk menampilkan rekap absensi.</td></tr>
                 <?php } ?>
             </tbody>
         </table>

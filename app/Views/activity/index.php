@@ -13,7 +13,7 @@
     </div>
 
     <div class="table-responsive overflow-x-auto px-4 pb-2 sm:px-5">
-        <table class="table modern-table w-full min-w-[820px] border-collapse text-left text-xs text-slate-600">
+        <table class="table modern-table mobile-card-table w-full min-w-[820px] border-collapse text-left text-xs text-slate-600">
             <thead class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
                     <th scope="col" class="px-3 py-3">Waktu</th>
@@ -27,16 +27,16 @@
             <tbody class="divide-y divide-slate-100">
                 <?php foreach ($activities as $activity) { ?>
                     <tr class="transition-colors hover:bg-slate-50/80">
-                        <td class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($activity["created_at"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="px-3 py-3.5 font-medium text-slate-700"><?= htmlspecialchars($activity["actor_name"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5"><?= htmlspecialchars($actionLabels[$activity["action"]], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5"><?= htmlspecialchars($entityLabels[$activity["entity_type"]], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5 font-mono text-[11px]"><?= htmlspecialchars($activity["entity_id"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="px-3 py-3.5"><?= htmlspecialchars($activity["description"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Waktu" class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($activity["created_at"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Pengguna" class="px-3 py-3.5 font-medium text-slate-700"><?= htmlspecialchars($activity["actor_name"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Aksi" class="whitespace-nowrap px-3 py-3.5"><?= htmlspecialchars($actionLabels[$activity["action"]], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Jenis data" class="whitespace-nowrap px-3 py-3.5"><?= htmlspecialchars($entityLabels[$activity["entity_type"]], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="ID data" class="whitespace-nowrap px-3 py-3.5 font-mono text-[11px]"><?= htmlspecialchars($activity["entity_id"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Keterangan" class="px-3 py-3.5"><?= htmlspecialchars($activity["description"], ENT_QUOTES, "UTF-8") ?></td>
                     </tr>
                 <?php } ?>
                 <?php if (count($activities) === 0) { ?>
-                    <tr>
+                    <tr class="mobile-empty-row">
                         <td colspan="6" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Belum ada aktivitas yang tercatat.</td>
                     </tr>
                 <?php } ?>

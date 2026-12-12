@@ -50,7 +50,7 @@
     </form>
 
     <div class="table-responsive overflow-x-auto px-4 py-2 sm:px-5">
-        <table class="table modern-table w-full min-w-[980px] border-collapse text-left text-xs text-slate-600">
+        <table class="table modern-table mobile-card-table w-full min-w-[980px] border-collapse text-left text-xs text-slate-600">
             <thead class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
                     <th scope="col" class="px-3 py-3">No.</th>
@@ -66,16 +66,16 @@
             <tbody class="divide-y divide-slate-100">
                 <?php foreach ($students as $index => $student) { ?>
                     <tr class="transition-colors hover:bg-slate-50/80">
-                        <td class="row-number px-3 py-3.5 tabular-nums text-slate-400"><?= $firstResult + $index ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($student["nis"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="student-name px-3 py-3.5 font-medium text-slate-700"><?= htmlspecialchars($student["nama"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5"><?= $student["kelas"] !== ""
+                        <td data-label="No." class="row-number px-3 py-3.5 tabular-nums text-slate-400"><?= $firstResult + $index ?></td>
+                        <td data-label="NIS" class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($student["nis"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Nama siswa" class="student-name px-3 py-3.5 font-medium text-slate-700"><?= htmlspecialchars($student["nama"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Kelas" class="whitespace-nowrap px-3 py-3.5"><?= $student["kelas"] !== ""
                             ? htmlspecialchars($student["kelas"], ENT_QUOTES, "UTF-8")
                             : "Belum diatur" ?></td>
-                        <td class="max-w-[240px] truncate px-3 py-3.5"><?= htmlspecialchars($student["alamat"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5"><?= htmlspecialchars($student["jenis_kelamin"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5"><?= htmlspecialchars($student["agama"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="actions whitespace-nowrap px-3 py-3.5">
+                        <td data-label="Alamat" class="max-w-[240px] truncate px-3 py-3.5"><?= htmlspecialchars($student["alamat"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Jenis kelamin" class="whitespace-nowrap px-3 py-3.5"><?= htmlspecialchars($student["jenis_kelamin"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Agama" class="whitespace-nowrap px-3 py-3.5"><?= htmlspecialchars($student["agama"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Aksi" class="actions whitespace-nowrap px-3 py-3.5">
                             <a href="index.php?page=detail&amp;id=<?= urlencode($student["nis"]) ?>" class="btn btn-light inline-flex items-center rounded-md border border-slate-200 px-2.5 py-1.5 text-[11px] font-medium text-slate-600 no-underline transition hover:bg-slate-50">Detail</a>
                             <a href="form-edit.php?id=<?= urlencode($student["nis"]) ?>" class="btn btn-soft-primary ml-1 inline-flex items-center rounded-md border border-blue-100 bg-blue-50 px-2.5 py-1.5 text-[11px] font-medium text-blue-700 no-underline transition hover:bg-blue-100">Edit</a>
                             <form action="hapus.php" method="post" class="ml-1 inline-flex" onsubmit="return confirm('Hapus data siswa ini?')">
@@ -87,7 +87,7 @@
                     </tr>
                 <?php } ?>
                 <?php if ($totalRows === 0) { ?>
-                    <tr><td colspan="8" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Tidak ada siswa yang cocok dengan pencarian.</td></tr>
+                    <tr class="mobile-empty-row"><td colspan="8" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Tidak ada siswa yang cocok dengan pencarian.</td></tr>
                 <?php } ?>
             </tbody>
         </table>

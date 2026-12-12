@@ -157,6 +157,7 @@ class StudentController
                 $data["alamat"],
                 $data["jenis_kelamin"],
                 $data["agama"],
+                $this->hashAttendancePin($data["attendance_pin"]),
                 auth_current_user()
             );
         } catch (RuntimeException $exception) {
@@ -184,6 +185,7 @@ class StudentController
                 $data["alamat"],
                 $data["jenis_kelamin"],
                 $data["agama"],
+                $this->hashAttendancePin($data["attendance_pin"]),
                 auth_current_user()
             );
         } catch (RuntimeException $exception) {
@@ -224,6 +226,7 @@ class StudentController
             "alamat" => request_string($source, "alamat"),
             "jenis_kelamin" => request_string($source, "jenis_kelamin"),
             "agama" => request_string($source, "agama"),
+            "attendance_pin" => request_string($source, "attendance_pin"),
         );
     }
 
@@ -234,9 +237,24 @@ class StudentController
             || !is_valid_class($data["kelas"]) || $data["alamat"] === ""
             || !in_array($data["jenis_kelamin"], array("pria", "wanita"), true)
             || !in_array($data["agama"], array("islam", "kristen", "budha", "katholik"), true)
+            || ($data["attendance_pin"] !== "" && preg_match('/^[0-9]{6}$/', $data["attendance_pin"]) !== 1)
         ) {
-            show_page_error(400, "Data siswa belum lengkap", "Periksa kembali seluruh kolom dan pastikan NIS berupa angka yang valid.", $backUrl);
+            show_page_error(400, "Data siswa belum lengkap", "Periksa kembali seluruh kolom, NIS, dan PIN absensi 6 digit jika diisi.", $backUrl);
         }
+    }
+
+    private function hashAttendancePin($pin)
+    {
+        if ($pin === "") {
+            return null;
+        }
+
+        $hash = password_hash($pin, PASSWORD_DEFAULT);
+        if ($hash === false) {
+            throw new RuntimeException("Gagal mengamankan PIN absensi siswa.");
+        }
+
+        return $hash;
     }
 
     private function requirePost($message)

@@ -34,8 +34,8 @@
         </div>
         <a href="register.php" class="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 no-underline transition hover:bg-slate-50">Lihat halaman pendaftaran</a>
     </div>
-    <div class="overflow-x-auto">
-        <table class="w-full min-w-[820px] border-collapse text-left text-xs text-slate-600">
+    <div class="table-responsive overflow-x-auto">
+        <table class="mobile-card-table w-full min-w-[820px] border-collapse text-left text-xs text-slate-600">
             <thead>
                 <tr class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                     <th scope="col" class="px-5 py-3">Nama / pengguna</th>
@@ -46,7 +46,7 @@
             </thead>
             <tbody class="divide-y divide-slate-100">
                 <?php if (count($users) === 0) { ?>
-                    <tr><td colspan="4" class="px-5 py-10 text-center text-sm text-slate-500">Belum ada akun pengguna.</td></tr>
+                    <tr class="mobile-empty-row"><td colspan="4" class="px-5 py-10 text-center text-sm text-slate-500">Belum ada akun pengguna.</td></tr>
                 <?php } ?>
                 <?php foreach ($users as $user) { ?>
                     <?php
@@ -55,13 +55,13 @@
                     $statusClasses = array("pending" => "bg-amber-50 text-amber-700", "active" => "bg-emerald-50 text-emerald-700", "disabled" => "bg-slate-100 text-slate-600", "rejected" => "bg-rose-50 text-rose-700");
                     ?>
                     <tr class="align-top hover:bg-slate-50/70">
-                        <td class="px-5 py-4">
+                        <td data-label="Nama / pengguna" class="px-5 py-4">
                             <strong class="block font-semibold text-slate-800"><?= htmlspecialchars($user["display_name"], ENT_QUOTES, "UTF-8") ?><?= $isCurrentUser ? " (Anda)" : "" ?></strong>
                             <span class="mt-1 block text-slate-500">@<?= htmlspecialchars($user["username"], ENT_QUOTES, "UTF-8") ?></span>
                         </td>
-                        <td class="px-4 py-4"><?= $user["role"] === "admin" ? "Administrator" : "Guru" ?></td>
-                        <td class="px-4 py-4"><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold <?= $statusClasses[$user["status"]] ?>"><?= $statusLabels[$user["status"]] ?></span></td>
-                        <td class="px-5 py-3">
+                        <td data-label="Peran" class="px-4 py-4"><?= $user["role"] === "admin" ? "Administrator" : "Guru" ?></td>
+                        <td data-label="Status" class="px-4 py-4"><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold <?= $statusClasses[$user["status"]] ?>"><?= $statusLabels[$user["status"]] ?></span></td>
+                        <td data-label="Tindakan" class="px-5 py-3">
                             <?php if ($user["status"] === "pending") { ?>
                                 <div class="flex justify-end gap-2">
                                     <form action="index.php?page=access" method="post">

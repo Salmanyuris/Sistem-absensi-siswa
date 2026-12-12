@@ -352,6 +352,152 @@
     }
 }
 
+@media (max-width: 640px) {
+    .content-area {
+        padding-right: .875rem;
+        padding-left: .875rem;
+    }
+
+    .page-intro {
+        gap: .75rem;
+    }
+
+    .page-intro-actions,
+    .dashboard-links {
+        width: 100%;
+    }
+
+    .page-intro-actions > *,
+    .dashboard-links > * {
+        flex: 1 1 auto;
+    }
+
+    .table-responsive {
+        overflow: visible;
+        padding-right: .75rem;
+        padding-left: .75rem;
+    }
+
+    .mobile-card-table {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+        border-collapse: separate;
+    }
+
+    .mobile-card-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .mobile-card-table tbody {
+        display: grid;
+        gap: .75rem;
+    }
+
+    .mobile-card-table tbody > tr:not(.mobile-empty-row) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        border-radius: .75rem;
+        background: #fff;
+    }
+
+    .mobile-card-table tbody > tr > td {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: .25rem;
+        max-width: none !important;
+        overflow: visible;
+        padding: .65rem .75rem !important;
+        overflow-wrap: anywhere;
+        text-overflow: clip;
+        white-space: normal !important;
+        border: 0 !important;
+        text-align: left;
+    }
+
+    .mobile-card-table tbody > tr > td::before {
+        color: #64748b;
+        content: attr(data-label);
+        font-size: .625rem;
+        font-weight: 600;
+        letter-spacing: .025em;
+        line-height: 1rem;
+    }
+
+    .mobile-card-table td.row-number {
+        display: none !important;
+    }
+
+    .mobile-card-table td[data-label="Nama siswa"],
+    .mobile-card-table td[data-label="Alamat"],
+    .mobile-card-table td[data-label="Keterangan"],
+    .mobile-card-table td[data-label="Nama / pengguna"],
+    .mobile-card-table td[data-label="Tindakan"] {
+        grid-column: 1 / -1;
+    }
+
+    .mobile-card-table td[data-label="Aksi"],
+    .mobile-card-table td[data-label="Tindakan"] {
+        align-items: stretch;
+        border-top: 1px solid #f1f5f9 !important;
+    }
+
+    .mobile-card-table td.actions > div,
+    .mobile-card-table td[data-label="Tindakan"] > div {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: .5rem;
+    }
+
+    .mobile-card-table td.actions form,
+    .mobile-card-table td[data-label="Tindakan"] form {
+        margin: 0 !important;
+    }
+
+    .mobile-card-table td.actions button,
+    .mobile-card-table td[data-label="Tindakan"] button,
+    .mobile-card-table td[data-label="Tindakan"] select {
+        min-height: 2.25rem;
+    }
+
+    .mobile-card-table tbody > tr.mobile-empty-row {
+        display: block;
+        border: 0;
+        background: transparent;
+    }
+
+    .mobile-card-table tbody > tr.mobile-empty-row > td {
+        display: block;
+        padding: 1.5rem .75rem !important;
+        text-align: center;
+    }
+
+    .mobile-card-table tbody > tr.mobile-empty-row > td::before {
+        content: none;
+    }
+
+    .qr-preview {
+        min-height: 16rem;
+    }
+
+    .qr-preview img {
+        width: min(14rem, 100%);
+        height: auto;
+    }
+}
+
 @media (max-height: 820px) and (max-width: 640px) {
     .auth-panel {
         justify-content: flex-start;

@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -i ./assets/css/tailwind.input.css -o ./assets/css/tailwind.css --minify",
-    "check:js": "node --check assets/js/app.js && node --check assets/js/auth-transition.js && node --check assets/js/password-toggle.js"
+    "check:js": "node --check assets/js/app.js && node --check assets/js/auth-transition.js && node --check assets/js/password-toggle.js && node --check assets/js/attendance-qr.js"
   },
   "devDependencies": {
     "animejs": "3.2.2",

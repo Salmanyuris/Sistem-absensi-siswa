@@ -24,6 +24,7 @@
             <div class="border-b border-slate-100 py-3"><dt class="text-[11px] font-medium text-slate-500">Kelas</dt><dd class="mt-1 text-sm text-slate-700"><?= $student["kelas"] !== "" ? htmlspecialchars($student["kelas"], ENT_QUOTES, "UTF-8") : "Belum diatur" ?></dd></div>
             <div class="border-b border-slate-100 py-3"><dt class="text-[11px] font-medium text-slate-500">Jenis kelamin</dt><dd class="mt-1 text-sm capitalize text-slate-700"><?= htmlspecialchars($student["jenis_kelamin"], ENT_QUOTES, "UTF-8") ?></dd></div>
             <div class="border-b border-slate-100 py-3"><dt class="text-[11px] font-medium text-slate-500">Agama</dt><dd class="mt-1 text-sm capitalize text-slate-700"><?= htmlspecialchars($student["agama"], ENT_QUOTES, "UTF-8") ?></dd></div>
+            <div class="border-b border-slate-100 py-3"><dt class="text-[11px] font-medium text-slate-500">PIN absensi</dt><dd class="mt-1 text-sm text-slate-700"><?= $student["has_attendance_pin"] ? "Sudah diatur" : "Belum diatur" ?></dd></div>
             <div class="student-detail-address border-b border-slate-100 py-3 sm:col-span-2"><dt class="text-[11px] font-medium text-slate-500">Alamat</dt><dd class="mt-1 text-sm text-slate-700"><?= htmlspecialchars($student["alamat"], ENT_QUOTES, "UTF-8") ?></dd></div>
         </dl>
     </section>
@@ -50,24 +51,25 @@
         <span class="table-label hidden shrink-0 rounded-md bg-slate-100 px-2.5 py-1.5 text-[10px] font-semibold tracking-wide text-slate-500 sm:inline-flex">RIWAYAT</span>
     </div>
     <div class="table-responsive overflow-x-auto px-4 pb-4 sm:px-5">
-        <table class="table modern-table w-full min-w-[620px] border-collapse text-left text-xs text-slate-600">
+        <table class="table modern-table mobile-card-table w-full min-w-[740px] border-collapse text-left text-xs text-slate-600">
             <thead class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
-                <tr><th scope="col" class="px-3 py-3">No.</th><th scope="col" class="px-3 py-3">Tanggal</th><th scope="col" class="px-3 py-3">Kelas saat itu</th><th scope="col" class="px-3 py-3">Jam masuk</th><th scope="col" class="px-3 py-3">Status</th></tr>
+                <tr><th scope="col" class="px-3 py-3">No.</th><th scope="col" class="px-3 py-3">Tanggal</th><th scope="col" class="px-3 py-3">Kelas saat itu</th><th scope="col" class="px-3 py-3">Jam masuk</th><th scope="col" class="px-3 py-3">Jam keluar</th><th scope="col" class="px-3 py-3">Status</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
                 <?php foreach ($attendanceHistory as $index => $attendance) { ?>
                     <tr class="transition-colors hover:bg-slate-50/80">
-                        <td class="row-number px-3 py-3.5 tabular-nums text-slate-400"><?= $index + 1 ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance["tanggal"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="whitespace-nowrap px-3 py-3.5"><?= $attendance["kelas"] !== ""
+                        <td data-label="No." class="row-number px-3 py-3.5 tabular-nums text-slate-400"><?= $index + 1 ?></td>
+                        <td data-label="Tanggal" class="whitespace-nowrap px-3 py-3.5 tabular-nums"><?= htmlspecialchars($attendance["tanggal"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Kelas saat itu" class="whitespace-nowrap px-3 py-3.5"><?= $attendance["kelas"] !== ""
                             ? htmlspecialchars($attendance["kelas"], ENT_QUOTES, "UTF-8")
                             : "Belum diatur" ?></td>
-                        <td class="px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance["jam_absen"], ENT_QUOTES, "UTF-8") ?></span></td>
-                        <td class="px-3 py-3.5"><span class="attendance-status inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium <?= $attendance["status_kehadiran"] === "Terlambat" ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700" ?>"><?= htmlspecialchars($attendance["status_kehadiran"], ENT_QUOTES, "UTF-8") ?></span></td>
+                        <td data-label="Jam masuk" class="px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance["jam_absen"], ENT_QUOTES, "UTF-8") ?></span></td>
+                        <td data-label="Jam keluar" class="px-3 py-3.5"><span class="time-badge rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] tabular-nums text-slate-600"><?= htmlspecialchars($attendance["jam_keluar"] === null ? "—" : $attendance["jam_keluar"], ENT_QUOTES, "UTF-8") ?></span></td>
+                        <td data-label="Status" class="px-3 py-3.5"><span class="attendance-status inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium <?= $attendance["status_kehadiran"] === "Terlambat" ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700" ?>"><?= htmlspecialchars($attendance["status_kehadiran"], ENT_QUOTES, "UTF-8") ?></span></td>
                     </tr>
                 <?php } ?>
                 <?php if (count($attendanceHistory) === 0) { ?>
-                    <tr><td colspan="5" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Belum ada riwayat kehadiran untuk siswa ini.</td></tr>
+                    <tr class="mobile-empty-row"><td colspan="6" class="empty-state px-4 py-10 text-center text-xs text-slate-500">Belum ada riwayat kehadiran untuk siswa ini.</td></tr>
                 <?php } ?>
             </tbody>
         </table>

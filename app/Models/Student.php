@@ -103,7 +103,9 @@ class Student
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT nis, nama, kelas, alamat, jenis_kelamin, agama FROM siswa WHERE nis = ?"
+            "SELECT nis, nama, kelas, alamat, jenis_kelamin, agama,
+                    attendance_pin_hash IS NOT NULL AS has_attendance_pin
+             FROM siswa WHERE nis = ?"
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan detail siswa: " . mysqli_error($this->connection));
@@ -116,8 +118,8 @@ class Student
             throw new RuntimeException("Gagal memuat detail siswa: " . $message);
         }
 
-        $foundNis = $name = $class = $address = $gender = $religion = null;
-        mysqli_stmt_bind_result($statement, $foundNis, $name, $class, $address, $gender, $religion);
+        $foundNis = $name = $class = $address = $gender = $religion = $hasAttendancePin = null;
+        mysqli_stmt_bind_result($statement, $foundNis, $name, $class, $address, $gender, $religion, $hasAttendancePin);
         $found = mysqli_stmt_fetch($statement);
         $fetchError = mysqli_stmt_errno($statement);
         $fetchMessage = mysqli_stmt_error($statement);
@@ -136,6 +138,7 @@ class Student
             "alamat" => $address,
             "jenis_kelamin" => $gender,
             "agama" => $religion,
+            "has_attendance_pin" => (bool) $hasAttendancePin,
         );
     }
 
@@ -174,7 +177,7 @@ class Student
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT tanggal, kelas, jam_absen, status_kehadiran
+            "SELECT tanggal, kelas, jam_absen, jam_keluar, status_kehadiran
              FROM absen WHERE nis = ? ORDER BY tanggal DESC, jam_absen DESC LIMIT 10"
         );
         if (!$statement) {
@@ -188,14 +191,15 @@ class Student
             throw new RuntimeException("Gagal memuat riwayat absensi siswa: " . $message);
         }
 
-        $date = $class = $time = $status = null;
-        mysqli_stmt_bind_result($statement, $date, $class, $time, $status);
+        $date = $class = $time = $checkoutTime = $status = null;
+        mysqli_stmt_bind_result($statement, $date, $class, $time, $checkoutTime, $status);
         $history = array();
         while (mysqli_stmt_fetch($statement)) {
             $history[] = array(
                 "tanggal" => $date,
                 "kelas" => $class,
                 "jam_absen" => $time,
+                "jam_keluar" => $checkoutTime,
                 "status_kehadiran" => $status,
             );
         }
@@ -209,7 +213,7 @@ class Student
         return $history;
     }
 
-    public function create($nis, $name, $class, $address, $gender, $religion, $actor)
+    public function create($nis, $name, $class, $address, $gender, $religion, $attendancePinHash, $actor)
     {
         if (!mysqli_begin_transaction($this->connection)) {
             throw new RuntimeException("Gagal memulai penyimpanan siswa: " . mysqli_error($this->connection));
@@ -218,14 +222,24 @@ class Student
         try {
             $statement = mysqli_prepare(
                 $this->connection,
-                "INSERT INTO siswa (nis, nama, kelas, alamat, jenis_kelamin, agama)
-                 VALUES (?, ?, ?, ?, ?, ?)"
+                "INSERT INTO siswa (nis, nama, kelas, alamat, jenis_kelamin, agama, attendance_pin_hash)
+                 VALUES (?, ?, ?, ?, ?, ?, ?)"
             );
             if (!$statement) {
                 throw new RuntimeException("Gagal menyiapkan penyimpanan siswa: " . mysqli_error($this->connection));
             }
 
-            mysqli_stmt_bind_param($statement, "isssss", $nis, $name, $class, $address, $gender, $religion);
+            mysqli_stmt_bind_param(
+                $statement,
+                "issssss",
+                $nis,
+                $name,
+                $class,
+                $address,
+                $gender,
+                $religion,
+                $attendancePinHash
+            );
             $saved = mysqli_stmt_execute($statement);
             $message = mysqli_stmt_error($statement);
             mysqli_stmt_close($statement);
@@ -243,34 +257,55 @@ class Student
         }
     }
 
-    public function update($nis, $originalNis, $name, $class, $address, $gender, $religion, $actor)
+    public function update($nis, $originalNis, $name, $class, $address, $gender, $religion, $attendancePinHash, $actor)
     {
         if (!mysqli_begin_transaction($this->connection)) {
             throw new RuntimeException("Gagal memulai perubahan data siswa: " . mysqli_error($this->connection));
         }
 
+        $updatePin = $attendancePinHash !== null;
         $studentStatement = mysqli_prepare(
             $this->connection,
-            "UPDATE siswa
-             SET nis = ?, nama = ?, kelas = ?, alamat = ?, jenis_kelamin = ?, agama = ?
-             WHERE nis = ?"
+            $updatePin
+                ? "UPDATE siswa
+                   SET nis = ?, nama = ?, kelas = ?, alamat = ?, jenis_kelamin = ?, agama = ?,
+                       attendance_pin_hash = ?
+                   WHERE nis = ?"
+                : "UPDATE siswa
+                   SET nis = ?, nama = ?, kelas = ?, alamat = ?, jenis_kelamin = ?, agama = ?
+                   WHERE nis = ?"
         );
         if (!$studentStatement) {
             mysqli_rollback($this->connection);
             throw new RuntimeException("Gagal menyiapkan perubahan siswa: " . mysqli_error($this->connection));
         }
 
-        mysqli_stmt_bind_param(
-            $studentStatement,
-            "isssssi",
-            $nis,
-            $name,
-            $class,
-            $address,
-            $gender,
-            $religion,
-            $originalNis
-        );
+        if ($updatePin) {
+            mysqli_stmt_bind_param(
+                $studentStatement,
+                "issssssi",
+                $nis,
+                $name,
+                $class,
+                $address,
+                $gender,
+                $religion,
+                $attendancePinHash,
+                $originalNis
+            );
+        } else {
+            mysqli_stmt_bind_param(
+                $studentStatement,
+                "isssssi",
+                $nis,
+                $name,
+                $class,
+                $address,
+                $gender,
+                $religion,
+                $originalNis
+            );
+        }
         $saved = mysqli_stmt_execute($studentStatement);
         $message = mysqli_stmt_error($studentStatement);
         mysqli_stmt_close($studentStatement);

@@ -39,7 +39,7 @@
         <p class="mt-1 text-xs text-slate-500">Jumlah catatan absensi per hari dan rincian statusnya.</p>
     </div>
     <div class="table-responsive overflow-x-auto px-4 pb-2 sm:px-6">
-        <table class="table modern-table w-full min-w-[720px] table-fixed border-collapse text-xs text-slate-600">
+        <table class="table modern-table mobile-card-table w-full min-w-[720px] table-fixed border-collapse text-xs text-slate-600">
             <thead>
                 <tr class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                     <th scope="col" class="w-[28%] rounded-l-lg px-4 py-3 text-left">Tanggal</th>
@@ -54,13 +54,13 @@
             <tbody class="divide-y divide-slate-100">
                 <?php foreach ($weeklyAttendance as $day) { ?>
                     <tr class="transition-colors hover:bg-slate-50/80">
-                        <td class="whitespace-nowrap px-4 py-3.5 text-left font-medium text-slate-700"><?= htmlspecialchars($day["tanggal"], ENT_QUOTES, "UTF-8") ?></td>
-                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["records"] ?></td>
-                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["present"] ?></td>
-                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["late"] ?></td>
-                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["excused"] ?></td>
-                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["sick"] ?></td>
-                        <td class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["absent"] ?></td>
+                        <td data-label="Tanggal" class="whitespace-nowrap px-4 py-3.5 text-left font-medium text-slate-700"><?= htmlspecialchars($day["tanggal"], ENT_QUOTES, "UTF-8") ?></td>
+                        <td data-label="Total catatan" class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["records"] ?></td>
+                        <td data-label="Hadir" class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["present"] ?></td>
+                        <td data-label="Terlambat" class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["late"] ?></td>
+                        <td data-label="Izin" class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["excused"] ?></td>
+                        <td data-label="Sakit" class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["sick"] ?></td>
+                        <td data-label="Alpa" class="px-2 py-3.5 text-center tabular-nums"><?= $day["summary"]["absent"] ?></td>
                     </tr>
                 <?php } ?>
             </tbody>
@@ -68,6 +68,7 @@
     </div>
     <div class="dashboard-links flex flex-wrap gap-2 px-5 py-4 sm:px-6">
         <a href="index.php?page=home" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white no-underline transition hover:bg-blue-800">Catat absensi</a>
+        <a href="index.php?page=qr" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 no-underline transition hover:bg-slate-50">QR absensi</a>
         <a href="index.php?page=rekap" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 no-underline transition hover:bg-slate-50">Buka rekap</a>
     </div>
 </section>

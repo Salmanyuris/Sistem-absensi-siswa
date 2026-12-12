@@ -16,6 +16,11 @@ Aplikasi ini mendukung pencatatan status hadir, terlambat, izin, sakit, atau alp
 - Mengunduh hasil rekap dalam format CSV atau PDF dengan filter yang sama.
 - Mencatat aktivitas tambah, ubah, dan hapus data siswa maupun absensi; log tersedia untuk administrator.
 - Mengelola data siswa beserta kelas, riwayat kehadiran, dan informasi detail.
+- Menyediakan absensi mandiri lewat QR dinamis di HP, dengan verifikasi NIS dan PIN siswa untuk check-in serta check-out.
+- Memperbarui QR secara otomatis, menyimpan check-in/check-out pada catatan hari yang sama, dan membatasi percobaan PIN yang gagal.
+- Menentukan status Terlambat otomatis berdasarkan batas waktu yang diatur administrator.
+- Mendukung PIN absensi enam digit yang disimpan dalam bentuk hash, bukan teks biasa.
+- Menampilkan tabel data sebagai kartu pada layar ponsel agar halaman utama tetap mudah dibaca tanpa menggulir tabel ke samping.
 - Mencari siswa berdasarkan NIS atau nama dengan filter jenis kelamin.
 - Mengurutkan dan membagi daftar siswa serta absensi ke dalam halaman.
 - Menampilkan pesan yang informatif ketika koneksi database bermasalah.
@@ -30,17 +35,17 @@ Aplikasi ini mendukung pencatatan status hadir, terlambat, izin, sakit, atau alp
 
 ## Teknologi
 
-- **Bahasa:** PHP dengan ekstensi MySQLi dan Fileinfo
+- **Bahasa:** PHP dengan ekstensi MySQLi, Fileinfo, dan iconv
 - **Database:** MySQL atau MariaDB
-- **PDF:** Dompdf melalui Composer
+- **PDF dan QR:** Dompdf serta BaconQrCode melalui Composer
 - **Antarmuka:** Tailwind CSS (stylesheet lokal, tanpa CDN)
 - **Animasi:** Anime.js (file lokal, tanpa CDN)
 - **Arsitektur:** MVC ringan dalam folder `app/`
 
 ## Persyaratan
 
-- PHP 7.3 atau lebih baru beserta ekstensi `mysqli`, `fileinfo`, dan `dom`
-- Composer untuk memasang Dompdf
+- PHP 7.3 atau lebih baru beserta ekstensi `mysqli`, `fileinfo`, `dom`, dan `iconv`
+- Composer untuk memasang Dompdf dan BaconQrCode
 - MySQL atau MariaDB
 - Web server lokal, seperti Laragon atau XAMPP
 - PHP built-in server dapat digunakan sebagai alternatif
@@ -55,7 +60,7 @@ Aplikasi ini mendukung pencatatan status hadir, terlambat, izin, sakit, atau alp
    cd Sistem-absensi-siswa
    ```
 
-   Pasang dependensi PDF sebelum menjalankan aplikasi:
+   Pasang dependensi PDF dan QR sebelum menjalankan aplikasi:
 
    ```bash
    composer install --no-interaction
@@ -80,7 +85,9 @@ Aplikasi ini mendukung pencatatan status hadir, terlambat, izin, sakit, atau alp
 
 6. Jalankan [`migrasi-pengaturan-profil.sql`](./migrasi-pengaturan-profil.sql) sekali untuk mengaktifkan penyimpanan jabatan dan foto profil.
 
-7. Sesuaikan pengaturan koneksi di [`koneksi.php`](./koneksi.php) jika konfigurasi MySQL lokal Anda berbeda. Nilai bawaan:
+7. Untuk database yang sudah ada, jalankan [`migrasi-qr-kehadiran.sql`](./migrasi-qr-kehadiran.sql) sekali untuk menambahkan PIN absensi, check-out, sesi QR, pembatasan percobaan PIN, dan pengaturan absensi. Skema baru dari `absensi.sql` sudah menyertakan tabel dan kolom tersebut. Jangan jalankan migrasi ini pada database baru.
+
+8. Sesuaikan pengaturan koneksi di [`koneksi.php`](./koneksi.php) jika konfigurasi MySQL lokal Anda berbeda. Nilai bawaan:
 
    | Pengaturan | Nilai |
    | --- | --- |
@@ -89,15 +96,22 @@ Aplikasi ini mendukung pencatatan status hadir, terlambat, izin, sakit, atau alp
    | Password | kosong |
    | Database | `absensi` |
 
-8. Buka aplikasi melalui web server. Contoh URL untuk Laragon:
+9. Buka aplikasi melalui web server. Contoh URL untuk Laragon:
 
    ```text
    http://localhost/Sistem-absensi-siswa/
    ```
 
-9. Buka `setup-admin.php` dari komputer yang menjalankan web server. Buat nama, nama pengguna, dan kata sandi administrator pertama. Halaman setup hanya tersedia dari localhost dan terkunci setelah akun dibuat. Setelah administrator aktif, guru lain dapat mendaftar melalui `register.php`; aksesnya menunggu persetujuan di halaman Manajemen akses.
+10. Buka `setup-admin.php` dari komputer yang menjalankan web server. Buat nama, nama pengguna, dan kata sandi administrator pertama. Halaman setup hanya tersedia dari localhost dan terkunci setelah akun dibuat. Setelah administrator aktif, guru lain dapat mendaftar melalui `register.php`; aksesnya menunggu persetujuan di halaman Manajemen akses.
 
    Tidak ada akun atau kata sandi bawaan. Kata sandi disimpan menggunakan `password_hash`; gunakan HTTPS saat aplikasi diakses melalui jaringan.
+
+11. Untuk menggunakan absensi QR:
+    - Dari **Data siswa**, atur PIN absensi enam digit untuk setiap siswa yang akan menggunakan fitur ini. PIN tidak ditampilkan kembali setelah disimpan.
+    - Buka **QR absensi** sebagai administrator. Simpan alamat aplikasi yang dapat dijangkau HP dan, bila diperlukan, atur batas waktu mulai terlambat.
+    - Untuk jaringan lokal, gunakan alamat IP komputer server yang bisa diakses HP melalui Wi-Fi yang sama. Alamat `localhost` atau `127.0.0.1` pada QR hanya menunjuk ke HP siswa sendiri, bukan komputer server.
+    - QR aktif selama 90 detik dan diperbarui otomatis sebelum kedaluwarsa. Siswa pindai QR dengan kamera HP, masukkan NIS dan PIN, lalu pilih **Check-in** atau **Check-out**. Setelah berhasil, pindai kembali QR aktif untuk tindakan berikutnya.
+    - Jangan bagikan PIN siswa. Untuk akses melalui internet, gunakan HTTPS dan batasi akses sesuai kebijakan sekolah.
 
 ### Membangun ulang stylesheet
 
@@ -115,10 +129,10 @@ Hasil CSS tersimpan di `assets/css/tailwind.css` dan sudah disertakan di reposit
 Dari folder proyek, jalankan:
 
 ```bash
-php -S 127.0.0.1:8089
+php -S 0.0.0.0:8089
 ```
 
-Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/`.
+Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/` pada komputer server. Agar HP dapat terhubung, gunakan alamat IPv4 komputer server pada jaringan lokal di pengaturan QR, pastikan HP memakai jaringan yang sama, dan izinkan koneksi pada firewall. Server bawaan PHP ini hanya untuk pengembangan lokal; jangan paparkan langsung ke internet.
 
 ## Navigasi
 
@@ -131,6 +145,8 @@ Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/`.
 | Ubah kata sandi | `change-password.php` | Mengganti kata sandi akun yang sedang masuk |
 | Manajemen akses | `index.php?page=access` | Menyetujui guru, mengatur peran, status, dan reset sandi |
 | Absensi | `index.php?page=home` | Mencatat dan mengelola kehadiran siswa |
+| QR absensi | `index.php?page=qr` | Menampilkan QR berganti otomatis dan mengatur alamat HP serta batas keterlambatan |
+| Absensi mandiri siswa | `absen-mandiri.php?token=<token>` | Check-in atau check-out menggunakan NIS dan PIN dari HP |
 | Dashboard | `index.php?page=dashboard` | Menampilkan ringkasan dan tren kehadiran |
 | Data siswa | `index.php?page=data` | Melihat dan mengelola informasi siswa |
 | Rekap | `index.php?page=rekap` | Memfilter catatan berdasarkan tanggal, kelas, dan status |
@@ -165,6 +181,9 @@ koneksi.php     # Konfigurasi koneksi database
 - **Guru lupa kata sandi:** Minta administrator meresetnya melalui Manajemen akses. Bagikan sandi sementara secara pribadi; pengguna wajib menggantinya saat masuk.
 - **Tabel atau kolom tidak ditemukan:** Jalankan [`absensi.sql`](./absensi.sql) untuk instalasi baru atau jalankan file migrasi yang sesuai untuk database lama.
 - **Ekspor PDF gagal:** Pastikan `composer install --no-interaction` sudah dijalankan dan ekstensi PHP `dom` aktif.
+- **QR tidak dapat dibuka dari HP:** Pastikan alamat pada halaman QR memakai IP komputer/server yang bisa dijangkau HP, bukan `localhost`; periksa juga koneksi Wi-Fi dan firewall.
+- **QR atau gambar QR gagal dibuat:** Jalankan `composer install --no-interaction` dan pastikan ekstensi PHP `iconv` aktif.
+- **Siswa tidak dapat check-in:** Pastikan migrasi QR sudah diterapkan untuk database lama, PIN enam digit sudah diatur, dan QR belum kedaluwarsa.
 - **Halaman tidak dapat dibuka:** Pastikan folder proyek berada di document root Laragon/XAMPP atau jalankan server PHP dari folder proyek.
 
 ## Catatan

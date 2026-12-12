@@ -35,6 +35,7 @@ CREATE TABLE `absen` (
   `nama` varchar(25) NOT NULL,
   `kelas` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `jam_absen` time NOT NULL,
+  `jam_keluar` time DEFAULT NULL,
   `status_kehadiran` enum('Hadir','Terlambat','Izin','Sakit','Alpa') NOT NULL DEFAULT 'Hadir',
   `tanggal` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -64,6 +65,34 @@ CREATE TABLE `activity_logs` (
   KEY `idx_activity_logs_entity` (`entity_type`,`entity_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE `attendance_qr_sessions` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `token_hash` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `created_by` int unsigned NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `expires_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_attendance_qr_sessions_token_hash` (`token_hash`),
+  KEY `idx_attendance_qr_sessions_expires_at` (`expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `attendance_pin_attempts` (
+  `attempt_key` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `failed_attempts` smallint unsigned NOT NULL DEFAULT 0,
+  `window_started_at` datetime NOT NULL,
+  `locked_until` datetime DEFAULT NULL,
+  PRIMARY KEY (`attempt_key`),
+  KEY `idx_attendance_pin_attempts_window` (`window_started_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `attendance_settings` (
+  `setting_key` varchar(40) NOT NULL,
+  `setting_value` varchar(255) NOT NULL,
+  `updated_by` int unsigned NOT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`setting_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- --------------------------------------------------------
 
 --
@@ -76,7 +105,8 @@ CREATE TABLE `siswa` (
   `kelas` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `alamat` varchar(25) NOT NULL,
   `jenis_kelamin` varchar(10) NOT NULL,
-  `agama` varchar(25) NOT NULL
+  `agama` varchar(25) NOT NULL,
+  `attendance_pin_hash` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
