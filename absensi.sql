@@ -114,7 +114,12 @@ CREATE TABLE `siswa` (
 --
 
 INSERT INTO `siswa` (`nis`, `nama`, `kelas`, `alamat`, `jenis_kelamin`, `agama`) VALUES
-(21098, 'ade nur arifianti', '', 'martoloyo', 'wanita', 'islam');
+(21098, 'ade nur arifianti', '', 'martoloyo', 'wanita', 'islam'),
+(2102094, 'Alya Demo 01', 'X RPL 1', 'Jalan Contoh No. 1', 'wanita', 'islam'),
+(2102095, 'Bima Demo 02', 'X RPL 1', 'Jalan Contoh No. 2', 'pria', 'islam'),
+(2102096, 'Citra Demo 03', 'XI TKJ 1', 'Jalan Contoh No. 3', 'wanita', 'islam'),
+(2102097, 'Damar Demo 04', 'XI TKJ 1', 'Jalan Contoh No. 4', 'pria', 'islam'),
+(2102098, 'Elsa Demo 05', 'XII RPL 1', 'Jalan Contoh No. 5', 'wanita', 'islam');
 
 --
 -- Indexes for dumped tables
@@ -140,7 +145,7 @@ ALTER TABLE `siswa`
 -- AUTO_INCREMENT for table `siswa`
 --
 ALTER TABLE `siswa`
-  MODIFY `nis` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2102094;
+  MODIFY `nis` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2102099;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
