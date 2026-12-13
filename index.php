@@ -14,6 +14,14 @@ $pageTitles = array(
     'activity' => 'Log aktivitas',
     'profile' => 'Pengaturan profil',
 );
+$pageFiles = array(
+    'dashboard' => 'dashboard.php',
+    'home' => 'home.php',
+    'data' => 'data.php',
+    'detail' => 'detail-siswa.php',
+    'tambah' => 'form-tambah.php',
+    'rekap' => 'rekap.php',
+);
 $requestedPage = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'dashboard';
 $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'dashboard';
 if ($page === 'access') {
@@ -220,38 +228,23 @@ $csrfToken = csrf_token();
 
             <section class="content-area mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-9 lg:py-8">
                 <?php
-                switch ($page) {
-                    case 'dashboard':
-                        include "dashboard.php";
-                        break;
-                    case 'data':
-                        include "data.php";
-                        break;
-                    case 'detail':
-                        include "detail-siswa.php";
-                        break;
-                    case 'tambah':
-                        include "form-tambah.php";
-                        break;
-                    case 'rekap':
-                        include "rekap.php";
-                        break;
-                    case 'access':
-                        $accessController->index();
-                        break;
-                    case 'profile':
-                        $profileController->index();
-                        break;
-                    case 'activity':
-                        $activityController->index();
-                        break;
-                    case 'qr':
-                        $attendanceQrController->adminIndex();
-                        break;
-                    case 'home':
-                    default:
-                        include "home.php";
-                        break;
+                if (isset($pageFiles[$page])) {
+                    include __DIR__ . "/" . $pageFiles[$page];
+                } else {
+                    switch ($page) {
+                        case 'access':
+                            $accessController->index();
+                            break;
+                        case 'profile':
+                            $profileController->index();
+                            break;
+                        case 'activity':
+                            $activityController->index();
+                            break;
+                        case 'qr':
+                            $attendanceQrController->adminIndex();
+                            break;
+                    }
                 }
                 ?>
             </section>
