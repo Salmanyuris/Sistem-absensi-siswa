@@ -165,7 +165,7 @@ app/
   Views/        # Tampilan aplikasi
 assets/
   css/          # Stylesheet Tailwind hasil build
-  images/       # Logo sekolah PNG transparan dan gambar sumber
+  images/       # Logo sekolah PNG transparan
   js/           # Interaksi antarmuka
   uploads/      # Foto profil yang diunggah pengguna
 absensi.sql     # Skema database dan data awal
