@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . "/../../app-helpers.php";
+require_once __DIR__ . "/BaseController.php";
 auth_require_authenticated();
 require_once __DIR__ . "/../Models/Attendance.php";
 require_once __DIR__ . "/../../koneksi.php";
 
-class AttendanceController
+class AttendanceController extends BaseController
 {
     private $model;
 
@@ -111,7 +111,11 @@ class AttendanceController
 
     public function create()
     {
-        $this->requirePost("Formulir absensi harus dikirim melalui halaman absensi.");
+        $this->requirePost(
+            "Formulir absensi harus dikirim melalui halaman absensi.",
+            "simpan",
+            "index.php?page=home"
+        );
         $attendance = $this->readAttendanceInput($_POST);
         if (!$this->hasValidAttendanceFields($attendance)) {
             show_page_error(400, "Data absensi belum lengkap", "Periksa kembali NIS, nama, jam, dan tanggal absensi.", "index.php?page=home");
@@ -136,7 +140,11 @@ class AttendanceController
 
     public function update()
     {
-        $this->requirePost("Formulir perubahan absensi harus dikirim melalui halaman edit.");
+        $this->requirePost(
+            "Formulir perubahan absensi harus dikirim melalui halaman edit.",
+            "simpan",
+            "index.php?page=home"
+        );
         $attendance = $this->readAttendanceInput($_POST);
         $originalNis = request_string($_POST, "nis_awal");
         $originalDate = request_string($_POST, "tanggal_awal");
@@ -171,7 +179,8 @@ class AttendanceController
     {
         $this->requirePost(
             "Penghapusan absensi harus dikirim melalui formulir konfirmasi.",
-            "hapus"
+            "hapus",
+            "index.php?page=home"
         );
         $nis = request_string($_POST, "nis");
         $date = request_string($_POST, "tanggal");
@@ -189,14 +198,6 @@ class AttendanceController
             show_page_error(404, "Absensi tidak ditemukan", "Data absensi yang ingin dihapus sudah tidak tersedia.", "index.php?page=home");
         }
         redirect_to("index.php?page=home");
-    }
-
-    private function requirePost($message, $submitField = "simpan")
-    {
-        if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST[$submitField])) {
-            show_page_error(405, "Permintaan tidak valid", $message, "index.php?page=home");
-        }
-        require_csrf_token($_POST);
     }
 
     private function readAttendanceInput($source)

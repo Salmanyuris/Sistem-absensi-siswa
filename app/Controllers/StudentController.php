@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . "/../../app-helpers.php";
+require_once __DIR__ . "/BaseController.php";
 auth_require_authenticated();
 require_once __DIR__ . "/../Models/Student.php";
 require_once __DIR__ . "/../../koneksi.php";
 
-class StudentController
+class StudentController extends BaseController
 {
     private $model;
 
@@ -146,7 +146,11 @@ class StudentController
 
     public function create()
     {
-        $this->requirePost("Formulir penambahan siswa harus dikirim melalui halaman siswa.");
+        $this->requirePost(
+            "Formulir penambahan siswa harus dikirim melalui halaman siswa.",
+            "simpan",
+            "index.php?page=data"
+        );
         $data = $this->readStudentInput($_POST);
         $this->validateStudentInput($data, "index.php?page=tambah");
         try {
@@ -169,7 +173,11 @@ class StudentController
 
     public function update()
     {
-        $this->requirePost("Formulir perubahan siswa harus dikirim melalui halaman edit.");
+        $this->requirePost(
+            "Formulir perubahan siswa harus dikirim melalui halaman edit.",
+            "simpan",
+            "index.php?page=data"
+        );
         $data = $this->readStudentInput($_POST);
         $originalNis = request_string($_POST, "nis_awal");
         if (!is_valid_nis($originalNis)) {
@@ -197,10 +205,11 @@ class StudentController
 
     public function delete()
     {
-        if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["hapus"])) {
-            show_page_error(405, "Permintaan tidak valid", "Penghapusan siswa harus dikirim melalui formulir konfirmasi.", "index.php?page=data");
-        }
-        require_csrf_token($_POST);
+        $this->requirePost(
+            "Penghapusan siswa harus dikirim melalui formulir konfirmasi.",
+            "hapus",
+            "index.php?page=data"
+        );
         $nis = request_string($_POST, "id");
         if (!is_valid_nis($nis)) {
             show_page_error(400, "NIS tidak valid", "Data siswa tidak dapat dihapus karena NIS tidak valid.", "index.php?page=data");
@@ -257,11 +266,4 @@ class StudentController
         return $hash;
     }
 
-    private function requirePost($message)
-    {
-        if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["simpan"])) {
-            show_page_error(405, "Permintaan tidak valid", $message, "index.php?page=data");
-        }
-        require_csrf_token($_POST);
-    }
 }
