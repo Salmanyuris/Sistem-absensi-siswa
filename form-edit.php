@@ -1,3 +1,3 @@
 <?php
-require_once __DIR__ . "/app/Controllers/StudentController.php";
-(new StudentController())->editForm();
+require_once __DIR__ . "/app/bootstrap.php";
+app_controller("StudentController")->editForm();

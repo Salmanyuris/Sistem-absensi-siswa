@@ -1,3 +1,3 @@
 <?php
-require_once __DIR__ . "/app/Controllers/AttendanceQrController.php";
-(new AttendanceQrController())->createSession();
+require_once __DIR__ . "/app/bootstrap.php";
+app_controller("AttendanceQrController")->createSession();

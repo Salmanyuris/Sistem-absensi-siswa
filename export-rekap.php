@@ -1,3 +1,3 @@
 <?php
-require_once __DIR__ . "/app/Controllers/ReportController.php";
-(new ReportController())->exportCsv();
+require_once __DIR__ . "/app/bootstrap.php";
+app_controller("ReportController")->exportCsv();

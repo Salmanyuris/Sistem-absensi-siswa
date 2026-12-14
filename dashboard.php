@@ -1,3 +1,3 @@
 <?php
-require_once __DIR__ . "/app/Controllers/DashboardController.php";
-(new DashboardController())->index();
+require_once __DIR__ . "/app/bootstrap.php";
+app_controller("DashboardController")->index();

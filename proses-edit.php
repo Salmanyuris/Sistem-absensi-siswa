@@ -1,3 +1,3 @@
 <?php
-require_once __DIR__ . "/app/Controllers/StudentController.php";
-(new StudentController())->update();
+require_once __DIR__ . "/app/bootstrap.php";
+app_controller("StudentController")->update();

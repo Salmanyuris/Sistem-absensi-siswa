@@ -1,3 +1,3 @@
 <?php
-require_once __DIR__ . "/app/Controllers/AttendanceController.php";
-(new AttendanceController())->create();
+require_once __DIR__ . "/app/bootstrap.php";
+app_controller("AttendanceController")->create();

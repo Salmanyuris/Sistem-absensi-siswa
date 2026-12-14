@@ -1,4 +1,3 @@
 <?php
-require_once __DIR__ . "/app/Controllers/AuthController.php";
-$controller = new AuthController();
-$controller->register();
+require_once __DIR__ . "/app/bootstrap.php";
+app_controller("AuthController")->register();
