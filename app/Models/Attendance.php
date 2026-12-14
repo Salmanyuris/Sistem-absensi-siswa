@@ -1,16 +1,16 @@
 <?php
+require_once __DIR__ . "/DatabaseModel.php";
 require_once __DIR__ . "/ActivityLog.php";
 
-class Attendance
+class Attendance extends DatabaseModel
 {
     public const STATUSES = array("Hadir", "Terlambat", "Izin", "Sakit", "Alpa");
 
-    private $connection;
     private $activityLog;
 
     public function __construct($connection)
     {
-        $this->connection = $connection;
+        parent::__construct($connection);
         $this->activityLog = new ActivityLog($connection);
     }
 
@@ -266,48 +266,4 @@ class Attendance
         return $found ? $class : null;
     }
 
-    private function beginTransaction($failureMessage)
-    {
-        if (!mysqli_begin_transaction($this->connection)) {
-            throw new RuntimeException($failureMessage . ": " . mysqli_error($this->connection));
-        }
-    }
-
-    private function commitTransaction($failureMessage)
-    {
-        if (!mysqli_commit($this->connection)) {
-            $message = mysqli_error($this->connection);
-            mysqli_rollback($this->connection);
-            throw new RuntimeException($failureMessage . ": " . $message);
-        }
-    }
-
-    private function prepareStatement($sql, $failureMessage)
-    {
-        $statement = mysqli_prepare($this->connection, $sql);
-        if (!$statement) {
-            throw new RuntimeException($failureMessage . ": " . mysqli_error($this->connection));
-        }
-
-        return $statement;
-    }
-
-    private function executeStatement($statement, $failureMessage)
-    {
-        if (!mysqli_stmt_execute($statement)) {
-            $message = mysqli_stmt_error($statement);
-            mysqli_stmt_close($statement);
-            throw new RuntimeException($failureMessage . ": " . $message);
-        }
-    }
-
-    private function closeAfterFetch($statement, $failureMessage)
-    {
-        $errorNumber = mysqli_stmt_errno($statement);
-        $errorMessage = mysqli_stmt_error($statement);
-        mysqli_stmt_close($statement);
-        if ($errorNumber !== 0) {
-            throw new RuntimeException($failureMessage . ": " . $errorMessage);
-        }
-    }
 }
