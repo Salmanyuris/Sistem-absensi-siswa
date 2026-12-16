@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/../koneksi.php";
 
 function app_controller($controllerName)
 {
