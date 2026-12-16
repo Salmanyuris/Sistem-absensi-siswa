@@ -360,6 +360,35 @@
 }
 
 @media (max-width: 640px) {
+    .main-content,
+    .content-area {
+        overflow-x: clip;
+    }
+
+    .topbar,
+    .topbar-heading,
+    .profile-menu {
+        min-width: 0;
+    }
+
+    .topbar-heading > div {
+        max-width: calc(100vw - 8rem);
+    }
+
+    .profile-menu-panel {
+        right: -.25rem;
+        max-width: calc(100vw - 1rem);
+    }
+
+    .form-control,
+    .form-select,
+    .student-filter-form input,
+    .student-filter-form select,
+    .attendance-filter-form input,
+    .attendance-filter-form select {
+        min-height: 2.75rem;
+    }
+
     .content-area,
     .workspace-grid,
     .workspace-grid > *,
@@ -712,8 +741,9 @@
 
     .mobile-card-table td.actions button,
     .mobile-card-table td[data-label="Tindakan"] button,
+    .mobile-card-table td.actions a,
     .mobile-card-table td[data-label="Tindakan"] select {
-        min-height: 2.25rem;
+        min-height: 2.5rem;
     }
 
     .mobile-card-table tbody > tr.mobile-empty-row {
@@ -739,6 +769,34 @@
     .qr-preview img {
         width: min(14rem, 100%);
         height: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    .content-area {
+        padding-right: .75rem;
+        padding-left: .75rem;
+    }
+
+    .topbar-heading > div {
+        max-width: calc(100vw - 7rem);
+    }
+
+    .dashboard-kpi {
+        padding: .5rem;
+    }
+
+    .dashboard-week-table td[data-label="Tanggal"] {
+        overflow-wrap: anywhere;
+        white-space: normal !important;
+    }
+
+    .mobile-card-table tbody > tr > td {
+        padding: .6rem .625rem !important;
+    }
+
+    .student-pagination {
+        gap: .375rem;
     }
 }
 
