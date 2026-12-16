@@ -560,6 +560,24 @@
         padding-left: .75rem;
     }
 
+    .panel-heading {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: .625rem;
+        padding-right: .875rem;
+        padding-left: .875rem;
+    }
+
+    .student-list-footer {
+        padding-right: .875rem;
+        padding-left: .875rem;
+    }
+
+    .student-pagination {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
     .mobile-card-table {
         display: block;
         width: 100%;
@@ -608,6 +626,11 @@
         text-align: left;
     }
 
+    .mobile-card-table tbody > tr > td > * {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
     .mobile-card-table tbody > tr > td::before {
         color: #64748b;
         content: attr(data-label);
@@ -625,6 +648,8 @@
     .mobile-card-table td[data-label="Alamat"],
     .mobile-card-table td[data-label="Keterangan"],
     .mobile-card-table td[data-label="Nama / pengguna"],
+    .mobile-card-table td[data-label="Pengguna"],
+    .mobile-card-table td[data-label="Waktu"],
     .mobile-card-table td[data-label="Tindakan"] {
         grid-column: 1 / -1;
     }
@@ -633,6 +658,17 @@
     .mobile-card-table td[data-label="Tindakan"] {
         align-items: stretch;
         border-top: 1px solid #f1f5f9 !important;
+    }
+
+    .mobile-card-table td.actions {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .mobile-card-table td.actions > a,
+    .mobile-card-table td.actions > form {
+        flex: 1 1 auto;
     }
 
     .mobile-card-table td.actions > div,
