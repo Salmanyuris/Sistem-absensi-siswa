@@ -365,6 +365,56 @@
         padding-left: .875rem;
     }
 
+    .page-intro {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .page-intro > a {
+        width: 100%;
+    }
+
+    .page-intro > .flex {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-intro > .flex > * {
+        min-width: 0;
+        width: 100%;
+        padding-right: .5rem;
+        padding-left: .5rem;
+        text-align: center;
+    }
+
+    .student-filter-form,
+    .attendance-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-right: .875rem;
+        padding-left: .875rem;
+    }
+
+    .student-search-field,
+    .student-filter-actions,
+    .attendance-filter-actions {
+        grid-column: 1 / -1;
+    }
+
+    .student-filter-actions,
+    .attendance-filter-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-filter-actions > *,
+    .attendance-filter-actions > * {
+        min-width: 0;
+        width: 100%;
+        padding-right: .5rem;
+        padding-left: .5rem;
+    }
+
     .dashboard-hero {
         align-items: stretch;
         padding: 1.125rem;
