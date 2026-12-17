@@ -106,7 +106,7 @@ class ProfileController
         $profilePhotoUrl = auth_profile_photo_url(
             isset($currentUser["profile_photo"]) ? $currentUser["profile_photo"] : ""
         );
-        $roleLabel = $currentUser["role"] === "admin" ? "Administrator" : "Guru";
+        $roleLabel = $currentUser["role"] === "admin" ? "Superadmin" : "Guru";
         $csrfToken = csrf_token();
         include __DIR__ . "/../Views/profile/index.php";
     }

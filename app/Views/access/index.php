@@ -59,7 +59,7 @@
                             <strong class="block font-semibold text-slate-800"><?= htmlspecialchars($user["display_name"], ENT_QUOTES, "UTF-8") ?><?= $isCurrentUser ? " (Anda)" : "" ?></strong>
                             <span class="mt-1 block text-slate-500">@<?= htmlspecialchars($user["username"], ENT_QUOTES, "UTF-8") ?></span>
                         </td>
-                        <td data-label="Peran" class="px-4 py-4"><?= $user["role"] === "admin" ? "Administrator" : "Guru" ?></td>
+                        <td data-label="Peran" class="px-4 py-4"><?= $user["role"] === "admin" ? "Superadmin" : "Guru" ?></td>
                         <td data-label="Status" class="px-4 py-4"><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold <?= $statusClasses[$user["status"]] ?>"><?= $statusLabels[$user["status"]] ?></span></td>
                         <td data-label="Tindakan" class="px-5 py-3">
                             <?php if ($user["status"] === "pending") { ?>
@@ -86,7 +86,7 @@
                                         <label class="sr-only" for="role-<?= (int) $user["id"] ?>">Peran <?= htmlspecialchars($user["display_name"], ENT_QUOTES, "UTF-8") ?></label>
                                         <select id="role-<?= (int) $user["id"] ?>" name="role" class="min-h-8 rounded-md border border-slate-200 bg-white px-2 text-[11px] text-slate-700">
                                             <option value="teacher" <?= $user["role"] === "teacher" ? "selected" : "" ?>>Guru</option>
-                                            <option value="admin" <?= $user["role"] === "admin" ? "selected" : "" ?>>Admin</option>
+                                            <option value="admin" <?= $user["role"] === "admin" ? "selected" : "" ?>>Superadmin</option>
                                         </select>
                                         <button class="inline-flex min-h-8 items-center rounded-md border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50" type="submit">Simpan</button>
                                     </form>

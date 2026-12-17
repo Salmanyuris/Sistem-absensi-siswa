@@ -44,7 +44,7 @@ if ($page === 'qr') {
     $attendanceQrController->handleAdminPost();
 }
 $currentUser = auth_current_user();
-$roleLabel = $currentUser["role"] === "admin" ? "Administrator" : "Guru";
+$roleLabel = $currentUser["role"] === "admin" ? "Superadmin" : "Guru";
 $profileTitle = isset($currentUser["job_title"]) && $currentUser["job_title"] !== ""
     ? $currentUser["job_title"]
     : $roleLabel;
