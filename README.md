@@ -116,6 +116,14 @@ php tools/create-superadmin.php --username=nama_pengguna --name="Nama Tampilan"
 
 Tool CLI akan membuat password sementara acak. Password tersebut hanya ditampilkan sekali dan harus diganti saat login pertama. Jangan menyimpan password sementara di source code atau Git.
 
+Periksa daftar akun superadmin tanpa mengubah password:
+
+```bash
+php tools/check-superadmin.php
+```
+
+Tool `create-superadmin.php` dan `check-superadmin.php` hanya berjalan melalui CLI dan mengembalikan 404 jika dibuka lewat browser.
+
 11. Untuk menggunakan absensi QR:
     - Dari **Data siswa**, atur PIN absensi enam digit untuk setiap siswa yang akan menggunakan fitur ini. PIN tidak ditampilkan kembali setelah disimpan.
     - Buka **QR absensi** sebagai administrator. Simpan alamat aplikasi yang dapat dijangkau HP dan, bila diperlukan, atur batas waktu mulai terlambat.
