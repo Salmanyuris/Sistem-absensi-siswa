@@ -46,41 +46,28 @@ Aplikasi mencatat kehadiran harian, mengelola data siswa, menampilkan ringkasan 
 
 ## Instalasi
 
-1. Clone repository ke komputer Anda:
+### Instalasi baru
+
+1. Clone repository:
 
    ```bash
    git clone https://github.com/Salmanyuris/Sistem-absensi-siswa.git
    cd Sistem-absensi-siswa
    ```
 
-   Pasang dependensi PDF dan QR sebelum menjalankan aplikasi:
+2. Pasang dependensi PHP:
 
    ```bash
    composer install --no-interaction
    ```
 
-   Folder `vendor/` dibuat oleh Composer dan tidak perlu dimasukkan ke repository.
+   Folder `vendor/` tidak perlu dikomit.
 
-2. Jalankan MySQL/MariaDB.
+3. Jalankan MySQL/MariaDB.
 
-3. Buat database beserta tabel dengan mengimpor file [`absensi.sql`](./absensi.sql) melalui phpMyAdmin atau MySQL client. File ini membuat database `absensi`, tabel `siswa` dan `absen`, serta beberapa data contoh. Impor file satu kali untuk instalasi baru.
-   
-   Untuk database yang sudah ada:
-   - Jalankan [`migrasi-kelas-siswa.sql`](./migrasi-kelas-siswa.sql) sekali untuk menambah informasi kelas.
-   - Jalankan [`migrasi-status-kehadiran.sql`](./migrasi-status-kehadiran.sql) sekali untuk menambahkan status kehadiran.
-   - Setelah kedua migrasi tersebut, jalankan [`migrasi-kehadiran-lanjutan.sql`](./migrasi-kehadiran-lanjutan.sql) sekali untuk menambahkan status terlambat, snapshot kelas absensi, dan tabel log aktivitas. Migrasi ini menyalin kelas siswa saat ini ke catatan absensi lama; jalankan hanya satu kali.
-   
-   Data absensi lama akan otomatis diberi status `Hadir`.
+4. Impor [`absensi.sql`](./absensi.sql) melalui phpMyAdmin atau MySQL client. File ini membuat database `absensi` beserta tabel dan data contoh yang dibutuhkan skema saat ini.
 
-4. Pada database baru maupun yang sudah ada, jalankan [`migrasi-login.sql`](./migrasi-login.sql) sekali untuk membuat tabel administrator dan pembatasan percobaan login.
-
-5. Jalankan [`migrasi-manajemen-akses.sql`](./migrasi-manajemen-akses.sql) sekali untuk menambahkan nama tampilan, peran, status persetujuan, dan penggantian sandi wajib pada akun. Migrasi ini mempertahankan akun administrator yang sudah ada.
-
-6. Jalankan [`migrasi-pengaturan-profil.sql`](./migrasi-pengaturan-profil.sql) sekali untuk mengaktifkan penyimpanan jabatan dan foto profil.
-
-7. Untuk database yang sudah ada, jalankan [`migrasi-qr-kehadiran.sql`](./migrasi-qr-kehadiran.sql) sekali untuk menambahkan PIN absensi, check-out, sesi QR, pembatasan percobaan PIN, dan pengaturan absensi. Skema baru dari `absensi.sql` sudah menyertakan tabel dan kolom tersebut. Jangan jalankan migrasi ini pada database baru.
-
-8. Sesuaikan pengaturan koneksi di [`koneksi.php`](./koneksi.php) jika konfigurasi MySQL lokal Anda berbeda. Nilai bawaan:
+5. Sesuaikan [`koneksi.php`](./koneksi.php) bila kredensial database berbeda. Nilai bawaan:
 
    | Pengaturan | Nilai |
    | --- | --- |
@@ -89,15 +76,21 @@ Aplikasi mencatat kehadiran harian, mengelola data siswa, menampilkan ringkasan 
    | Password | kosong |
    | Database | `absensi` |
 
-9. Buka aplikasi melalui web server. Contoh URL untuk Laragon:
+6. Jalankan aplikasi melalui Laragon, XAMPP, atau PHP built-in server.
 
-   ```text
-   http://localhost/Sistem-absensi-siswa/
-   ```
+### Upgrade database lama
 
-10. Buka `setup-admin.php` dari komputer yang menjalankan web server. Buat nama, nama pengguna, dan kata sandi administrator pertama. Halaman setup hanya tersedia dari localhost dan terkunci setelah akun dibuat. Setelah administrator aktif, guru lain dapat mendaftar melalui `register.php`; aksesnya menunggu persetujuan di halaman Manajemen akses.
+Jangan mengimpor ulang `absensi.sql` ke database lama. Backup database terlebih dahulu, lalu jalankan migrasi yang belum pernah dijalankan dalam urutan berikut:
 
-   Tidak ada akun atau kata sandi bawaan. Kata sandi disimpan menggunakan `password_hash`; gunakan HTTPS saat aplikasi diakses melalui jaringan.
+1. [`migrasi-kelas-siswa.sql`](./migrasi-kelas-siswa.sql)
+2. [`migrasi-status-kehadiran.sql`](./migrasi-status-kehadiran.sql)
+3. [`migrasi-kehadiran-lanjutan.sql`](./migrasi-kehadiran-lanjutan.sql)
+4. [`migrasi-login.sql`](./migrasi-login.sql)
+5. [`migrasi-manajemen-akses.sql`](./migrasi-manajemen-akses.sql)
+6. [`migrasi-pengaturan-profil.sql`](./migrasi-pengaturan-profil.sql)
+7. [`migrasi-qr-kehadiran.sql`](./migrasi-qr-kehadiran.sql)
+
+Migrasi tidak boleh dijalankan berulang pada kolom atau tabel yang sudah ada. Buat backup sebelum mengubah skema.
 
 ### Pemulihan superadmin
 
