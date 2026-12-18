@@ -190,8 +190,9 @@ koneksi.php     # Konfigurasi koneksi database
 
 - **Koneksi database gagal:** Pastikan MySQL/MariaDB aktif dan nilai pada [`koneksi.php`](./koneksi.php) sesuai dengan konfigurasi lokal.
 - **Foto profil gagal disimpan:** Pastikan ekstensi PHP `fileinfo` aktif dan folder `assets/uploads/profiles` dapat ditulis oleh web server.
-- **Login atau manajemen akun belum disiapkan:** Jalankan migrasi login, akses, dan profil sesuai urutan di bagian Instalasi, lalu buat akun administrator dari komputer server melalui `setup-admin.php`.
-- **Guru lupa kata sandi:** Minta administrator meresetnya melalui Manajemen akses. Bagikan sandi sementara secara pribadi; pengguna wajib menggantinya saat masuk.
+- **Login atau manajemen akun belum disiapkan:** Jalankan migrasi login, akses, dan profil sesuai urutan instalasi, lalu buat superadmin dari `setup-admin.php` atau tool CLI.
+- **Guru lupa kata sandi:** Minta Superadmin meresetnya melalui Manajemen akses. Bagikan sandi sementara secara pribadi; pengguna wajib menggantinya saat masuk.
+- **Semua superadmin terkunci:** Jalankan `php tools/check-superadmin.php` untuk memeriksa akun, lalu `php tools/create-superadmin.php --username=nama --name="Nama"` untuk membuat/reset akun aktif.
 - **Tabel atau kolom tidak ditemukan:** Jalankan [`absensi.sql`](./absensi.sql) untuk instalasi baru atau jalankan file migrasi yang sesuai untuk database lama.
 - **Ekspor PDF gagal:** Pastikan `composer install --no-interaction` sudah dijalankan dan ekstensi PHP `dom` aktif.
 - **QR tidak dapat dibuka dari HP:** Pastikan alamat pada halaman QR memakai IP komputer/server yang bisa dijangkau HP, bukan `localhost`; periksa juga koneksi Wi-Fi dan firewall.
