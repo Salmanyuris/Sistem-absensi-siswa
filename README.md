@@ -202,6 +202,26 @@ koneksi.php     # Konfigurasi koneksi database
 
 ## Catatan
 
-- Konfigurasi bawaan menggunakan akun database lokal tanpa password. Gunakan kredensial yang aman untuk lingkungan selain pengembangan lokal.
+- Konfigurasi bawaan menggunakan akun database lokal tanpa password. Gunakan kredensial yang aman untuk lingkungan produksi atau jaringan publik.
 - Sesi pengguna berakhir setelah 30 menit tidak aktif. Lima percobaan login yang gagal menahan percobaan berikutnya selama 15 menit.
-- Seluruh alur data siswa, absensi, dashboard, dan rekap menggunakan struktur MVC ringan di folder `app/` (`Models`, `Controllers`, dan `Views`). Berkas PHP di root dipertahankan sebagai adapter untuk menjaga URL lama.
+- Password akun dan PIN siswa disimpan sebagai hash.
+- Formulir perubahan data memerlukan CSRF token, dan query input pengguna menggunakan prepared statements.
+- Gunakan HTTPS untuk jaringan bukan lokal. Jangan mengunggah password, password hash, foto pengguna, atau backup database ke repository.
+- Berkas PHP di root merupakan adapter URL lama; perubahan logika utama berada di `app/`.
+
+## Validasi dan Build
+
+Periksa sintaks PHP:
+
+```bash
+php -l index.php
+Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
+```
+
+Periksa JavaScript dan bangun ulang stylesheet:
+
+```bash
+npm run check:js
+npm install
+npm run build:css
+```
