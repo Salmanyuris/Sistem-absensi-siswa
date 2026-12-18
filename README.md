@@ -1,37 +1,28 @@
-# Sistem Absensi Siswa
+# Sistem Absensi Siswa — RuangKelas
 
-Sistem Absensi Siswa adalah aplikasi web untuk mencatat kehadiran, mengelola data siswa, dan membuat rekap kehadiran. Aplikasi dibangun dengan PHP, MySQL/MariaDB, dan Tailwind CSS.
+Aplikasi administrasi kehadiran sekolah untuk SMK Warna Dunia. Dibangun dengan PHP prosedural dan MySQLi tanpa framework, dengan antarmuka responsif berbasis Tailwind CSS hasil build lokal.
 
 ## Gambaran Umum
 
-Aplikasi ini mendukung pencatatan status hadir, terlambat, izin, sakit, atau alpa, serta menyediakan dashboard ringkasan, log aktivitas, dan ekspor rekap dalam format CSV maupun PDF.
+Aplikasi mencatat kehadiran harian, mengelola data siswa, menampilkan ringkasan dashboard, merekap kehadiran, dan menyediakan absensi mandiri melalui QR. Akses dibedakan menjadi akun **Superadmin** dan **Guru**, dengan alur persetujuan serta pengelolaan sesi login.
 
-## Fitur
+## Fitur Utama
 
-- Mengelola data absensi melalui alur tambah, lihat, ubah, dan hapus.
-- Mencatat status kehadiran: **Hadir**, **Terlambat**, **Izin**, **Sakit**, atau **Alpa**.
-- Menyimpan snapshot kelas pada setiap absensi agar laporan historis tetap akurat saat siswa naik kelas.
-- Menampilkan ringkasan harian dan tren kehadiran tujuh hari terakhir.
-- Memfilter dan merekap absensi berdasarkan rentang tanggal, kelas, serta status.
-- Mengunduh hasil rekap dalam format CSV atau PDF dengan filter yang sama.
-- Mencatat aktivitas tambah, ubah, dan hapus data siswa maupun absensi; log tersedia untuk administrator.
-- Mengelola data siswa beserta kelas, riwayat kehadiran, dan informasi detail.
-- Menyediakan absensi mandiri lewat QR dinamis di HP, dengan verifikasi NIS dan PIN siswa untuk check-in serta check-out.
-- Memperbarui QR secara otomatis, menyimpan check-in/check-out pada catatan hari yang sama, dan membatasi percobaan PIN yang gagal.
-- Menentukan status Terlambat otomatis berdasarkan batas waktu yang diatur administrator.
-- Mendukung PIN absensi enam digit yang disimpan dalam bentuk hash, bukan teks biasa.
-- Menampilkan tabel data sebagai kartu pada layar ponsel agar halaman utama tetap mudah dibaca tanpa menggulir tabel ke samping.
-- Mencari siswa berdasarkan NIS atau nama dengan filter jenis kelamin.
-- Mengurutkan dan membagi daftar siswa serta absensi ke dalam halaman.
-- Menampilkan pesan yang informatif ketika koneksi database bermasalah.
-- Melindungi dashboard dan fitur pengelolaan dengan login administrator.
-- Mengizinkan guru mendaftar dengan persetujuan administrator, serta mengatur peran dan status akun.
-- Menyediakan reset sandi oleh administrator dengan sandi sementara yang wajib diganti saat login.
-- Membatasi percobaan login dan pendaftaran, mengamankan sesi, dan memvalidasi token CSRF pada aksi perubahan data.
-- Menampilkan logo sekolah pada sidebar, halaman login, dan halaman pendaftaran.
-- Menyediakan menu profil untuk pengaturan akun, manajemen akses, dan keluar.
-- Mengizinkan pengguna memperbarui nama lengkap, jabatan sekolah, dan foto profil JPG/PNG/WebP hingga 2 MB; jenis akses tetap dikelola administrator.
-- Menggunakan animasi transisi lokal dengan Anime.js pada halaman autentikasi dan menu profil.
+- Dashboard harian dengan jumlah siswa, catatan hari ini, status kehadiran, dan tren tujuh hari.
+- CRUD siswa beserta pencarian, filter jenis kelamin, pengurutan, dan pagination.
+- Detail siswa dengan ringkasan serta riwayat kehadiran terbaru.
+- CRUD absensi dengan jam masuk, jam keluar, tanggal, kelas snapshot, dan status.
+- Status kehadiran: **Hadir**, **Terlambat**, **Izin**, **Sakit**, dan **Alpa**.
+- Rekap absensi berdasarkan rentang tanggal, kelas, dan status.
+- Ekspor rekap ke CSV dan PDF.
+- QR absensi dinamis untuk check-in/check-out siswa menggunakan NIS dan PIN 6 digit.
+- Pengaturan batas keterlambatan dan alamat aplikasi untuk perangkat siswa.
+- Log aktivitas untuk perubahan siswa dan absensi.
+- Login, logout, perubahan password, sesi kedaluwarsa, serta CSRF protection.
+- Pendaftaran guru yang menunggu persetujuan Superadmin.
+- Manajemen akun: peran, status, reset password sementara, aktivasi, dan penonaktifan.
+- Profil pengguna dengan nama tampil, jabatan, dan foto profil JPG/PNG/WebP.
+- Tampilan mobile menggunakan kartu tabel untuk menghindari tata letak horizontal yang tidak nyaman.
 
 ## Teknologi
 
