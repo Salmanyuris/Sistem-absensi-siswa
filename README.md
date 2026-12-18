@@ -148,12 +148,12 @@ Pada Laragon, URL bawaan sesuai folder repositori, misalnya `http://localhost/ab
 
 | Halaman | URL | Fungsi |
 | --- | --- | --- |
-| Login | `login.php` | Masuk sebagai administrator atau guru |
-| Setup administrator | `setup-admin.php` | Membuat akun pertama sekali dari localhost |
-| Pendaftaran guru | `register.php` | Mengirim pendaftaran yang menunggu persetujuan admin |
+| Login | `login.php` | Masuk sebagai Superadmin atau Guru |
+| Setup superadmin | `setup-admin.php` | Membuat akun pertama sekali dari localhost |
+| Pendaftaran guru | `register.php` | Mengirim pendaftaran yang menunggu persetujuan Superadmin |
 | Pengaturan profil | `index.php?page=profile` | Mengubah nama lengkap, jabatan, dan foto profil |
 | Ubah kata sandi | `change-password.php` | Mengganti kata sandi akun yang sedang masuk |
-| Manajemen akses | `index.php?page=access` | Menyetujui guru, mengatur peran, status, dan reset sandi |
+| Manajemen akses | `index.php?page=access` | Menyetujui guru, mengatur peran/status, dan reset sandi |
 | Absensi | `index.php?page=home` | Mencatat dan mengelola kehadiran siswa |
 | QR absensi | `index.php?page=qr` | Menampilkan QR berganti otomatis dan mengatur alamat HP serta batas keterlambatan |
 | Absensi mandiri siswa | `absen-mandiri.php?token=<token>` | Check-in atau check-out menggunakan NIS dan PIN dari HP |
@@ -162,7 +162,7 @@ Pada Laragon, URL bawaan sesuai folder repositori, misalnya `http://localhost/ab
 | Rekap | `index.php?page=rekap` | Memfilter catatan berdasarkan tanggal, kelas, dan status |
 | Ekspor rekap | `export-rekap.php` | Mengunduh hasil filter rekap sebagai CSV |
 | Ekspor PDF | `export-rekap-pdf.php` | Mengunduh hasil filter rekap sebagai PDF |
-| Log aktivitas | `index.php?page=activity` | Melihat perubahan data siswa dan absensi (administrator) |
+| Log aktivitas | `index.php?page=activity` | Melihat perubahan data siswa dan absensi (Superadmin) |
 | Detail siswa | `index.php?page=detail&id=<NIS>` | Melihat identitas dan riwayat kehadiran |
 | Tambah siswa | `index.php?page=tambah` | Memasukkan data siswa baru |
 
@@ -178,6 +178,9 @@ assets/
   images/       # Logo sekolah PNG transparan
   js/           # Interaksi antarmuka
   uploads/      # Foto profil yang diunggah pengguna
+tools/
+  create-superadmin.php  # Pemulihan akun superadmin lewat CLI
+  check-superadmin.php   # Pemeriksaan akun superadmin lewat CLI
 absensi.sql     # Skema database dan data awal
 index.php       # Titik masuk utama
 koneksi.php     # Konfigurasi koneksi database
