@@ -26,21 +26,23 @@ Aplikasi mencatat kehadiran harian, mengelola data siswa, menampilkan ringkasan 
 
 ## Teknologi
 
-- **Bahasa:** PHP dengan ekstensi MySQLi, Fileinfo, dan iconv
-- **Database:** MySQL atau MariaDB
-- **PDF dan QR:** Dompdf serta BaconQrCode melalui Composer
-- **Antarmuka:** Tailwind CSS (stylesheet lokal, tanpa CDN)
-- **Animasi:** Anime.js (file lokal, tanpa CDN)
-- **Arsitektur:** MVC ringan dalam folder `app/`
+- **Backend:** PHP 7.3+ dengan MySQLi dan session PHP.
+- **Database:** MySQL 8 atau MariaDB.
+- **PDF:** Dompdf melalui Composer.
+- **QR:** BaconQrCode melalui Composer.
+- **Frontend:** HTML, CSS, JavaScript, dan Tailwind CSS lokal.
+- **Animasi:** Anime.js lokal.
+- **Arsitektur:** MVC ringan pada `app/Controllers`, `app/Models`, dan `app/Views`.
+- **Entrypoint:** Berkas PHP pada root dipertahankan sebagai adapter agar URL lama tetap bekerja.
 
 ## Persyaratan
 
-- PHP 7.3 atau lebih baru beserta ekstensi `mysqli`, `fileinfo`, `dom`, dan `iconv`
-- Composer untuk memasang Dompdf dan BaconQrCode
-- MySQL atau MariaDB
-- Web server lokal, seperti Laragon atau XAMPP
-- PHP built-in server dapat digunakan sebagai alternatif
-- Node.js dan npm hanya diperlukan jika ingin membangun ulang stylesheet Tailwind
+- PHP 7.3 atau lebih baru.
+- Ekstensi PHP `mysqli`, `fileinfo`, `dom`, dan `iconv`.
+- Composer untuk Dompdf dan BaconQrCode.
+- MySQL atau MariaDB aktif.
+- Laragon, XAMPP, atau PHP built-in server.
+- Node.js/npm hanya diperlukan saat membangun ulang Tailwind CSS.
 
 ## Instalasi
 
