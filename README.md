@@ -94,6 +94,10 @@ Migrasi tidak boleh dijalankan berulang pada kolom atau tabel yang sudah ada. Bu
 
 ### Pemulihan superadmin
 
+Buka `setup-admin.php` dari komputer server untuk membuat superadmin pertama. Halaman setup hanya tersedia dari localhost dan dikunci setelah akun superadmin dibuat.
+
+Tidak ada username atau password bawaan. Password disimpan dengan `password_hash`.
+
 Jika semua akun superadmin tidak dapat login, buat atau reset akun melalui terminal pada komputer server:
 
 ```bash
@@ -112,7 +116,7 @@ Tool `create-superadmin.php` dan `check-superadmin.php` hanya berjalan melalui C
 
 11. Untuk menggunakan absensi QR:
     - Dari **Data siswa**, atur PIN absensi enam digit untuk setiap siswa yang akan menggunakan fitur ini. PIN tidak ditampilkan kembali setelah disimpan.
-    - Buka **QR absensi** sebagai administrator. Simpan alamat aplikasi yang dapat dijangkau HP dan, bila diperlukan, atur batas waktu mulai terlambat.
+    - Buka **QR absensi** sebagai Superadmin. Simpan alamat aplikasi yang dapat dijangkau HP dan, bila diperlukan, atur batas waktu mulai terlambat.
     - Untuk jaringan lokal, gunakan alamat IP komputer server yang bisa diakses HP melalui Wi-Fi yang sama. Alamat `localhost` atau `127.0.0.1` pada QR hanya menunjuk ke HP siswa sendiri, bukan komputer server.
     - QR aktif selama 90 detik dan diperbarui otomatis sebelum kedaluwarsa. Siswa pindai QR dengan kamera HP, masukkan NIS dan PIN, lalu pilih **Check-in** atau **Check-out**. Setelah berhasil, pindai kembali QR aktif untuk tindakan berikutnya.
     - Jangan bagikan PIN siswa. Untuk akses melalui internet, gunakan HTTPS dan batasi akses sesuai kebijakan sekolah.
@@ -137,6 +141,8 @@ php -S 0.0.0.0:8089
 ```
 
 Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/` pada komputer server. Agar HP dapat terhubung, gunakan alamat IPv4 komputer server pada jaringan lokal di pengaturan QR, pastikan HP memakai jaringan yang sama, dan izinkan koneksi pada firewall. Server bawaan PHP ini hanya untuk pengembangan lokal; jangan paparkan langsung ke internet.
+
+Pada Laragon, URL bawaan sesuai folder repositori, misalnya `http://localhost/absen_siswa/`.
 
 ## Navigasi
 
