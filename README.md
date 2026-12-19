@@ -1,6 +1,38 @@
-# Sistem Absensi Siswa — RuangKelas
+<div align="center">
 
-Aplikasi administrasi kehadiran sekolah untuk SMK Warna Dunia. Dibangun dengan PHP prosedural dan MySQLi tanpa framework, dengan antarmuka responsif berbasis Tailwind CSS hasil build lokal.
+# Sistem Absensi Siswa - RuangKelas
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=700&lines=Kelola+Absensi+Lebih+Cepat;Dashboard+Realtime+%26+Responsif;Absensi+Mandiri+dengan+QR;Aman%2C+Ringkas%2C+dan+Modern">
+  <img alt="Animasi judul RuangKelas" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=900&color=2563EB&center=true&vCenter=true&width=700&lines=Kelola+Absensi+Lebih+Cepat;Dashboard+Realtime+%26+Responsif;Absensi+Mandiri+dengan+QR;Aman%2C+Ringkas%2C+dan+Modern">
+</picture>
+
+[![PHP](https://img.shields.io/badge/PHP-7.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Status](https://img.shields.io/badge/Status-Stable-22C55E?style=for-the-badge)](#)
+
+**Aplikasi administrasi kehadiran sekolah untuk SMK Warna Dunia**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=header&color=0:2563EB,100:0EA5E9&text=RuangKelas&fontSize=38&fontColor=FFFFFF&animation=twinkling" alt="Banner RuangKelas" width="100%">
+
+</div>
+
+## Daftar Isi
+
+- [Gambaran Umum](#gambaran-umum)
+- [Fitur Utama](#fitur-utama)
+- [Teknologi](#teknologi)
+- [Persyaratan](#persyaratan)
+- [Instalasi](#instalasi)
+- [Navigasi](#navigasi)
+- [Struktur Proyek](#struktur-proyek)
+- [Pemecahan Masalah](#pemecahan-masalah)
+- [Validasi dan Build](#validasi-dan-build)
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=2400&pause=700&color=22C55E&center=true&vCenter=true&width=550&lines=Siap+digunakan+untuk+SMK+Warna+Dunia;Satu+dasbor.+Satu+database.+Semua+hadir." alt="Subtitle animasi">
+</p>
 
 ## Gambaran Umum
 
