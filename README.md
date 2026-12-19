@@ -38,6 +38,25 @@
 
 Aplikasi mencatat kehadiran harian, mengelola data siswa, menampilkan ringkasan dashboard, merekap kehadiran, dan menyediakan absensi mandiri melalui QR. Akses dibedakan menjadi akun **Superadmin** dan **Guru**, dengan alur persetujuan serta pengelolaan sesi login.
 
+<div align="center">
+
+| Pencatatan | Pengelolaan | Pelaporan |
+|:---:|:---:|:---:|
+| QR dinamis dan absensi manual | Siswa, kelas, akun, dan profil | Dashboard, CSV, dan PDF |
+
+</div>
+
+```mermaid
+flowchart LR
+    S[("Siswa")] -->|NIS + PIN| Q["Halaman QR Mandiri"]
+    G["Guru"] --> A["Kelola Absensi"]
+    SA["Superadmin"] --> D["Dashboard & Manajemen"]
+    Q --> API["Validasi Token + Sesi"]
+    A --> DB[("Database MySQL")]
+    D --> DB
+    API --> DB
+```
+
 ## Fitur Utama
 
 - Dashboard harian dengan jumlah siswa, catatan hari ini, status kehadiran, dan tren tujuh hari.
