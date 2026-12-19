@@ -75,6 +75,17 @@ flowchart LR
 - Profil pengguna dengan nama tampil, jabatan, dan foto profil JPG/PNG/WebP.
 - Tampilan mobile menggunakan kartu tabel untuk menghindari tata letak horizontal yang tidak nyaman.
 
+### Ringkasan Peran
+
+| Kemampuan | Guru | Superadmin |
+| --- | :---: | :---: |
+| Melihat dashboard dan absensi | Ya | Ya |
+| Mengelola siswa | Ya | Ya |
+| Mengekspor rekap | Ya | Ya |
+| Menyetujui dan mengelola akun | Tidak | Ya |
+| Mengatur QR absensi | Tidak | Ya |
+| Melihat log aktivitas | Tidak | Ya |
+
 ## Teknologi
 
 - **Backend:** PHP 7.3+ dengan MySQLi dan session PHP.
