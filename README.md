@@ -24,6 +24,7 @@
 - [Fitur Utama](#fitur-utama)
 - [Teknologi](#teknologi)
 - [Persyaratan](#persyaratan)
+- [Mulai Cepat](#mulai-cepat)
 - [Instalasi](#instalasi)
 - [Navigasi](#navigasi)
 - [Struktur Proyek](#struktur-proyek)
@@ -105,6 +106,18 @@ flowchart LR
 - MySQL atau MariaDB aktif.
 - Laragon, XAMPP, atau PHP built-in server.
 - Node.js/npm hanya diperlukan saat membangun ulang Tailwind CSS.
+
+## Mulai Cepat
+
+Untuk pengembangan lokal dengan Laragon:
+
+```bash
+composer install --no-interaction
+npm install
+npm run build:css
+```
+
+Kemudian impor `absensi.sql` melalui MySQL/MariaDB, pastikan kredensial pada `koneksi.php`, dan buka repositori melalui Virtual Host Laragon.
 
 ## Instalasi
 
