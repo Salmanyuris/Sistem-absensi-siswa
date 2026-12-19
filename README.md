@@ -1,302 +1,558 @@
-<div align="center">
+::: {align="center"}
+`<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1D4ED8,50:38BDF8,100:93C5FD&height=210&section=header&text=RuangKelas&fontSize=54&fontColor=FFFFFF&animation=twinkling&fontAlignY=38&desc=Sistem%20Absensi%20Siswa%20%7C%20SMK%20Warna%20Dunia&descAlignY=60&descSize=18" width="100%" alt="Banner RuangKelas">`{=html}
 
-# Sistem Absensi Siswa - RuangKelas
+`<img src="https://readme-typing-svg.demolab.com?font=Nunito&weight=800&size=22&duration=2800&pause=800&color=2563EB&center=true&vCenter=true&width=700&lines=Halo%2C+selamat+datang+di+RuangKelas!+%F0%9F%91%8B;Absensi+lebih+praktis%2C+kelas+lebih+tertata+%E2%9C%A8;Scan+QR%2C+catat+kehadiran%2C+selesai!+%F0%9F%93%B2;Semua+data+kehadiran+dalam+satu+tempat+%F0%9F%92%99" alt="Animasi teks RuangKelas">`{=html}
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=700&lines=Kelola+Absensi+Lebih+Cepat;Dashboard+Realtime+%26+Responsif;Absensi+Mandiri+dengan+QR;Aman%2C+Ringkas%2C+dan+Modern">
-  <img alt="Animasi judul RuangKelas" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=900&color=2563EB&center=true&vCenter=true&width=700&lines=Kelola+Absensi+Lebih+Cepat;Dashboard+Realtime+%26+Responsif;Absensi+Mandiri+dengan+QR;Aman%2C+Ringkas%2C+dan+Modern">
-</picture>
+`<br>`{=html}
 
-[![PHP](https://img.shields.io/badge/PHP-7.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
-[![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Status](https://img.shields.io/badge/Status-Stable-22C55E?style=for-the-badge)](#)
-
-**Aplikasi administrasi kehadiran sekolah untuk SMK Warna Dunia**
-
-<img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=header&color=0:2563EB,100:0EA5E9&text=RuangKelas&fontSize=38&fontColor=FFFFFF&animation=twinkling" alt="Banner RuangKelas" width="100%">
-
-</div>
-
-## Daftar Isi
-
-- [Gambaran Umum](#gambaran-umum)
-- [Fitur Utama](#fitur-utama)
-- [Teknologi](#teknologi)
-- [Persyaratan](#persyaratan)
-- [Mulai Cepat](#mulai-cepat)
-- [Instalasi](#instalasi)
-- [Navigasi](#navigasi)
-- [Struktur Proyek](#struktur-proyek)
-- [Pemecahan Masalah](#pemecahan-masalah)
-- [Validasi dan Build](#validasi-dan-build)
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=2400&pause=700&color=22C55E&center=true&vCenter=true&width=550&lines=Siap+digunakan+untuk+SMK+Warna+Dunia;Satu+dasbor.+Satu+database.+Semua+hadir." alt="Subtitle animasi">
+```{=html}
+<p>
+```
+`<img src="https://img.shields.io/badge/PHP-7.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">`{=html}
+`<img src="https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">`{=html}
+`<img src="https://img.shields.io/badge/Tailwind_CSS-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">`{=html}
+`<img src="https://img.shields.io/badge/Architecture-MVC-0F766E?style=for-the-badge" alt="MVC">`{=html}
+`<img src="https://img.shields.io/badge/Status-Stable-16A34A?style=for-the-badge" alt="Stable">`{=html}
+```{=html}
 </p>
+```
+### 🏫 Aplikasi administrasi kehadiran sekolah untuk SMK Warna Dunia
 
-## Gambaran Umum
+```{=html}
+<p>
+```
+`<i>`{=html}Kelola kehadiran dengan lebih mudah, cepat, dan
+terorganisasi.`</i>`{=html}
+```{=html}
+</p>
+```
+:::
 
-Aplikasi mencatat kehadiran harian, mengelola data siswa, menampilkan ringkasan dashboard, merekap kehadiran, dan menyediakan absensi mandiri melalui QR. Akses dibedakan menjadi akun **Superadmin** dan **Guru**, dengan alur persetujuan serta pengelolaan sesi login.
+------------------------------------------------------------------------
 
-<div align="center">
+## 🧭 Daftar Isi
 
-| Pencatatan | Pengelolaan | Pelaporan |
-|:---:|:---:|:---:|
-| QR dinamis dan absensi manual | Siswa, kelas, akun, dan profil | Dashboard, CSV, dan PDF |
+-   [✨ Tentang RuangKelas](#-tentang-ruangkelas)
+-   [🚀 Fitur Utama](#-fitur-utama)
+-   [👥 Hak Akses Pengguna](#-hak-akses-pengguna)
+-   [🧰 Teknologi](#-teknologi)
+-   [📋 Persyaratan Sistem](#-persyaratan-sistem)
+-   [⚡ Mulai Cepat](#-mulai-cepat)
+-   [🛠️ Instalasi](#️-instalasi)
+-   [📱 Panduan Absensi QR](#-panduan-absensi-qr)
+-   [🗺️ Navigasi Aplikasi](#️-navigasi-aplikasi)
+-   [📁 Struktur Proyek](#-struktur-proyek)
+-   [🔐 Keamanan dan Catatan](#-keamanan-dan-catatan)
+-   [🧯 Pemecahan Masalah](#-pemecahan-masalah)
+-   [🧪 Validasi dan Build](#-validasi-dan-build)
 
-</div>
+------------------------------------------------------------------------
 
-```mermaid
-flowchart LR
-    S[("Siswa")] -->|NIS + PIN| Q["Halaman QR Mandiri"]
-    G["Guru"] --> A["Kelola Absensi"]
-    SA["Superadmin"] --> D["Dashboard & Manajemen"]
-    Q --> API["Validasi Token + Sesi"]
-    A --> DB[("Database MySQL")]
-    D --> DB
-    API --> DB
+## ✨ Tentang RuangKelas
+
+**RuangKelas** adalah aplikasi berbasis web untuk membantu pengelolaan
+administrasi kehadiran siswa di **SMK Warna Dunia**. Aplikasi ini
+menyediakan pencatatan absensi harian, pengelolaan data siswa, rekap
+kehadiran, dashboard, serta absensi mandiri menggunakan QR Code.
+
+RuangKelas memiliki dua jenis akun, yaitu **Superadmin** dan **Guru**,
+dengan hak akses yang disesuaikan. Pengelolaan akun, persetujuan
+pendaftaran guru, dan sesi login juga tersedia untuk mendukung
+administrasi aplikasi.
+
+::: {align="center"}
+  -----------------------------------------------------------------------
+       📝 Pencatatan          🧑‍🎓 Pengelolaan           📊 Pelaporan
+  ----------------------- ----------------------- -----------------------
+  QR dinamis dan absensi  Siswa, kelas, akun, dan Dashboard, CSV, dan PDF
+          manual                  profil          
+
+  -----------------------------------------------------------------------
+:::
+
+### 🔄 Gambaran Alur Sistem
+
+``` mermaid
+flowchart TD
+    S([🧑‍🎓 Siswa]) -->|NIS + PIN| QR[📱 Halaman QR Mandiri]
+    G([👨‍🏫 Guru]) --> ABS[📝 Kelola Absensi]
+    SA([🛡️ Superadmin]) --> DASH[📊 Dashboard & Manajemen]
+    QR --> VALID[🔐 Validasi Token & Sesi]
+    ABS --> DB[(🗄️ Database MySQL)]
+    DASH --> DB
+    VALID --> DB
 ```
 
-## Fitur Utama
+------------------------------------------------------------------------
 
-- Dashboard harian dengan jumlah siswa, catatan hari ini, status kehadiran, dan tren tujuh hari.
-- CRUD siswa beserta pencarian, filter jenis kelamin, pengurutan, dan pagination.
-- Detail siswa dengan ringkasan serta riwayat kehadiran terbaru.
-- CRUD absensi dengan jam masuk, jam keluar, tanggal, kelas snapshot, dan status.
-- Status kehadiran: **Hadir**, **Terlambat**, **Izin**, **Sakit**, dan **Alpa**.
-- Rekap absensi berdasarkan rentang tanggal, kelas, dan status.
-- Ekspor rekap ke CSV dan PDF.
-- QR absensi dinamis untuk check-in/check-out siswa menggunakan NIS dan PIN 6 digit.
-- Pengaturan batas keterlambatan dan alamat aplikasi untuk perangkat siswa.
-- Log aktivitas untuk perubahan siswa dan absensi.
-- Login, logout, perubahan password, sesi kedaluwarsa, serta CSRF protection.
-- Pendaftaran guru yang menunggu persetujuan Superadmin.
-- Manajemen akun: peran, status, reset password sementara, aktivasi, dan penonaktifan.
-- Profil pengguna dengan nama tampil, jabatan, dan foto profil JPG/PNG/WebP.
-- Tampilan mobile menggunakan kartu tabel untuk menghindari tata letak horizontal yang tidak nyaman.
+## 🚀 Fitur Utama
 
-### Ringkasan Peran
+### 📊 Dashboard dan Rekap
 
-| Kemampuan | Guru | Superadmin |
-| --- | :---: | :---: |
-| Melihat dashboard dan absensi | Ya | Ya |
-| Mengelola siswa | Ya | Ya |
-| Mengekspor rekap | Ya | Ya |
-| Menyetujui dan mengelola akun | Tidak | Ya |
-| Mengatur QR absensi | Tidak | Ya |
-| Melihat log aktivitas | Tidak | Ya |
+-   Dashboard harian yang menampilkan jumlah siswa, catatan hari ini,
+    status kehadiran, dan tren kehadiran tujuh hari.
+-   Rekap absensi berdasarkan rentang tanggal, kelas, dan status
+    kehadiran.
+-   Ekspor data rekap ke format **CSV** dan **PDF**.
 
-## Teknologi
+### 🧑‍🎓 Manajemen Data Siswa
 
-- **Backend:** PHP 7.3+ dengan MySQLi dan session PHP.
-- **Database:** MySQL 8 atau MariaDB.
-- **PDF:** Dompdf melalui Composer.
-- **QR:** BaconQrCode melalui Composer.
-- **Frontend:** HTML, CSS, JavaScript, dan Tailwind CSS lokal.
-- **Animasi:** Anime.js lokal.
-- **Arsitektur:** MVC ringan pada `app/Controllers`, `app/Models`, dan `app/Views`.
-- **Entrypoint:** Berkas PHP pada root dipertahankan sebagai adapter agar URL lama tetap bekerja.
+-   Tambah, lihat, ubah, dan hapus data siswa (CRUD).
+-   Pencarian, filter jenis kelamin, pengurutan, dan pagination.
+-   Halaman detail siswa yang menampilkan ringkasan serta riwayat
+    kehadiran terbaru.
 
-## Persyaratan
+### 📝 Manajemen Absensi
 
-- PHP 7.3 atau lebih baru.
-- Ekstensi PHP `mysqli`, `fileinfo`, `dom`, dan `iconv`.
-- Composer untuk Dompdf dan BaconQrCode.
-- MySQL atau MariaDB aktif.
-- Laragon, XAMPP, atau PHP built-in server.
-- Node.js/npm hanya diperlukan saat membangun ulang Tailwind CSS.
+-   Pencatatan absensi secara manual.
+-   Pengelolaan jam masuk, jam keluar, tanggal, kelas snapshot, dan
+    status kehadiran.
+-   Status kehadiran: **Hadir**, **Terlambat**, **Izin**, **Sakit**, dan
+    **Alpa**.
 
-## Mulai Cepat
+### 📱 Absensi Mandiri dengan QR Code
 
-Untuk pengembangan lokal dengan Laragon:
+-   QR absensi dinamis untuk proses check-in dan check-out.
+-   Validasi siswa menggunakan NIS dan PIN enam digit.
+-   QR aktif selama 90 detik dan diperbarui otomatis sebelum
+    kedaluwarsa.
+-   Pengaturan alamat aplikasi yang dapat dijangkau perangkat siswa
+    serta batas waktu mulai terlambat.
 
-```bash
+### 👤 Manajemen Akun dan Profil
+
+-   Login, logout, perubahan password, dan pengelolaan sesi.
+-   Pendaftaran akun Guru dengan persetujuan Superadmin.
+-   Pengaturan peran dan status akun, reset password sementara,
+    aktivasi, serta penonaktifan akun.
+-   Pengaturan nama tampil, jabatan, dan foto profil JPG/PNG/WebP.
+
+### 🛡️ Aktivitas dan Keamanan
+
+-   Log aktivitas untuk perubahan data siswa dan absensi.
+-   Perlindungan CSRF pada formulir perubahan data.
+-   Sesi kedaluwarsa otomatis dan pembatasan percobaan login.
+-   Password akun dan PIN siswa disimpan dalam bentuk hash.
+
+------------------------------------------------------------------------
+
+## 👥 Hak Akses Pengguna
+
+  Kemampuan                        Guru   Superadmin
+  ------------------------------- ------ ------------
+  Melihat dashboard dan absensi     ✅        ✅
+  Mengelola data siswa              ✅        ✅
+  Mengekspor rekap                  ✅        ✅
+  Menyetujui dan mengelola akun     ❌        ✅
+  Mengatur QR absensi               ❌        ✅
+  Melihat log aktivitas             ❌        ✅
+
+------------------------------------------------------------------------
+
+## 🧰 Teknologi
+
+  Bagian             Teknologi
+  ------------------ ------------------------------------------
+  Backend            PHP 7.3+
+  Database           MySQL 8 / MariaDB
+  Database Driver    MySQLi
+  Frontend           HTML, CSS, JavaScript
+  CSS Framework      Tailwind CSS lokal
+  PDF Generator      Dompdf melalui Composer
+  QR Code            BaconQrCode melalui Composer
+  Animasi            Anime.js lokal
+  Arsitektur         MVC ringan
+  Web Server Lokal   Laragon, XAMPP, atau PHP built-in server
+
+Struktur MVC utama berada di direktori `app/Controllers`, `app/Models`,
+dan `app/Views`. Berkas PHP pada root dipertahankan sebagai adapter agar
+URL lama tetap dapat digunakan.
+
+------------------------------------------------------------------------
+
+## 📋 Persyaratan Sistem
+
+Pastikan perangkat pengembangan memiliki:
+
+-   PHP **7.3 atau lebih baru**.
+-   Ekstensi PHP: `mysqli`, `fileinfo`, `dom`, dan `iconv`.
+-   Composer untuk memasang Dompdf dan BaconQrCode.
+-   MySQL atau MariaDB yang aktif.
+-   Laragon, XAMPP, atau PHP built-in server.
+-   Node.js/npm hanya jika ingin membangun ulang stylesheet Tailwind
+    CSS.
+
+------------------------------------------------------------------------
+
+## ⚡ Mulai Cepat
+
+Untuk menjalankan proyek pada lingkungan lokal menggunakan Laragon:
+
+``` bash
 composer install --no-interaction
 npm install
 npm run build:css
 ```
 
-Kemudian impor `absensi.sql` melalui MySQL/MariaDB, pastikan kredensial pada `koneksi.php`, dan buka repositori melalui Virtual Host Laragon.
+Setelah dependensi terpasang:
 
-## Instalasi
+1.  Jalankan MySQL/MariaDB.
+2.  Impor file `absensi.sql`.
+3.  Periksa konfigurasi database pada `koneksi.php`.
+4.  Jalankan proyek melalui Virtual Host Laragon.
+5.  Buka alamat lokal proyek melalui browser.
 
-### Instalasi baru
+------------------------------------------------------------------------
 
-1. Clone repository:
+## 🛠️ Instalasi
 
-   ```bash
-   git clone https://github.com/Salmanyuris/Sistem-absensi-siswa.git
-   cd Sistem-absensi-siswa
-   ```
+### 1. Clone Repository
 
-2. Pasang dependensi PHP:
+``` bash
+git clone https://github.com/Salmanyuris/Sistem-absensi-siswa.git
+cd Sistem-absensi-siswa
+```
 
-   ```bash
-   composer install --no-interaction
-   ```
+### 2. Instal Dependensi PHP
 
-   Folder `vendor/` tidak perlu dikomit.
+``` bash
+composer install --no-interaction
+```
 
-3. Jalankan MySQL/MariaDB.
+> Folder `vendor/` dibuat oleh Composer dan tidak perlu dikomit ke
+> repository.
 
-4. Impor [`absensi.sql`](./absensi.sql) melalui phpMyAdmin atau MySQL client. File ini membuat database `absensi` beserta tabel dan data contoh yang dibutuhkan skema saat ini.
+### 3. Jalankan Database
 
-5. Sesuaikan [`koneksi.php`](./koneksi.php) bila kredensial database berbeda. Nilai bawaan:
+Pastikan layanan MySQL/MariaDB sudah aktif melalui Laragon atau XAMPP.
 
-   | Pengaturan | Nilai |
-   | --- | --- |
-   | Host | `localhost` |
-   | User | `root` |
-   | Password | kosong |
-   | Database | `absensi` |
+### 4. Impor Database
 
-6. Jalankan aplikasi melalui Laragon, XAMPP, atau PHP built-in server.
+Impor file [`absensi.sql`](./absensi.sql) melalui phpMyAdmin atau MySQL
+client. File tersebut membuat database `absensi`, tabel, dan data contoh
+yang dibutuhkan oleh skema saat ini.
 
-### Upgrade database lama
+### 5. Konfigurasi Koneksi
 
-Jangan mengimpor ulang `absensi.sql` ke database lama. Backup database terlebih dahulu, lalu jalankan migrasi yang belum pernah dijalankan dalam urutan berikut:
+Sesuaikan file [`koneksi.php`](./koneksi.php) apabila konfigurasi
+database lokal berbeda.
 
-1. [`migrasi-kelas-siswa.sql`](./migrasi-kelas-siswa.sql)
-2. [`migrasi-status-kehadiran.sql`](./migrasi-status-kehadiran.sql)
-3. [`migrasi-kehadiran-lanjutan.sql`](./migrasi-kehadiran-lanjutan.sql)
-4. [`migrasi-login.sql`](./migrasi-login.sql)
-5. [`migrasi-manajemen-akses.sql`](./migrasi-manajemen-akses.sql)
-6. [`migrasi-pengaturan-profil.sql`](./migrasi-pengaturan-profil.sql)
-7. [`migrasi-qr-kehadiran.sql`](./migrasi-qr-kehadiran.sql)
+Konfigurasi bawaan:
 
-Migrasi tidak boleh dijalankan berulang pada kolom atau tabel yang sudah ada. Buat backup sebelum mengubah skema.
+  Pengaturan   Nilai
+  ------------ -------------
+  Host         `localhost`
+  User         `root`
+  Password     Kosong
+  Database     `absensi`
 
-### Pemulihan superadmin
+### 6. Jalankan Aplikasi
 
-Buka `setup-admin.php` dari komputer server untuk membuat superadmin pertama. Halaman setup hanya tersedia dari localhost dan dikunci setelah akun superadmin dibuat.
+Jalankan aplikasi melalui Laragon, XAMPP, atau PHP built-in server.
 
-Tidak ada username atau password bawaan. Password disimpan dengan `password_hash`.
+Contoh URL Laragon berdasarkan nama folder:
 
-Jika semua akun superadmin tidak dapat login, buat atau reset akun melalui terminal pada komputer server:
+``` text
+http://localhost/absen_siswa/
+```
 
-```bash
+### 🔁 Upgrade Database Lama
+
+**Jangan mengimpor ulang `absensi.sql` ke database yang sudah
+digunakan.** Backup database terlebih dahulu, kemudian jalankan migrasi
+yang belum pernah diterapkan dengan urutan berikut:
+
+1.  [`migrasi-kelas-siswa.sql`](./migrasi-kelas-siswa.sql)
+2.  [`migrasi-status-kehadiran.sql`](./migrasi-status-kehadiran.sql)
+3.  [`migrasi-kehadiran-lanjutan.sql`](./migrasi-kehadiran-lanjutan.sql)
+4.  [`migrasi-login.sql`](./migrasi-login.sql)
+5.  [`migrasi-manajemen-akses.sql`](./migrasi-manajemen-akses.sql)
+6.  [`migrasi-pengaturan-profil.sql`](./migrasi-pengaturan-profil.sql)
+7.  [`migrasi-qr-kehadiran.sql`](./migrasi-qr-kehadiran.sql)
+
+> Migrasi tidak boleh dijalankan berulang pada kolom atau tabel yang
+> sudah tersedia. Selalu buat backup sebelum mengubah skema database.
+
+### 🛡️ Pemulihan Superadmin
+
+Untuk membuat akun Superadmin pertama, buka `setup-admin.php` dari
+komputer server. Halaman setup hanya tersedia dari localhost dan dikunci
+setelah akun Superadmin dibuat.
+
+Tidak ada username atau password bawaan. Password disimpan menggunakan
+`password_hash`.
+
+Jika seluruh akun Superadmin tidak dapat login, buat atau reset akun
+melalui terminal komputer server:
+
+``` bash
 php tools/create-superadmin.php --username=nama_pengguna --name="Nama Tampilan"
 ```
 
-Tool CLI akan membuat password sementara acak. Password tersebut hanya ditampilkan sekali dan harus diganti saat login pertama. Jangan menyimpan password sementara di source code atau Git.
+Tool CLI akan membuat password sementara secara acak. Password hanya
+ditampilkan satu kali dan wajib diganti saat login pertama. Jangan
+menyimpan password sementara di source code atau Git.
 
-Periksa daftar akun superadmin tanpa mengubah password:
+Untuk memeriksa daftar akun Superadmin tanpa mengubah password:
 
-```bash
+``` bash
 php tools/check-superadmin.php
 ```
 
-Tool `create-superadmin.php` dan `check-superadmin.php` hanya berjalan melalui CLI dan mengembalikan 404 jika dibuka lewat browser.
+`create-superadmin.php` dan `check-superadmin.php` hanya dapat
+dijalankan melalui CLI dan akan mengembalikan 404 jika dibuka melalui
+browser.
 
-11. Untuk menggunakan absensi QR:
-    - Dari **Data siswa**, atur PIN absensi enam digit untuk setiap siswa yang akan menggunakan fitur ini. PIN tidak ditampilkan kembali setelah disimpan.
-    - Buka **QR absensi** sebagai Superadmin. Simpan alamat aplikasi yang dapat dijangkau HP dan, bila diperlukan, atur batas waktu mulai terlambat.
-    - Untuk jaringan lokal, gunakan alamat IP komputer server yang bisa diakses HP melalui Wi-Fi yang sama. Alamat `localhost` atau `127.0.0.1` pada QR hanya menunjuk ke HP siswa sendiri, bukan komputer server.
-    - QR aktif selama 90 detik dan diperbarui otomatis sebelum kedaluwarsa. Siswa pindai QR dengan kamera HP, masukkan NIS dan PIN, lalu pilih **Check-in** atau **Check-out**. Setelah berhasil, pindai kembali QR aktif untuk tindakan berikutnya.
-    - Jangan bagikan PIN siswa. Untuk akses melalui internet, gunakan HTTPS dan batasi akses sesuai kebijakan sekolah.
+------------------------------------------------------------------------
 
-### Membangun ulang stylesheet
+## 📱 Panduan Absensi QR
 
-Jika mengubah class Tailwind pada template, jalankan perintah berikut dari folder proyek:
+Ikuti langkah berikut untuk menggunakan fitur absensi mandiri siswa:
 
-```bash
+1.  Buka menu **Data Siswa**, lalu atur PIN absensi enam digit untuk
+    setiap siswa yang akan menggunakan fitur ini.
+2.  Login sebagai **Superadmin**, kemudian buka menu **QR Absensi**.
+3.  Simpan alamat aplikasi yang dapat dijangkau oleh HP siswa. Jika
+    diperlukan, atur batas waktu mulai terlambat.
+4.  Untuk penggunaan jaringan lokal, gunakan alamat IP komputer server
+    yang dapat diakses HP melalui Wi-Fi yang sama.
+5.  Siswa memindai QR menggunakan kamera HP, memasukkan NIS dan PIN,
+    lalu memilih **Check-in** atau **Check-out**.
+6.  Setelah proses berhasil, siswa perlu memindai kembali QR aktif untuk
+    melakukan tindakan berikutnya.
+
+**Hal yang perlu diperhatikan:** - QR aktif selama **90 detik** dan
+diperbarui otomatis sebelum kedaluwarsa. - Jangan menggunakan
+`localhost` atau `127.0.0.1` pada QR yang dipindai dari HP siswa. Alamat
+tersebut menunjuk ke perangkat HP itu sendiri, bukan komputer server. -
+Jangan membagikan PIN siswa kepada orang lain. - Untuk akses melalui
+internet, gunakan HTTPS dan batasi akses sesuai kebijakan sekolah.
+
+### Menjalankan dengan PHP Built-in Server
+
+Jalankan perintah berikut dari folder proyek:
+
+``` bash
+php -S 0.0.0.0:8089
+```
+
+Pastikan MySQL/MariaDB tetap berjalan, lalu buka alamat berikut pada
+komputer server:
+
+``` text
+http://127.0.0.1:8089/
+```
+
+Agar HP dapat terhubung, gunakan alamat IPv4 komputer server pada
+jaringan lokal di pengaturan QR. Pastikan HP dan komputer server berada
+pada jaringan yang sama serta koneksi diizinkan oleh firewall.
+
+> PHP built-in server hanya ditujukan untuk pengembangan lokal. Jangan
+> memaparkannya secara langsung ke internet.
+
+### Membangun Ulang Stylesheet
+
+Jika class Tailwind pada template diubah, jalankan perintah berikut dari
+folder proyek:
+
+``` bash
 npm install
 npm run build:css
 ```
 
-Hasil CSS tersimpan di `assets/css/tailwind.css` dan sudah disertakan di repository; Node.js tidak diperlukan untuk menjalankan aplikasi.
+Hasil CSS tersimpan di `assets/css/tailwind.css` dan sudah disertakan di
+repository. Node.js tidak diperlukan hanya untuk menjalankan aplikasi.
 
-### Menjalankan dengan PHP built-in server
+------------------------------------------------------------------------
 
-Dari folder proyek, jalankan:
+## 🗺️ Navigasi Aplikasi
 
-```bash
-php -S 0.0.0.0:8089
+  -----------------------------------------------------------------------------------
+  Halaman                 URL                                 Fungsi
+  ----------------------- ----------------------------------- -----------------------
+  Login                   `login.php`                         Masuk sebagai
+                                                              Superadmin atau Guru
+
+  Setup Superadmin        `setup-admin.php`                   Membuat akun pertama
+                                                              dari localhost
+
+  Pendaftaran Guru        `register.php`                      Mengirim pendaftaran
+                                                              yang menunggu
+                                                              persetujuan Superadmin
+
+  Pengaturan Profil       `index.php?page=profile`            Mengubah nama lengkap,
+                                                              jabatan, dan foto
+                                                              profil
+
+  Ubah Kata Sandi         `change-password.php`               Mengganti kata sandi
+                                                              akun yang sedang masuk
+
+  Manajemen Akses         `index.php?page=access`             Menyetujui Guru,
+                                                              mengatur peran/status,
+                                                              dan reset kata sandi
+
+  Absensi                 `index.php?page=home`               Mencatat dan mengelola
+                                                              kehadiran siswa
+
+  QR Absensi              `index.php?page=qr`                 Menampilkan QR dinamis
+                                                              dan mengatur alamat HP
+                                                              serta batas
+                                                              keterlambatan
+
+  Absensi Mandiri Siswa   `absen-mandiri.php?token=<token>`   Check-in/check-out
+                                                              menggunakan NIS dan PIN
+                                                              dari HP
+
+  Dashboard               `index.php?page=dashboard`          Menampilkan ringkasan
+                                                              dan tren kehadiran
+
+  Data Siswa              `index.php?page=data`               Melihat dan mengelola
+                                                              informasi siswa
+
+  Rekap                   `index.php?page=rekap`              Memfilter catatan
+                                                              berdasarkan tanggal,
+                                                              kelas, dan status
+
+  Ekspor Rekap            `export-rekap.php`                  Mengunduh hasil filter
+                                                              rekap sebagai CSV
+
+  Ekspor PDF              `export-rekap-pdf.php`              Mengunduh hasil filter
+                                                              rekap sebagai PDF
+
+  Log Aktivitas           `index.php?page=activity`           Melihat perubahan data
+                                                              siswa dan absensi
+                                                              (Superadmin)
+
+  Detail Siswa            `index.php?page=detail&id=<NIS>`    Melihat identitas dan
+                                                              riwayat kehadiran
+
+  Tambah Siswa            `index.php?page=tambah`             Memasukkan data siswa
+                                                              baru
+  -----------------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+## 📁 Struktur Proyek
+
+Gambaran direktori utama proyek:
+
+``` text
+Sistem-absensi-siswa/
+│
+├── app/
+│   ├── Controllers/       # Pengendali alur aplikasi
+│   ├── Models/            # Akses dan logika data
+│   └── Views/             # Tampilan aplikasi
+│
+├── assets/
+│   ├── css/               # Stylesheet Tailwind hasil build
+│   ├── images/            # Logo sekolah PNG transparan
+│   ├── js/                # Interaksi antarmuka
+│   └── uploads/           # Foto profil yang diunggah pengguna
+│
+├── tools/
+│   ├── create-superadmin.php  # Pemulihan akun Superadmin lewat CLI
+│   └── check-superadmin.php   # Pemeriksaan akun Superadmin lewat CLI
+│
+├── absensi.sql            # Skema database dan data awal
+├── index.php              # Titik masuk utama
+├── koneksi.php            # Konfigurasi koneksi database
+└── README.md
 ```
 
-Pastikan MySQL/MariaDB tetap berjalan, lalu buka `http://127.0.0.1:8089/` pada komputer server. Agar HP dapat terhubung, gunakan alamat IPv4 komputer server pada jaringan lokal di pengaturan QR, pastikan HP memakai jaringan yang sama, dan izinkan koneksi pada firewall. Server bawaan PHP ini hanya untuk pengembangan lokal; jangan paparkan langsung ke internet.
+------------------------------------------------------------------------
 
-Pada Laragon, URL bawaan sesuai folder repositori, misalnya `http://localhost/absen_siswa/`.
+## 🔐 Keamanan dan Catatan
 
-## Navigasi
+-   Konfigurasi bawaan menggunakan akun database lokal tanpa password.
+    Gunakan kredensial yang aman untuk lingkungan produksi atau jaringan
+    publik.
+-   Sesi pengguna berakhir setelah **30 menit** tidak aktif.
+-   Lima percobaan login yang gagal akan menahan percobaan berikutnya
+    selama **15 menit**.
+-   Password akun dan PIN siswa disimpan sebagai hash.
+-   Formulir perubahan data memerlukan CSRF token.
+-   Query yang menggunakan input pengguna menggunakan prepared
+    statements.
+-   Gunakan HTTPS untuk jaringan selain lokal.
+-   Jangan mengunggah password, password hash, foto pengguna, atau
+    backup database ke repository.
+-   Berkas PHP di root merupakan adapter URL lama. Perubahan logika
+    utama dilakukan di direktori `app/`.
 
-| Halaman | URL | Fungsi |
-| --- | --- | --- |
-| Login | `login.php` | Masuk sebagai Superadmin atau Guru |
-| Setup superadmin | `setup-admin.php` | Membuat akun pertama sekali dari localhost |
-| Pendaftaran guru | `register.php` | Mengirim pendaftaran yang menunggu persetujuan Superadmin |
-| Pengaturan profil | `index.php?page=profile` | Mengubah nama lengkap, jabatan, dan foto profil |
-| Ubah kata sandi | `change-password.php` | Mengganti kata sandi akun yang sedang masuk |
-| Manajemen akses | `index.php?page=access` | Menyetujui guru, mengatur peran/status, dan reset sandi |
-| Absensi | `index.php?page=home` | Mencatat dan mengelola kehadiran siswa |
-| QR absensi | `index.php?page=qr` | Menampilkan QR berganti otomatis dan mengatur alamat HP serta batas keterlambatan |
-| Absensi mandiri siswa | `absen-mandiri.php?token=<token>` | Check-in atau check-out menggunakan NIS dan PIN dari HP |
-| Dashboard | `index.php?page=dashboard` | Menampilkan ringkasan dan tren kehadiran |
-| Data siswa | `index.php?page=data` | Melihat dan mengelola informasi siswa |
-| Rekap | `index.php?page=rekap` | Memfilter catatan berdasarkan tanggal, kelas, dan status |
-| Ekspor rekap | `export-rekap.php` | Mengunduh hasil filter rekap sebagai CSV |
-| Ekspor PDF | `export-rekap-pdf.php` | Mengunduh hasil filter rekap sebagai PDF |
-| Log aktivitas | `index.php?page=activity` | Melihat perubahan data siswa dan absensi (Superadmin) |
-| Detail siswa | `index.php?page=detail&id=<NIS>` | Melihat identitas dan riwayat kehadiran |
-| Tambah siswa | `index.php?page=tambah` | Memasukkan data siswa baru |
+------------------------------------------------------------------------
 
-## Struktur Proyek
+## 🧯 Pemecahan Masalah
 
-```text
-app/
-  Controllers/  # Pengendali alur aplikasi
-  Models/       # Akses dan logika data
-  Views/        # Tampilan aplikasi
-assets/
-  css/          # Stylesheet Tailwind hasil build
-  images/       # Logo sekolah PNG transparan
-  js/           # Interaksi antarmuka
-  uploads/      # Foto profil yang diunggah pengguna
-tools/
-  create-superadmin.php  # Pemulihan akun superadmin lewat CLI
-  check-superadmin.php   # Pemeriksaan akun superadmin lewat CLI
-absensi.sql     # Skema database dan data awal
-index.php       # Titik masuk utama
-koneksi.php     # Konfigurasi koneksi database
-```
+  -----------------------------------------------------------------------------------------------------
+  Kendala                             Solusi
+  ----------------------------------- -----------------------------------------------------------------
+  Koneksi database gagal              Pastikan MySQL/MariaDB aktif dan konfigurasi pada `koneksi.php`
+                                      sudah sesuai.
 
-## Pemecahan Masalah
+  Foto profil gagal disimpan          Pastikan ekstensi PHP `fileinfo` aktif dan folder
+                                      `assets/uploads/profiles` dapat ditulis oleh web server.
 
-- **Koneksi database gagal:** Pastikan MySQL/MariaDB aktif dan nilai pada [`koneksi.php`](./koneksi.php) sesuai dengan konfigurasi lokal.
-- **Foto profil gagal disimpan:** Pastikan ekstensi PHP `fileinfo` aktif dan folder `assets/uploads/profiles` dapat ditulis oleh web server.
-- **Login atau manajemen akun belum disiapkan:** Jalankan migrasi login, akses, dan profil sesuai urutan instalasi, lalu buat superadmin dari `setup-admin.php` atau tool CLI.
-- **Guru lupa kata sandi:** Minta Superadmin meresetnya melalui Manajemen akses. Bagikan sandi sementara secara pribadi; pengguna wajib menggantinya saat masuk.
-- **Semua superadmin terkunci:** Jalankan `php tools/check-superadmin.php` untuk memeriksa akun, lalu `php tools/create-superadmin.php --username=nama --name="Nama"` untuk membuat/reset akun aktif.
-- **Tabel atau kolom tidak ditemukan:** Jalankan [`absensi.sql`](./absensi.sql) untuk instalasi baru atau jalankan file migrasi yang sesuai untuk database lama.
-- **Ekspor PDF gagal:** Pastikan `composer install --no-interaction` sudah dijalankan dan ekstensi PHP `dom` aktif.
-- **QR tidak dapat dibuka dari HP:** Pastikan alamat pada halaman QR memakai IP komputer/server yang bisa dijangkau HP, bukan `localhost`; periksa juga koneksi Wi-Fi dan firewall.
-- **QR atau gambar QR gagal dibuat:** Jalankan `composer install --no-interaction` dan pastikan ekstensi PHP `iconv` aktif.
-- **Siswa tidak dapat check-in:** Pastikan migrasi QR sudah diterapkan untuk database lama, PIN enam digit sudah diatur, dan QR belum kedaluwarsa.
-- **Halaman tidak dapat dibuka:** Pastikan folder proyek berada di document root Laragon/XAMPP atau jalankan server PHP dari folder proyek.
+  Login atau manajemen akun belum     Jalankan migrasi login, akses, dan profil sesuai urutan, lalu
+  disiapkan                           buat Superadmin melalui `setup-admin.php` atau tool CLI.
 
-## Catatan
+  Guru lupa kata sandi                Minta Superadmin melakukan reset melalui Manajemen Akses.
+                                      Sampaikan kata sandi sementara secara pribadi dan minta pengguna
+                                      menggantinya saat login.
 
-- Konfigurasi bawaan menggunakan akun database lokal tanpa password. Gunakan kredensial yang aman untuk lingkungan produksi atau jaringan publik.
-- Sesi pengguna berakhir setelah 30 menit tidak aktif. Lima percobaan login yang gagal menahan percobaan berikutnya selama 15 menit.
-- Password akun dan PIN siswa disimpan sebagai hash.
-- Formulir perubahan data memerlukan CSRF token, dan query input pengguna menggunakan prepared statements.
-- Gunakan HTTPS untuk jaringan bukan lokal. Jangan mengunggah password, password hash, foto pengguna, atau backup database ke repository.
-- Berkas PHP di root merupakan adapter URL lama; perubahan logika utama berada di `app/`.
+  Semua Superadmin terkunci           Jalankan `php tools/check-superadmin.php`, lalu gunakan
+                                      `php tools/create-superadmin.php --username=nama --name="Nama"`
+                                      untuk membuat/reset akun aktif.
 
-## Validasi dan Build
+  Tabel atau kolom tidak ditemukan    Untuk instalasi baru, impor `absensi.sql`. Untuk database lama,
+                                      jalankan file migrasi yang sesuai dan belum pernah diterapkan.
 
-Periksa sintaks PHP:
+  Ekspor PDF gagal                    Pastikan `composer install --no-interaction` sudah dijalankan dan
+                                      ekstensi PHP `dom` aktif.
 
-```bash
+  QR tidak dapat dibuka dari HP       Gunakan IP komputer/server yang dapat dijangkau HP, bukan
+                                      `localhost`. Periksa Wi-Fi dan firewall.
+
+  QR atau gambar QR gagal dibuat      Jalankan `composer install --no-interaction` dan pastikan
+                                      ekstensi PHP `iconv` aktif.
+
+  Siswa tidak dapat check-in          Pastikan migrasi QR sudah diterapkan untuk database lama, PIN
+                                      enam digit sudah diatur, dan QR belum kedaluwarsa.
+
+  Halaman tidak dapat dibuka          Pastikan folder proyek berada di document root Laragon/XAMPP atau
+                                      jalankan PHP server dari folder proyek.
+  -----------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+## 🧪 Validasi dan Build
+
+### Pemeriksaan Sintaks PHP
+
+Periksa file utama:
+
+``` bash
 php -l index.php
+```
+
+Untuk memeriksa seluruh file PHP menggunakan PowerShell:
+
+``` powershell
 Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
 ```
 
-Periksa JavaScript dan bangun ulang stylesheet:
+### Pemeriksaan JavaScript dan Build CSS
 
-```bash
+``` bash
 npm run check:js
 npm install
 npm run build:css
 ```
+
+------------------------------------------------------------------------
+
+::: {align="center"}
+`<img src="https://readme-typing-svg.demolab.com?font=Nunito&weight=800&size=19&duration=3000&pause=1000&color=2563EB&center=true&vCenter=true&width=600&lines=Terima+kasih+telah+mengunjungi+RuangKelas!+%F0%9F%92%99;Semoga+pengelolaan+absensi+jadi+lebih+mudah!+%F0%9F%8E%89" alt="Animasi penutup">`{=html}
+
+`<img src="https://capsule-render.vercel.app/api?type=waving&color=0:93C5FD,50:38BDF8,100:1D4ED8&height=110&section=footer" width="100%" alt="Footer RuangKelas">`{=html}
+:::
