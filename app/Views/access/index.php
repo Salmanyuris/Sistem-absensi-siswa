@@ -51,8 +51,8 @@
                 <?php foreach ($users as $user) { ?>
                     <?php
                     $isCurrentUser = (int) $user["id"] === (int) $currentUserId;
-                    $statusLabels = array("pending" => "Menunggu", "active" => "Aktif", "disabled" => "Nonaktif", "rejected" => "Ditolak");
-                    $statusClasses = array("pending" => "bg-amber-50 text-amber-700", "active" => "bg-emerald-50 text-emerald-700", "disabled" => "bg-slate-100 text-slate-600", "rejected" => "bg-rose-50 text-rose-700");
+                    $statusLabels = ["pending" => "Menunggu", "active" => "Aktif", "disabled" => "Nonaktif", "rejected" => "Ditolak"];
+                    $statusClasses = ["pending" => "bg-amber-50 text-amber-700", "active" => "bg-emerald-50 text-emerald-700", "disabled" => "bg-slate-100 text-slate-600", "rejected" => "bg-rose-50 text-rose-700"];
                     ?>
                     <tr class="align-top hover:bg-slate-50/70">
                         <td data-label="Nama / pengguna" class="px-5 py-4">
@@ -103,7 +103,7 @@
                                         <button class="inline-flex min-h-8 items-center rounded-md border border-rose-200 bg-white px-2.5 text-[11px] font-semibold text-rose-700 hover:bg-rose-50" type="submit">Nonaktifkan</button>
                                     </form>
                                 </div>
-                            <?php } elseif (in_array($user["status"], array("disabled", "rejected"), true) && !$isCurrentUser) { ?>
+                            <?php } elseif (in_array($user["status"], ["disabled", "rejected"], true) && !$isCurrentUser) { ?>
                                 <div class="flex justify-end">
                                     <form action="index.php?page=access" method="post">
                                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
