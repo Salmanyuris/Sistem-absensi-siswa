@@ -68,7 +68,7 @@
                 <?php
                 $gradeUrl = $gradeValue === "all"
                     ? "index.php?page=home"
-                    : "index.php?" . http_build_query(array("page" => "home", "tingkat" => $gradeValue));
+                    : "index.php?" . http_build_query(["page" => "home", "tingkat" => $gradeValue]);
                 $gradeIsSelected = $attendanceGrade === $gradeValue;
                 ?>
                 <a
