@@ -7,7 +7,7 @@ if (PHP_SAPI !== "cli") {
 
 require_once __DIR__ . "/../koneksi.php";
 
-$options = getopt("", array("username:", "name:", "password::"));
+$options = getopt("", ["username:", "name:", "password::"]);
 $username = isset($options["username"]) ? strtolower(trim($options["username"])) : "";
 $displayName = isset($options["name"]) ? trim($options["name"]) : "";
 $password = isset($options["password"]) ? (string) $options["password"] : "";
@@ -53,7 +53,7 @@ $statement = mysqli_prepare(
         password_hash = VALUES(password_hash),
         role = 'admin',
         status = 'active',
-        must_change_password = 1"
+        must_change_password = 1",
 );
 
 if (!$statement) {

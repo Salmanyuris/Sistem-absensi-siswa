@@ -2,7 +2,7 @@
 require_once __DIR__ . "/app-helpers.php";
 auth_require_authenticated();
 
-$pageTitles = array(
+$pageTitles = [
     'dashboard' => 'Dashboard',
     'home' => 'Absensi',
     'qr' => 'QR absensi',
@@ -13,15 +13,15 @@ $pageTitles = array(
     'access' => 'Manajemen akses',
     'activity' => 'Log aktivitas',
     'profile' => 'Pengaturan profil',
-);
-$pageFiles = array(
+];
+$pageFiles = [
     'dashboard' => 'dashboard.php',
     'home' => 'home.php',
     'data' => 'data.php',
     'detail' => 'detail-siswa.php',
     'tambah' => 'form-tambah.php',
     'rekap' => 'rekap.php',
-);
+];
 $requestedPage = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'dashboard';
 $page = isset($pageTitles[$requestedPage]) ? $requestedPage : 'dashboard';
 if ($page === 'access') {
@@ -50,7 +50,7 @@ $profileTitle = isset($currentUser["job_title"]) && $currentUser["job_title"] !=
     : $roleLabel;
 $avatarLabel = preg_match('/^./us', $currentUser["display_name"], $avatarMatch) ? $avatarMatch[0] : "U";
 $profilePhotoUrl = auth_profile_photo_url(
-    isset($currentUser["profile_photo"]) ? $currentUser["profile_photo"] : ""
+    isset($currentUser["profile_photo"]) ? $currentUser["profile_photo"] : "",
 );
 $csrfToken = csrf_token();
 ?>
@@ -118,7 +118,7 @@ $csrfToken = csrf_token();
                         </svg>
                     </span><span class="nav-label">QR absensi</span>
                 </a>
-                <a class="<?= in_array($page, array('data', 'detail'), true) ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= in_array($page, array('data', 'detail'), true) ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=data" aria-label="Data siswa" data-tooltip="Data siswa" <?= in_array($page, array('data', 'detail'), true) ? 'aria-current="page"' : '' ?>>
+                <a class="<?= in_array($page, ['data', 'detail'], true) ? 'active' : '' ?> flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-slate-300 no-underline transition duration-200 hover:bg-white/[.07] hover:text-white focus-visible:outline-white <?= in_array($page, ['data', 'detail'], true) ? 'bg-white/10 text-white' : '' ?>" href="index.php?page=data" aria-label="Data siswa" data-tooltip="Data siswa" <?= in_array($page, ['data', 'detail'], true) ? 'aria-current="page"' : '' ?>>
                     <span class="nav-icon inline-flex h-6 w-6 flex-none items-center justify-center text-slate-400 transition-colors" aria-hidden="true">
                         <svg viewBox="0 0 24 24" focusable="false">
                             <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20" />
@@ -246,7 +246,7 @@ $csrfToken = csrf_token();
                             break;
                     }
                 }
-                ?>
+?>
             </section>
 
             <footer class="app-footer mx-auto w-full max-w-[1440px] px-4 pb-6 text-center text-[11px] text-slate-400 sm:px-6 lg:px-9">© <?= date('Y') ?> SMK Warna Dunia <span class="px-1">·</span> Sistem Absensi</footer>

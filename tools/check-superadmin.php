@@ -18,7 +18,7 @@ $result = mysqli_query(
     "SELECT id, username, display_name, role, status, must_change_password
      FROM admin_users
      WHERE role = 'admin'
-     ORDER BY id"
+     ORDER BY id",
 );
 
 if (!$result) {
@@ -29,14 +29,14 @@ if (!$result) {
 $found = false;
 while ($row = mysqli_fetch_assoc($result)) {
     $found = true;
-    echo implode(" | ", array(
+    echo implode(" | ", [
         "id=" . $row["id"],
         "username=" . $row["username"],
         "nama=" . $row["display_name"],
         "role=" . $row["role"],
         "status=" . $row["status"],
         "ganti_password=" . ($row["must_change_password"] ? "ya" : "tidak"),
-    )) . "\n";
+    ]) . "\n";
 }
 mysqli_free_result($result);
 
