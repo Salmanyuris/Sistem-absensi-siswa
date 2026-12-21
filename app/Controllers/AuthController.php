@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . "/../../app-helpers.php";
 require_once __DIR__ . "/../../koneksi.php";
 
@@ -176,7 +177,7 @@ class AuthController
                         } else {
                             $statement = mysqli_prepare(
                                 $this->connection,
-                                "INSERT INTO admin_users (username, display_name, password_hash, role, status) VALUES (?, ?, ?, 'teacher', 'pending')"
+                                "INSERT INTO admin_users (username, display_name, password_hash, role, status) VALUES (?, ?, ?, 'teacher', 'pending')",
                             );
                             if (!$statement) {
                                 error_log("Teacher registration preparation failed: " . mysqli_error($this->connection));
@@ -239,7 +240,7 @@ class AuthController
                     } else {
                         $statement = mysqli_prepare(
                             $this->connection,
-                            "UPDATE admin_users SET password_hash = ?, must_change_password = 0 WHERE id = ? AND status = 'active'"
+                            "UPDATE admin_users SET password_hash = ?, must_change_password = 0 WHERE id = ? AND status = 'active'",
                         );
                         if (!$statement) {
                             error_log("Password update preparation failed: " . mysqli_error($this->connection));
@@ -349,10 +350,10 @@ class AuthController
             return false;
         }
 
-        foreach (array(
+        foreach ([
             "SELECT 1 FROM auth_login_attempts LIMIT 0",
             "SELECT display_name, job_title, profile_photo, role, status, must_change_password FROM admin_users LIMIT 0",
-        ) as $query) {
+        ] as $query) {
             $result = mysqli_query($this->connection, $query);
             if (!$result) {
                 error_log("Authentication schema check failed: " . mysqli_error($this->connection));
@@ -395,7 +396,7 @@ class AuthController
         $statement = mysqli_prepare(
             $this->connection,
             "SELECT id, username, display_name, password_hash, job_title, profile_photo, role, status, must_change_password
-             FROM admin_users WHERE username = ? LIMIT 1"
+             FROM admin_users WHERE username = ? LIMIT 1",
         );
         if (!$statement) {
             error_log("Administrator query preparation failed: " . mysqli_error($this->connection));
@@ -417,7 +418,7 @@ class AuthController
             return false;
         }
         if ($fetched === true) {
-            $user = array(
+            $user = [
                 "id" => (int) $id,
                 "username" => $storedUsername,
                 "display_name" => $displayName,
@@ -427,7 +428,7 @@ class AuthController
                 "role" => $role,
                 "status" => $status,
                 "must_change_password" => (bool) $mustChangePassword,
-            );
+            ];
         }
         mysqli_stmt_close($statement);
 
@@ -438,7 +439,7 @@ class AuthController
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT blocked_until IS NOT NULL AND blocked_until > NOW() FROM auth_login_attempts WHERE attempt_key = ?"
+            "SELECT blocked_until IS NOT NULL AND blocked_until > NOW() FROM auth_login_attempts WHERE attempt_key = ?",
         );
         if (!$statement) {
             error_log("Login throttle query preparation failed: " . mysqli_error($this->connection));
@@ -467,7 +468,7 @@ class AuthController
     {
         $cleanup = mysqli_query(
             $this->connection,
-            "DELETE FROM auth_login_attempts WHERE window_started_at < DATE_SUB(NOW(), INTERVAL 1 DAY)"
+            "DELETE FROM auth_login_attempts WHERE window_started_at < DATE_SUB(NOW(), INTERVAL 1 DAY)",
         );
         if (!$cleanup) {
             error_log("Expired login attempts cleanup failed: " . mysqli_error($this->connection));
@@ -480,7 +481,7 @@ class AuthController
              ON DUPLICATE KEY UPDATE
                 attempts = IF(window_started_at < DATE_SUB(NOW(), INTERVAL 15 MINUTE), 1, LEAST(attempts + 1, 255)),
                 blocked_until = IF(window_started_at < DATE_SUB(NOW(), INTERVAL 15 MINUTE), NULL, IF(attempts >= ?, DATE_ADD(NOW(), INTERVAL 15 MINUTE), blocked_until)),
-                window_started_at = IF(window_started_at < DATE_SUB(NOW(), INTERVAL 15 MINUTE), NOW(), window_started_at)"
+                window_started_at = IF(window_started_at < DATE_SUB(NOW(), INTERVAL 15 MINUTE), NOW(), window_started_at)",
         );
         if (!$statement) {
             error_log("Login attempt recording preparation failed: " . mysqli_error($this->connection));
@@ -524,7 +525,7 @@ class AuthController
 
         $statement = mysqli_prepare(
             $this->connection,
-            "UPDATE admin_users SET password_hash = ? WHERE id = ?"
+            "UPDATE admin_users SET password_hash = ? WHERE id = ?",
         );
         if (!$statement) {
             error_log("Administrator password rehash preparation failed: " . mysqli_error($this->connection));
@@ -561,7 +562,7 @@ class AuthController
             } else {
                 $statement = mysqli_prepare(
                     $this->connection,
-                    "INSERT INTO admin_users (username, display_name, password_hash, role, status) VALUES (?, ?, ?, 'admin', 'active')"
+                    "INSERT INTO admin_users (username, display_name, password_hash, role, status) VALUES (?, ?, ?, 'admin', 'active')",
                 );
                 if (!$statement) {
                     error_log("Administrator setup preparation failed: " . mysqli_error($this->connection));
@@ -609,6 +610,6 @@ class AuthController
     private function isLocalRequest()
     {
         return isset($_SERVER["REMOTE_ADDR"])
-            && in_array($_SERVER["REMOTE_ADDR"], array("127.0.0.1", "::1", "::ffff:127.0.0.1"), true);
+            && in_array($_SERVER["REMOTE_ADDR"], ["127.0.0.1", "::1", "::ffff:127.0.0.1"], true);
     }
 }

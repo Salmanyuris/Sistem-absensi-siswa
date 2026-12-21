@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . "/../../app-helpers.php";
 auth_require_authenticated();
 require_once __DIR__ . "/../Models/ActivityLog.php";
@@ -20,7 +21,7 @@ class ActivityController
                 "Database belum siap",
                 "Log aktivitas tidak dapat dimuat saat ini.",
                 "index.php?page=dashboard",
-                $GLOBALS["databaseError"]
+                $GLOBALS["databaseError"],
             );
         }
 
@@ -35,7 +36,7 @@ class ActivityController
             $validatedPage = filter_var(
                 $pageInput,
                 FILTER_VALIDATE_INT,
-                array("options" => array("min_range" => 1))
+                ["options" => ["min_range" => 1]],
             );
             if ($validatedPage === false) {
                 show_page_error(400, "Halaman tidak valid", "Pilih nomor halaman log aktivitas yang tersedia.", "index.php?page=activity");
@@ -58,17 +59,17 @@ class ActivityController
         $firstResult = $totalRows === 0 ? 0 : $offset + 1;
         $lastResult = min($offset + $pageSize, $totalRows);
         $pageUrl = function ($targetPage) {
-            return "index.php?" . http_build_query(array("page" => "activity", "p" => $targetPage));
+            return "index.php?" . http_build_query(["page" => "activity", "p" => $targetPage]);
         };
-        $actionLabels = array(
+        $actionLabels = [
             "create" => "Menambahkan",
             "update" => "Memperbarui",
             "delete" => "Menghapus",
-        );
-        $entityLabels = array(
+        ];
+        $entityLabels = [
             "attendance" => "Absensi",
             "student" => "Data siswa",
-        );
+        ];
 
         include __DIR__ . "/../Views/activity/index.php";
     }

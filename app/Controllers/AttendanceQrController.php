@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . "/../../app-helpers.php";
 require_once __DIR__ . "/../Models/AttendanceQr.php";
 require_once __DIR__ . "/../../koneksi.php";
@@ -15,7 +16,7 @@ class AttendanceQrController
                 "Database belum siap",
                 "Pastikan MySQL aktif dan jalankan migrasi QR absensi.",
                 "index.php?page=dashboard",
-                $GLOBALS["databaseError"]
+                $GLOBALS["databaseError"],
             );
         }
 
@@ -79,30 +80,30 @@ class AttendanceQrController
     {
         auth_require_authenticated();
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-            $this->respondJson(405, array("error" => "Metode permintaan tidak didukung."));
+            $this->respondJson(405, ["error" => "Metode permintaan tidak didukung."]);
         }
         if (!csrf_token_is_valid($_POST)) {
-            $this->respondJson(403, array("error" => "Sesi halaman berakhir. Muat ulang halaman QR."));
+            $this->respondJson(403, ["error" => "Sesi halaman berakhir. Muat ulang halaman QR."]);
         }
 
         try {
             $settings = $this->model->settings();
             if ($settings["site_base_url"] === "") {
-                $this->respondJson(400, array("error" => "Administrator perlu menyimpan alamat aplikasi untuk HP terlebih dahulu."));
+                $this->respondJson(400, ["error" => "Administrator perlu menyimpan alamat aplikasi untuk HP terlebih dahulu."]);
             }
 
             $token = $this->model->createSession((int) auth_current_user()["id"]);
             $scanUrl = rtrim($settings["site_base_url"], "/")
                 . "/absen-mandiri.php?token="
                 . rawurlencode($token);
-            $this->respondJson(200, array(
+            $this->respondJson(200, [
                 "token" => $token,
                 "scan_url" => $scanUrl,
                 "expires_in" => AttendanceQr::TOKEN_LIFETIME_SECONDS,
-            ));
+            ]);
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
-            $this->respondJson(500, array("error" => "QR baru tidak dapat dibuat saat ini."));
+            $this->respondJson(500, ["error" => "QR baru tidak dapat dibuat saat ini."]);
         }
     }
 
@@ -126,7 +127,7 @@ class AttendanceQrController
         require_once __DIR__ . "/../../vendor/autoload.php";
         $renderer = new \BaconQrCode\Renderer\ImageRenderer(
             new \BaconQrCode\Renderer\RendererStyle\RendererStyle(320, 8),
-            new \BaconQrCode\Renderer\Image\SvgImageBackEnd()
+            new \BaconQrCode\Renderer\Image\SvgImageBackEnd(),
         );
         $writer = new \BaconQrCode\Writer($renderer);
         try {
@@ -159,16 +160,16 @@ class AttendanceQrController
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $token = request_string($_POST, "token");
             if (!csrf_token_is_valid($_POST)) {
-                $this->setStudentNotice($token, array(
+                $this->setStudentNotice($token, [
                     "success" => false,
                     "message" => "Sesi formulir berakhir. Muat ulang halaman lalu coba lagi.",
-                ));
+                ]);
             } else {
                 $nis = request_string($_POST, "nis");
                 $pin = request_string($_POST, "pin");
                 $action = request_string($_POST, "action");
                 if (!is_valid_nis($nis) || preg_match('/^[0-9]{6}$/', $pin) !== 1) {
-                    $result = array("success" => false, "message" => "Masukkan NIS dan PIN absensi 6 digit yang benar.");
+                    $result = ["success" => false, "message" => "Masukkan NIS dan PIN absensi 6 digit yang benar."];
                 } else {
                     try {
                         $settings = $this->model->settings();
@@ -182,11 +183,11 @@ class AttendanceQrController
                             $pin,
                             $action,
                             $remoteAddress,
-                            $settings["late_cutoff"]
+                            $settings["late_cutoff"],
                         );
                     } catch (RuntimeException $exception) {
                         error_log($exception->getMessage());
-                        $result = array("success" => false, "message" => "Absensi belum dapat dicatat. Coba lagi atau hubungi guru.");
+                        $result = ["success" => false, "message" => "Absensi belum dapat dicatat. Coba lagi atau hubungi guru."];
                     }
                 }
 
@@ -215,11 +216,11 @@ class AttendanceQrController
             error_log($exception->getMessage());
             $tokenIsValid = false;
             if ($notice === null) {
-                $notice = array("success" => false, "message" => "Layanan absensi sedang tidak tersedia.");
+                $notice = ["success" => false, "message" => "Layanan absensi sedang tidak tersedia."];
             }
         }
         if (!$tokenIsValid && $notice === null) {
-            $notice = array("success" => false, "message" => "QR sudah kedaluwarsa. Minta pengelola menampilkan QR terbaru.");
+            $notice = ["success" => false, "message" => "QR sudah kedaluwarsa. Minta pengelola menampilkan QR terbaru."];
         }
 
         $csrfToken = csrf_token();
@@ -240,7 +241,7 @@ class AttendanceQrController
         if (
             !is_array($parts)
             || !isset($parts["scheme"], $parts["host"])
-            || !in_array(strtolower($parts["scheme"]), array("http", "https"), true)
+            || !in_array(strtolower($parts["scheme"]), ["http", "https"], true)
             || isset($parts["user"])
             || isset($parts["pass"])
             || isset($parts["query"])
@@ -275,15 +276,15 @@ class AttendanceQrController
 
     private function setAdminNotice($type, $message)
     {
-        $_SESSION["qr_admin_notice"] = array("type" => $type, "message" => $message);
+        $_SESSION["qr_admin_notice"] = ["type" => $type, "message" => $message];
     }
 
     private function setStudentNotice($token, $result)
     {
-        $_SESSION["qr_student_notice"] = array(
+        $_SESSION["qr_student_notice"] = [
             "token_hash" => hash("sha256", $token),
             "result" => $result,
-        );
+        ];
     }
 
     private function respondJson($status, $payload)

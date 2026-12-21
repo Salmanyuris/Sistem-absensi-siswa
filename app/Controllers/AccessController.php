@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . "/../../app-helpers.php";
 require_once __DIR__ . "/../../koneksi.php";
 
@@ -23,7 +24,7 @@ class AccessController
         $userId = filter_var(
             request_string($_POST, "user_id"),
             FILTER_VALIDATE_INT,
-            array("options" => array("min_range" => 1))
+            ["options" => ["min_range" => 1]],
         );
         if ($userId === false) {
             $this->flash("error", "Akun yang dipilih tidak valid.");
@@ -39,12 +40,12 @@ class AccessController
         }
 
         if (isset($result["temporary_password"])) {
-            $_SESSION["access_notice"] = array(
+            $_SESSION["access_notice"] = [
                 "type" => "success",
                 "message" => $result["message"],
                 "display_name" => $result["display_name"],
                 "temporary_password" => $result["temporary_password"],
-            );
+            ];
         } else {
             $this->flash($result["success"] ? "success" : "error", $result["message"]);
         }
@@ -59,13 +60,13 @@ class AccessController
             : null;
         unset($_SESSION["access_notice"]);
 
-        $users = array();
-        $counts = array("active" => 0, "pending" => 0, "disabled" => 0, "rejected" => 0);
+        $users = [];
+        $counts = ["active" => 0, "pending" => 0, "disabled" => 0, "rejected" => 0];
         $result = mysqli_query(
             $this->connection,
             "SELECT id, display_name, username, role, status, created_at
              FROM admin_users
-             ORDER BY FIELD(status, 'pending', 'active', 'disabled', 'rejected'), display_name, username"
+             ORDER BY FIELD(status, 'pending', 'active', 'disabled', 'rejected'), display_name, username",
         );
         if (!$result) {
             error_log("Access management account query failed: " . mysqli_error($this->connection));
@@ -86,50 +87,50 @@ class AccessController
 
     private function changeStatus($userId, $action)
     {
-        $statusTransitions = array(
-            "approve" => array("pending", "active", "Pendaftaran guru disetujui."),
-            "reject" => array("pending", "rejected", "Pendaftaran guru ditolak."),
-            "deactivate" => array("active", "disabled", "Akun dinonaktifkan."),
-            "activate" => array(array("disabled", "rejected"), "active", "Akun diaktifkan."),
-        );
+        $statusTransitions = [
+            "approve" => ["pending", "active", "Pendaftaran guru disetujui."],
+            "reject" => ["pending", "rejected", "Pendaftaran guru ditolak."],
+            "deactivate" => ["active", "disabled", "Akun dinonaktifkan."],
+            "activate" => [["disabled", "rejected"], "active", "Akun diaktifkan."],
+        ];
         if (!isset($statusTransitions[$action])) {
-            return array("success" => false, "message" => "Aksi manajemen akses tidak dikenal.");
+            return ["success" => false, "message" => "Aksi manajemen akses tidak dikenal."];
         }
 
         list($fromStatus, $toStatus, $message) = $statusTransitions[$action];
         if (!$this->acquireManagementLock()) {
-            return array("success" => false, "message" => "Manajemen akses sedang sibuk. Coba lagi.");
+            return ["success" => false, "message" => "Manajemen akses sedang sibuk. Coba lagi."];
         }
 
         try {
             $user = $this->findAccountForUpdate($userId);
             if ($user === false) {
-                return array("success" => false, "message" => "Status akun tidak dapat diperbarui saat ini.");
+                return ["success" => false, "message" => "Status akun tidak dapat diperbarui saat ini."];
             }
             if ($user === null) {
-                return array("success" => false, "message" => "Akun yang dipilih tidak ditemukan.");
+                return ["success" => false, "message" => "Akun yang dipilih tidak ditemukan."];
             }
-            $allowedFrom = is_array($fromStatus) ? $fromStatus : array($fromStatus);
+            $allowedFrom = is_array($fromStatus) ? $fromStatus : [$fromStatus];
             if (!in_array($user["status"], $allowedFrom, true)) {
-                return array("success" => false, "message" => "Status akun sudah berubah. Muat ulang halaman.");
+                return ["success" => false, "message" => "Status akun sudah berubah. Muat ulang halaman."];
             }
             if ((int) $user["id"] === (int) auth_current_user()["id"]) {
-                return array("success" => false, "message" => "Anda tidak dapat mengubah status akun sendiri.");
+                return ["success" => false, "message" => "Anda tidak dapat mengubah status akun sendiri."];
             }
             if ($user["role"] === "admin" && $user["status"] === "active" && $toStatus !== "active") {
                 $activeAdmins = $this->countActiveAdmins();
                 if ($activeAdmins === null) {
-                    return array("success" => false, "message" => "Jumlah administrator aktif tidak dapat diperiksa.");
+                    return ["success" => false, "message" => "Jumlah administrator aktif tidak dapat diperiksa."];
                 }
                 if ($activeAdmins <= 1) {
-                    return array("success" => false, "message" => "Administrator aktif terakhir tidak dapat dinonaktifkan.");
+                    return ["success" => false, "message" => "Administrator aktif terakhir tidak dapat dinonaktifkan."];
                 }
             }
 
             $statement = mysqli_prepare($this->connection, "UPDATE admin_users SET status = ? WHERE id = ?");
             if (!$statement) {
                 error_log("Account status update preparation failed: " . mysqli_error($this->connection));
-                return array("success" => false, "message" => "Status akun tidak dapat diperbarui saat ini.");
+                return ["success" => false, "message" => "Status akun tidak dapat diperbarui saat ini."];
             }
             mysqli_stmt_bind_param($statement, "si", $toStatus, $userId);
             $success = mysqli_stmt_execute($statement) && mysqli_stmt_affected_rows($statement) === 1;
@@ -138,10 +139,10 @@ class AccessController
             }
             mysqli_stmt_close($statement);
 
-            return array(
+            return [
                 "success" => $success,
                 "message" => $success ? $message : "Status akun tidak dapat diperbarui saat ini.",
-            );
+            ];
         } finally {
             $this->releaseManagementLock();
         }
@@ -149,41 +150,41 @@ class AccessController
 
     private function changeRole($userId, $role)
     {
-        if (!in_array($role, array("admin", "teacher"), true)) {
-            return array("success" => false, "message" => "Peran yang dipilih tidak valid.");
+        if (!in_array($role, ["admin", "teacher"], true)) {
+            return ["success" => false, "message" => "Peran yang dipilih tidak valid."];
         }
         if (!$this->acquireManagementLock()) {
-            return array("success" => false, "message" => "Manajemen akses sedang sibuk. Coba lagi.");
+            return ["success" => false, "message" => "Manajemen akses sedang sibuk. Coba lagi."];
         }
 
         try {
             $user = $this->findAccountForUpdate($userId);
             if ($user === false) {
-                return array("success" => false, "message" => "Peran akun tidak dapat diperbarui saat ini.");
+                return ["success" => false, "message" => "Peran akun tidak dapat diperbarui saat ini."];
             }
             if ($user === null || $user["status"] !== "active") {
-                return array("success" => false, "message" => "Hanya akun aktif yang dapat diubah perannya.");
+                return ["success" => false, "message" => "Hanya akun aktif yang dapat diubah perannya."];
             }
             if ((int) $user["id"] === (int) auth_current_user()["id"]) {
-                return array("success" => false, "message" => "Anda tidak dapat mengubah peran akun sendiri.");
+                return ["success" => false, "message" => "Anda tidak dapat mengubah peran akun sendiri."];
             }
             if ($user["role"] === $role) {
-                return array("success" => true, "message" => "Peran akun tidak berubah.");
+                return ["success" => true, "message" => "Peran akun tidak berubah."];
             }
             if ($user["role"] === "admin" && $role === "teacher") {
                 $activeAdmins = $this->countActiveAdmins();
                 if ($activeAdmins === null) {
-                    return array("success" => false, "message" => "Jumlah administrator aktif tidak dapat diperiksa.");
+                    return ["success" => false, "message" => "Jumlah administrator aktif tidak dapat diperiksa."];
                 }
                 if ($activeAdmins <= 1) {
-                    return array("success" => false, "message" => "Administrator aktif terakhir tidak dapat diturunkan perannya.");
+                    return ["success" => false, "message" => "Administrator aktif terakhir tidak dapat diturunkan perannya."];
                 }
             }
 
             $statement = mysqli_prepare($this->connection, "UPDATE admin_users SET role = ? WHERE id = ?");
             if (!$statement) {
                 error_log("Account role update preparation failed: " . mysqli_error($this->connection));
-                return array("success" => false, "message" => "Peran akun tidak dapat diperbarui saat ini.");
+                return ["success" => false, "message" => "Peran akun tidak dapat diperbarui saat ini."];
             }
             mysqli_stmt_bind_param($statement, "si", $role, $userId);
             $success = mysqli_stmt_execute($statement) && mysqli_stmt_affected_rows($statement) === 1;
@@ -192,10 +193,10 @@ class AccessController
             }
             mysqli_stmt_close($statement);
 
-            return array(
+            return [
                 "success" => $success,
                 "message" => $success ? "Hak akses akun berhasil diperbarui." : "Peran akun tidak dapat diperbarui saat ini.",
-            );
+            ];
         } finally {
             $this->releaseManagementLock();
         }
@@ -204,34 +205,34 @@ class AccessController
     private function resetPassword($userId)
     {
         if ((int) $userId === (int) auth_current_user()["id"]) {
-            return array("success" => false, "message" => "Gunakan menu ubah kata sandi untuk akun Anda sendiri.");
+            return ["success" => false, "message" => "Gunakan menu ubah kata sandi untuk akun Anda sendiri."];
         }
         if (!$this->acquireManagementLock()) {
-            return array("success" => false, "message" => "Manajemen akses sedang sibuk. Coba lagi.");
+            return ["success" => false, "message" => "Manajemen akses sedang sibuk. Coba lagi."];
         }
 
         try {
             $user = $this->findAccountForUpdate($userId);
             if ($user === false) {
-                return array("success" => false, "message" => "Reset kata sandi tidak tersedia saat ini.");
+                return ["success" => false, "message" => "Reset kata sandi tidak tersedia saat ini."];
             }
             if ($user === null || $user["status"] !== "active") {
-                return array("success" => false, "message" => "Kata sandi hanya dapat direset untuk akun aktif.");
+                return ["success" => false, "message" => "Kata sandi hanya dapat direset untuk akun aktif."];
             }
 
             $temporaryPassword = bin2hex(random_bytes(12));
             $passwordHash = password_hash($temporaryPassword, PASSWORD_DEFAULT);
             if ($passwordHash === false) {
                 error_log("Unable to hash an administrator-issued temporary password.");
-                return array("success" => false, "message" => "Reset kata sandi tidak tersedia saat ini.");
+                return ["success" => false, "message" => "Reset kata sandi tidak tersedia saat ini."];
             }
             $statement = mysqli_prepare(
                 $this->connection,
-                "UPDATE admin_users SET password_hash = ?, must_change_password = 1 WHERE id = ? AND status = 'active'"
+                "UPDATE admin_users SET password_hash = ?, must_change_password = 1 WHERE id = ? AND status = 'active'",
             );
             if (!$statement) {
                 error_log("Temporary password update preparation failed: " . mysqli_error($this->connection));
-                return array("success" => false, "message" => "Reset kata sandi tidak tersedia saat ini.");
+                return ["success" => false, "message" => "Reset kata sandi tidak tersedia saat ini."];
             }
             mysqli_stmt_bind_param($statement, "si", $passwordHash, $userId);
             $success = mysqli_stmt_execute($statement) && mysqli_stmt_affected_rows($statement) === 1;
@@ -240,14 +241,14 @@ class AccessController
             }
             mysqli_stmt_close($statement);
             if (!$success) {
-                return array("success" => false, "message" => "Reset kata sandi tidak dapat disimpan saat ini.");
+                return ["success" => false, "message" => "Reset kata sandi tidak dapat disimpan saat ini."];
             }
 
-            return array(
+            return [
                 "message" => "Kata sandi sementara dibuat. Bagikan langsung kepada pengguna melalui saluran tepercaya.",
                 "display_name" => $user["display_name"],
                 "temporary_password" => $temporaryPassword,
-            );
+            ];
         } finally {
             $this->releaseManagementLock();
         }
@@ -257,7 +258,7 @@ class AccessController
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "SELECT id, display_name, username, role, status FROM admin_users WHERE id = ? FOR UPDATE"
+            "SELECT id, display_name, username, role, status FROM admin_users WHERE id = ? FOR UPDATE",
         );
         if (!$statement) {
             error_log("Account lookup preparation failed: " . mysqli_error($this->connection));
@@ -280,20 +281,20 @@ class AccessController
             return null;
         }
 
-        return array(
+        return [
             "id" => (int) $id,
             "display_name" => $displayName,
             "username" => $username,
             "role" => $role,
             "status" => $status,
-        );
+        ];
     }
 
     private function countActiveAdmins()
     {
         $result = mysqli_query(
             $this->connection,
-            "SELECT COUNT(*) AS total FROM admin_users WHERE role = 'admin' AND status = 'active'"
+            "SELECT COUNT(*) AS total FROM admin_users WHERE role = 'admin' AND status = 'active'",
         );
         if (!$result) {
             error_log("Active administrator count failed: " . mysqli_error($this->connection));
@@ -330,9 +331,9 @@ class AccessController
 
     private function flash($type, $message)
     {
-        $_SESSION["access_notice"] = array(
+        $_SESSION["access_notice"] = [
             "type" => $type,
             "message" => $message,
-        );
+        ];
     }
 }

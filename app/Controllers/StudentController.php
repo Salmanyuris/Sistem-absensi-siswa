@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . "/BaseController.php";
 auth_require_authenticated();
 require_once __DIR__ . "/../Models/Student.php";
@@ -16,7 +17,7 @@ class StudentController extends BaseController
                 "Database belum siap",
                 "Pastikan MySQL aktif dan database absensi tersedia.",
                 "index.php?page=data",
-                $GLOBALS["databaseError"]
+                $GLOBALS["databaseError"],
             );
         }
 
@@ -25,18 +26,18 @@ class StudentController extends BaseController
 
     public function index()
     {
-        $sortOptions = array(
-            "nama_asc" => array("label" => "Nama A-Z", "sql" => "nama ASC, nis ASC"),
-            "nama_desc" => array("label" => "Nama Z-A", "sql" => "nama DESC, nis DESC"),
-            "nis_asc" => array("label" => "NIS terkecil", "sql" => "nis ASC"),
-            "nis_desc" => array("label" => "NIS terbesar", "sql" => "nis DESC"),
-        );
+        $sortOptions = [
+            "nama_asc" => ["label" => "Nama A-Z", "sql" => "nama ASC, nis ASC"],
+            "nama_desc" => ["label" => "Nama Z-A", "sql" => "nama DESC, nis DESC"],
+            "nis_asc" => ["label" => "NIS terkecil", "sql" => "nis ASC"],
+            "nis_desc" => ["label" => "NIS terbesar", "sql" => "nis DESC"],
+        ];
         $search = request_string($_GET, "q");
         $gender = request_string($_GET, "gender");
         $sort = request_string($_GET, "sort");
         $pageInput = request_string($_GET, "p");
         $filterError = "";
-        if (!in_array($gender, array("", "pria", "wanita"), true)) {
+        if (!in_array($gender, ["", "pria", "wanita"], true)) {
             $filterError = "Filter jenis kelamin tidak valid. Pilih opsi yang tersedia.";
             $gender = "";
         }
@@ -55,7 +56,7 @@ class StudentController extends BaseController
             $validatedPage = filter_var(
                 $pageInput,
                 FILTER_VALIDATE_INT,
-                array("options" => array("min_range" => 1))
+                ["options" => ["min_range" => 1]],
             );
             if ($validatedPage === false) {
                 if ($filterError === "") {
@@ -85,13 +86,13 @@ class StudentController extends BaseController
         $firstResult = $totalRows === 0 ? 0 : $offset + 1;
         $lastResult = min($offset + $pageSize, $totalRows);
         $pageUrl = function ($targetPage) use ($search, $gender, $sort) {
-            return "index.php?" . http_build_query(array(
+            return "index.php?" . http_build_query([
                 "page" => "data",
                 "q" => $search,
                 "gender" => $gender,
                 "sort" => $sort,
                 "p" => $targetPage,
-            ));
+            ]);
         };
 
         include __DIR__ . "/../Views/students/index.php";
@@ -149,7 +150,7 @@ class StudentController extends BaseController
         $this->requirePost(
             "Formulir penambahan siswa harus dikirim melalui halaman siswa.",
             "simpan",
-            "index.php?page=data"
+            "index.php?page=data",
         );
         $data = $this->readStudentInput($_POST);
         $this->validateStudentInput($data, "index.php?page=tambah");
@@ -162,7 +163,7 @@ class StudentController extends BaseController
                 $data["jenis_kelamin"],
                 $data["agama"],
                 $this->hashAttendancePin($data["attendance_pin"]),
-                auth_current_user()
+                auth_current_user(),
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -176,7 +177,7 @@ class StudentController extends BaseController
         $this->requirePost(
             "Formulir perubahan siswa harus dikirim melalui halaman edit.",
             "simpan",
-            "index.php?page=data"
+            "index.php?page=data",
         );
         $data = $this->readStudentInput($_POST);
         $originalNis = request_string($_POST, "nis_awal");
@@ -194,7 +195,7 @@ class StudentController extends BaseController
                 $data["jenis_kelamin"],
                 $data["agama"],
                 $this->hashAttendancePin($data["attendance_pin"]),
-                auth_current_user()
+                auth_current_user(),
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -208,7 +209,7 @@ class StudentController extends BaseController
         $this->requirePost(
             "Penghapusan siswa harus dikirim melalui formulir konfirmasi.",
             "hapus",
-            "index.php?page=data"
+            "index.php?page=data",
         );
         $nis = request_string($_POST, "id");
         if (!is_valid_nis($nis)) {
@@ -228,7 +229,7 @@ class StudentController extends BaseController
 
     private function readStudentInput($source)
     {
-        return array(
+        return [
             "nis" => request_string($source, "nis"),
             "nama" => request_string($source, "nama"),
             "kelas" => request_string($source, "kelas"),
@@ -236,7 +237,7 @@ class StudentController extends BaseController
             "jenis_kelamin" => request_string($source, "jenis_kelamin"),
             "agama" => request_string($source, "agama"),
             "attendance_pin" => request_string($source, "attendance_pin"),
-        );
+        ];
     }
 
     private function validateStudentInput($data, $backUrl)
@@ -244,8 +245,8 @@ class StudentController extends BaseController
         if (
             !is_valid_nis($data["nis"]) || $data["nama"] === ""
             || !is_valid_class($data["kelas"]) || $data["alamat"] === ""
-            || !in_array($data["jenis_kelamin"], array("pria", "wanita"), true)
-            || !in_array($data["agama"], array("islam", "kristen", "budha", "katholik"), true)
+            || !in_array($data["jenis_kelamin"], ["pria", "wanita"], true)
+            || !in_array($data["agama"], ["islam", "kristen", "budha", "katholik"], true)
             || ($data["attendance_pin"] !== "" && preg_match('/^[0-9]{6}$/', $data["attendance_pin"]) !== 1)
         ) {
             show_page_error(400, "Data siswa belum lengkap", "Periksa kembali seluruh kolom, NIS, dan PIN absensi 6 digit jika diisi.", $backUrl);

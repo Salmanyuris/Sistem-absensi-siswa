@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . "/../../app-helpers.php";
 auth_require_authenticated();
 require_once __DIR__ . "/../Models/Attendance.php";
@@ -31,7 +32,7 @@ class ReportController
         }
 
         $filterError = $this->validateFilters($filters, $classes);
-        $summary = array(
+        $summary = [
             "records" => 0,
             "students" => 0,
             "present" => 0,
@@ -39,21 +40,21 @@ class ReportController
             "excused" => 0,
             "sick" => 0,
             "absent" => 0,
-        );
-        $attendanceRows = array();
+        ];
+        $attendanceRows = [];
         if ($filterError === "") {
             try {
                 $summary = $this->model->summary(
                     $filters["dari"],
                     $filters["sampai"],
                     $filters["kelas"],
-                    $filters["status"]
+                    $filters["status"],
                 );
                 $attendanceRows = $this->model->rows(
                     $filters["dari"],
                     $filters["sampai"],
                     $filters["kelas"],
-                    $filters["status"]
+                    $filters["status"],
                 );
             } catch (RuntimeException $exception) {
                 error_log($exception->getMessage());
@@ -81,9 +82,9 @@ class ReportController
         header("Content-Type: text/csv; charset=UTF-8");
         header("Content-Disposition: attachment; filename=\"rekap-absensi-" . date("Ymd-His") . ".csv\"");
         fwrite($output, "\xEF\xBB\xBF");
-        fputcsv($output, array("Tanggal", "NIS", "Nama siswa", "Kelas", "Jam masuk", "Jam keluar", "Status"));
+        fputcsv($output, ["Tanggal", "NIS", "Nama siswa", "Kelas", "Jam masuk", "Jam keluar", "Status"]);
         foreach ($rows as $row) {
-            fputcsv($output, array(
+            fputcsv($output, [
                 $this->safeCsvCell($row["tanggal"]),
                 $this->safeCsvCell($row["nis"]),
                 $this->safeCsvCell($row["nama"]),
@@ -91,7 +92,7 @@ class ReportController
                 $this->safeCsvCell($row["jam_absen"]),
                 $this->safeCsvCell($row["jam_keluar"] === null ? "" : $row["jam_keluar"]),
                 $this->safeCsvCell($row["status_kehadiran"]),
-            ));
+            ]);
         }
         fclose($output);
     }
@@ -105,7 +106,7 @@ class ReportController
                 $filters["dari"],
                 $filters["sampai"],
                 $filters["kelas"],
-                $filters["status"]
+                $filters["status"],
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -160,7 +161,7 @@ class ReportController
                 $filters["dari"],
                 $filters["sampai"],
                 $filters["kelas"],
-                $filters["status"]
+                $filters["status"],
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -170,12 +171,12 @@ class ReportController
 
     private function readFilters()
     {
-        return array(
+        return [
             "dari" => request_string($_GET, "dari"),
             "sampai" => request_string($_GET, "sampai"),
             "kelas" => request_string($_GET, "kelas"),
             "status" => request_string($_GET, "status"),
-        );
+        ];
     }
 
     private function validateFilters($filters, $classes)

@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . "/BaseController.php";
 auth_require_authenticated();
 require_once __DIR__ . "/../Models/Attendance.php";
@@ -16,7 +17,7 @@ class AttendanceController extends BaseController
                 "Database belum siap",
                 "Pastikan MySQL aktif dan database absensi tersedia.",
                 "index.php?page=home",
-                $GLOBALS["databaseError"]
+                $GLOBALS["databaseError"],
             );
         }
 
@@ -29,13 +30,13 @@ class AttendanceController extends BaseController
         $pageSize = 10;
         $pageInput = request_string($_GET, "p");
         $gradeInput = request_string($_GET, "tingkat");
-        $gradeOptions = array(
+        $gradeOptions = [
             "all" => "Semua tingkat",
             "X" => "Kelas X",
             "XI" => "Kelas XI",
             "XII" => "Kelas XII",
             "lainnya" => "Lainnya",
-        );
+        ];
         $attendanceGrade = $gradeInput === "" ? "all" : $gradeInput;
         $currentPage = 1;
         $filterError = "";
@@ -48,7 +49,7 @@ class AttendanceController extends BaseController
             $validatedPage = filter_var(
                 $pageInput,
                 FILTER_VALIDATE_INT,
-                array("options" => array("min_range" => 1))
+                ["options" => ["min_range" => 1]],
             );
             if ($validatedPage === false) {
                 $filterError = "Nomor halaman tidak valid. Kembali ke halaman pertama.";
@@ -76,7 +77,7 @@ class AttendanceController extends BaseController
         $firstResult = $totalRows === 0 ? 0 : $offset + 1;
         $lastResult = min($offset + $pageSize, $totalRows);
         $pageUrl = function ($targetPage) use ($attendanceGrade) {
-            $parameters = array("page" => "home", "p" => $targetPage);
+            $parameters = ["page" => "home", "p" => $targetPage];
             if ($attendanceGrade !== "all") {
                 $parameters["tingkat"] = $attendanceGrade;
             }
@@ -114,7 +115,7 @@ class AttendanceController extends BaseController
         $this->requirePost(
             "Formulir absensi harus dikirim melalui halaman absensi.",
             "simpan",
-            "index.php?page=home"
+            "index.php?page=home",
         );
         $attendance = $this->readAttendanceInput($_POST);
         if (!$this->hasValidAttendanceFields($attendance)) {
@@ -129,7 +130,7 @@ class AttendanceController extends BaseController
                 $attendance["jam_keluar"] !== "" ? $attendance["jam_keluar"] : null,
                 $attendance["tanggal"],
                 $attendance["status_kehadiran"],
-                auth_current_user()
+                auth_current_user(),
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -143,7 +144,7 @@ class AttendanceController extends BaseController
         $this->requirePost(
             "Formulir perubahan absensi harus dikirim melalui halaman edit.",
             "simpan",
-            "index.php?page=home"
+            "index.php?page=home",
         );
         $attendance = $this->readAttendanceInput($_POST);
         $originalNis = request_string($_POST, "nis_awal");
@@ -166,7 +167,7 @@ class AttendanceController extends BaseController
                 $attendance["status_kehadiran"],
                 $originalNis,
                 $originalDate,
-                auth_current_user()
+                auth_current_user(),
             );
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
@@ -180,7 +181,7 @@ class AttendanceController extends BaseController
         $this->requirePost(
             "Penghapusan absensi harus dikirim melalui formulir konfirmasi.",
             "hapus",
-            "index.php?page=home"
+            "index.php?page=home",
         );
         $nis = request_string($_POST, "nis");
         $date = request_string($_POST, "tanggal");
@@ -202,14 +203,14 @@ class AttendanceController extends BaseController
 
     private function readAttendanceInput($source)
     {
-        return array(
+        return [
             "nis" => request_string($source, "nis"),
             "nama" => request_string($source, "nama"),
             "jam_absen" => request_string($source, "jam_absen"),
             "jam_keluar" => request_string($source, "jam_keluar"),
             "tanggal" => request_string($source, "tanggal"),
             "status_kehadiran" => request_string($source, "status_kehadiran"),
-        );
+        ];
     }
 
     private function hasValidAttendanceFields($attendance)
