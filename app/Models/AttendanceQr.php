@@ -1,10 +1,11 @@
 <?php
+
 require_once __DIR__ . "/ActivityLog.php";
 
 class AttendanceQr
 {
-    const TOKEN_LIFETIME_SECONDS = 90;
-    const MAX_PIN_ATTEMPTS = 5;
+    public const TOKEN_LIFETIME_SECONDS = 90;
+    public const MAX_PIN_ATTEMPTS = 5;
 
     private $connection;
     private $activityLog;
@@ -19,13 +20,13 @@ class AttendanceQr
     {
         $result = mysqli_query(
             $this->connection,
-            "SELECT setting_key, setting_value FROM attendance_settings"
+            "SELECT setting_key, setting_value FROM attendance_settings",
         );
         if (!$result) {
             throw new RuntimeException("Gagal memuat pengaturan absensi QR: " . mysqli_error($this->connection));
         }
 
-        $settings = array("late_cutoff" => "", "site_base_url" => "");
+        $settings = ["late_cutoff" => "", "site_base_url" => ""];
         while ($row = mysqli_fetch_assoc($result)) {
             if (array_key_exists($row["setting_key"], $settings)) {
                 $settings[$row["setting_key"]] = $row["setting_value"];
@@ -44,16 +45,16 @@ class AttendanceQr
              VALUES (?, ?, ?)
              ON DUPLICATE KEY UPDATE
                 setting_value = VALUES(setting_value),
-                updated_by = VALUES(updated_by)"
+                updated_by = VALUES(updated_by)",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan pengaturan absensi QR: " . mysqli_error($this->connection));
         }
 
-        foreach (array(
+        foreach ([
             "late_cutoff" => $lateCutoff,
             "site_base_url" => $siteBaseUrl,
-        ) as $key => $value) {
+        ] as $key => $value) {
             mysqli_stmt_bind_param($statement, "ssi", $key, $value, $actorId);
             if (!mysqli_stmt_execute($statement)) {
                 $message = mysqli_stmt_error($statement);
@@ -72,14 +73,14 @@ class AttendanceQr
         if (!mysqli_query(
             $this->connection,
             "DELETE FROM attendance_qr_sessions
-             WHERE expires_at <= NOW()"
+             WHERE expires_at <= NOW()",
         )) {
             throw new RuntimeException("Gagal membersihkan sesi QR lama: " . mysqli_error($this->connection));
         }
         if (!mysqli_query(
             $this->connection,
             "DELETE FROM attendance_pin_attempts
-             WHERE window_started_at < DATE_SUB(NOW(), INTERVAL 1 DAY)"
+             WHERE window_started_at < DATE_SUB(NOW(), INTERVAL 1 DAY)",
         )) {
             throw new RuntimeException("Gagal membersihkan percobaan PIN lama: " . mysqli_error($this->connection));
         }
@@ -87,7 +88,7 @@ class AttendanceQr
         $statement = mysqli_prepare(
             $this->connection,
             "INSERT INTO attendance_qr_sessions (token_hash, created_by, expires_at)
-             VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 90 SECOND))"
+             VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 90 SECOND))",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan sesi QR: " . mysqli_error($this->connection));
@@ -113,7 +114,7 @@ class AttendanceQr
         $statement = mysqli_prepare(
             $this->connection,
             "SELECT id FROM attendance_qr_sessions
-             WHERE token_hash = ? AND expires_at > NOW() LIMIT 1"
+             WHERE token_hash = ? AND expires_at > NOW() LIMIT 1",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal memeriksa sesi QR: " . mysqli_error($this->connection));
@@ -139,19 +140,19 @@ class AttendanceQr
 
     public function markAttendance($token, $nis, $pin, $action, $remoteAddress, $lateCutoff)
     {
-        if (!in_array($action, array("checkin", "checkout"), true)) {
-            return array("success" => false, "message" => "Pilih check-in atau check-out.");
+        if (!in_array($action, ["checkin", "checkout"], true)) {
+            return ["success" => false, "message" => "Pilih check-in atau check-out."];
         }
         if (!$this->isSessionValid($token)) {
-            return array("success" => false, "message" => "QR sudah kedaluwarsa. Minta pengelola menampilkan QR terbaru.");
+            return ["success" => false, "message" => "QR sudah kedaluwarsa. Minta pengelola menampilkan QR terbaru."];
         }
 
         $attemptKey = hash(
             "sha256",
-            "attendance-pin|" . (string) $remoteAddress . "|" . (string) (int) $nis
+            "attendance-pin|" . (string) $remoteAddress . "|" . (string) (int) $nis,
         );
         if ($this->lockSecondsRemaining($attemptKey) > 0) {
-            return array("success" => false, "message" => "Terlalu banyak percobaan. Coba lagi dalam 15 menit.");
+            return ["success" => false, "message" => "Terlalu banyak percobaan. Coba lagi dalam 15 menit."];
         }
 
         if (!mysqli_begin_transaction($this->connection)) {
@@ -161,7 +162,7 @@ class AttendanceQr
         try {
             if (!$this->isSessionValid($token)) {
                 $this->commitTransaction();
-                return array("success" => false, "message" => "QR sudah kedaluwarsa. Minta pengelola menampilkan QR terbaru.");
+                return ["success" => false, "message" => "QR sudah kedaluwarsa. Minta pengelola menampilkan QR terbaru."];
             }
 
             $student = $this->studentForUpdate($nis);
@@ -173,12 +174,12 @@ class AttendanceQr
                 $this->recordFailedAttempt($attemptKey);
                 $this->commitTransaction();
 
-                return array("success" => false, "message" => "NIS atau PIN tidak sesuai.");
+                return ["success" => false, "message" => "NIS atau PIN tidak sesuai."];
             }
 
             if ($this->lockSecondsRemaining($attemptKey) > 0) {
                 $this->commitTransaction();
-                return array("success" => false, "message" => "Terlalu banyak percobaan. Coba lagi dalam 15 menit.");
+                return ["success" => false, "message" => "Terlalu banyak percobaan. Coba lagi dalam 15 menit."];
             }
 
             $this->clearFailedAttempts($attemptKey);
@@ -187,10 +188,10 @@ class AttendanceQr
             if ($action === "checkin") {
                 if ($attendance !== null) {
                     $this->commitTransaction();
-                    return array(
+                    return [
                         "success" => false,
                         "message" => "Check-in hari ini sudah tercatat pada pukul " . $attendance["jam_absen"] . ".",
-                    );
+                    ];
                 }
 
                 $time = $this->databaseTime();
@@ -201,7 +202,7 @@ class AttendanceQr
                 $statement = mysqli_prepare(
                     $this->connection,
                     "INSERT INTO absen (nis, nama, kelas, jam_absen, jam_keluar, tanggal, status_kehadiran)
-                     VALUES (?, ?, ?, ?, NULL, ?, ?)"
+                     VALUES (?, ?, ?, ?, NULL, ?, ?)",
                 );
                 if (!$statement) {
                     throw new RuntimeException("Gagal menyiapkan check-in QR: " . mysqli_error($this->connection));
@@ -214,7 +215,7 @@ class AttendanceQr
                     $class,
                     $time,
                     $today,
-                    $status
+                    $status,
                 );
                 $saved = mysqli_stmt_execute($statement);
                 $message = mysqli_stmt_error($statement);
@@ -224,15 +225,15 @@ class AttendanceQr
                 }
 
                 $this->activityLog->record(
-                    array("display_name" => $student["nama"] . " (Siswa)"),
+                    ["display_name" => $student["nama"] . " (Siswa)"],
                     "create",
                     "attendance",
                     (int) $nis . "|" . $today,
-                    "Check-in melalui QR"
+                    "Check-in melalui QR",
                 );
                 $this->commitTransaction();
 
-                return array(
+                return [
                     "success" => true,
                     "action" => "checkin",
                     "name" => $student["nama"],
@@ -240,26 +241,26 @@ class AttendanceQr
                     "time" => $time,
                     "status" => $status,
                     "message" => "Check-in berhasil dicatat.",
-                );
+                ];
             }
 
             if ($attendance === null) {
                 $this->commitTransaction();
-                return array("success" => false, "message" => "Check-in hari ini belum tercatat. Lakukan check-in terlebih dahulu.");
+                return ["success" => false, "message" => "Check-in hari ini belum tercatat. Lakukan check-in terlebih dahulu."];
             }
             if ($attendance["jam_keluar"] !== null) {
                 $this->commitTransaction();
-                return array(
+                return [
                     "success" => false,
                     "message" => "Check-out hari ini sudah tercatat pada pukul " . $attendance["jam_keluar"] . ".",
-                );
+                ];
             }
 
             $time = $this->databaseTime();
             $statement = mysqli_prepare(
                 $this->connection,
                 "UPDATE absen SET jam_keluar = ?
-                 WHERE nis = ? AND tanggal = ? AND jam_keluar IS NULL"
+                 WHERE nis = ? AND tanggal = ? AND jam_keluar IS NULL",
             );
             if (!$statement) {
                 throw new RuntimeException("Gagal menyiapkan check-out QR: " . mysqli_error($this->connection));
@@ -274,15 +275,15 @@ class AttendanceQr
             }
 
             $this->activityLog->record(
-                array("display_name" => $student["nama"] . " (Siswa)"),
+                ["display_name" => $student["nama"] . " (Siswa)"],
                 "update",
                 "attendance",
                 (int) $nis . "|" . $today,
-                "Check-out melalui QR"
+                "Check-out melalui QR",
             );
             $this->commitTransaction();
 
-            return array(
+            return [
                 "success" => true,
                 "action" => "checkout",
                 "name" => $student["nama"],
@@ -290,7 +291,7 @@ class AttendanceQr
                 "time" => $time,
                 "status" => $attendance["status_kehadiran"],
                 "message" => "Check-out berhasil dicatat.",
-            );
+            ];
         } catch (\Throwable $exception) {
             mysqli_rollback($this->connection);
             throw $exception;
@@ -302,7 +303,7 @@ class AttendanceQr
         $statement = mysqli_prepare(
             $this->connection,
             "SELECT nama, kelas, attendance_pin_hash
-             FROM siswa WHERE nis = ? FOR UPDATE"
+             FROM siswa WHERE nis = ? FOR UPDATE",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan verifikasi siswa: " . mysqli_error($this->connection));
@@ -326,11 +327,11 @@ class AttendanceQr
             return null;
         }
 
-        return array(
+        return [
             "nama" => $name,
             "kelas" => $class,
             "attendance_pin_hash" => $pinHash,
-        );
+        ];
     }
 
     private function attendanceForUpdate($nis, $date)
@@ -338,7 +339,7 @@ class AttendanceQr
         $statement = mysqli_prepare(
             $this->connection,
             "SELECT jam_absen, jam_keluar, status_kehadiran
-             FROM absen WHERE nis = ? AND tanggal = ? FOR UPDATE"
+             FROM absen WHERE nis = ? AND tanggal = ? FOR UPDATE",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan pemeriksaan absensi QR: " . mysqli_error($this->connection));
@@ -362,11 +363,11 @@ class AttendanceQr
             return null;
         }
 
-        return array(
+        return [
             "jam_absen" => $checkinTime,
             "jam_keluar" => $checkoutTime,
             "status_kehadiran" => $status,
-        );
+        ];
     }
 
     private function databaseDate()
@@ -400,7 +401,7 @@ class AttendanceQr
             $this->connection,
             "SELECT GREATEST(0, TIMESTAMPDIFF(SECOND, NOW(), locked_until))
              FROM attendance_pin_attempts
-             WHERE attempt_key = ? AND locked_until > NOW()"
+             WHERE attempt_key = ? AND locked_until > NOW()",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal memeriksa pembatasan PIN: " . mysqli_error($this->connection));
@@ -430,7 +431,7 @@ class AttendanceQr
             $this->connection,
             "INSERT INTO attendance_pin_attempts (attempt_key, failed_attempts, window_started_at)
              VALUES (?, 0, NOW())
-             ON DUPLICATE KEY UPDATE attempt_key = VALUES(attempt_key)"
+             ON DUPLICATE KEY UPDATE attempt_key = VALUES(attempt_key)",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan pembatasan PIN: " . mysqli_error($this->connection));
@@ -449,7 +450,7 @@ class AttendanceQr
                     window_started_at <= DATE_SUB(NOW(), INTERVAL 15 MINUTE),
                     locked_until > NOW()
              FROM attendance_pin_attempts
-             WHERE attempt_key = ? FOR UPDATE"
+             WHERE attempt_key = ? FOR UPDATE",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal memeriksa percobaan PIN: " . mysqli_error($this->connection));
@@ -482,7 +483,7 @@ class AttendanceQr
              SET failed_attempts = ?,
                  window_started_at = IF(?, NOW(), window_started_at),
                  locked_until = IF(?, DATE_ADD(NOW(), INTERVAL 15 MINUTE), NULL)
-             WHERE attempt_key = ?"
+             WHERE attempt_key = ?",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan pembatasan PIN: " . mysqli_error($this->connection));
@@ -500,7 +501,7 @@ class AttendanceQr
     {
         $statement = mysqli_prepare(
             $this->connection,
-            "DELETE FROM attendance_pin_attempts WHERE attempt_key = ?"
+            "DELETE FROM attendance_pin_attempts WHERE attempt_key = ?",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan penghapusan percobaan PIN: " . mysqli_error($this->connection));

@@ -1,4 +1,5 @@
 <?php
+
 class ActivityLog
 {
     private $connection;
@@ -14,7 +15,7 @@ class ActivityLog
             $this->connection,
             "INSERT INTO activity_logs
                 (actor_id, actor_name, action, entity_type, entity_id, description)
-             VALUES (?, ?, ?, ?, ?, ?)"
+             VALUES (?, ?, ?, ?, ?, ?)",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan pencatatan aktivitas: " . mysqli_error($this->connection));
@@ -32,7 +33,7 @@ class ActivityLog
             $action,
             $entityType,
             $entityId,
-            $description
+            $description,
         );
         $saved = mysqli_stmt_execute($statement);
         $message = mysqli_stmt_error($statement);
@@ -74,7 +75,7 @@ class ActivityLog
             "SELECT id, actor_name, action, entity_type, entity_id, description, created_at
              FROM activity_logs
              ORDER BY created_at DESC, id DESC
-             LIMIT ? OFFSET ?"
+             LIMIT ? OFFSET ?",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan daftar aktivitas: " . mysqli_error($this->connection));
@@ -96,11 +97,11 @@ class ActivityLog
             $entityType,
             $entityId,
             $description,
-            $createdAt
+            $createdAt,
         );
-        $activities = array();
+        $activities = [];
         while (mysqli_stmt_fetch($statement)) {
-            $activities[] = array(
+            $activities[] = [
                 "id" => (int) $id,
                 "actor_name" => $actorName,
                 "action" => $action,
@@ -108,7 +109,7 @@ class ActivityLog
                 "entity_id" => $entityId,
                 "description" => $description,
                 "created_at" => $createdAt,
-            );
+            ];
         }
 
         $errorNumber = mysqli_stmt_errno($statement);

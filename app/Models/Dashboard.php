@@ -1,4 +1,5 @@
 <?php
+
 class Dashboard
 {
     private $connection;
@@ -22,7 +23,7 @@ class Dashboard
                 SUM(status_kehadiran = 'Sakit'),
                 SUM(status_kehadiran = 'Alpa')
              FROM absen
-             WHERE tanggal = ?"
+             WHERE tanggal = ?",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan ringkasan dashboard: " . mysqli_error($this->connection));
@@ -45,7 +46,7 @@ class Dashboard
             $late,
             $excused,
             $sick,
-            $absent
+            $absent,
         );
         $fetched = mysqli_stmt_fetch($statement);
         $fetchError = mysqli_stmt_errno($statement);
@@ -55,7 +56,7 @@ class Dashboard
             throw new RuntimeException("Gagal membaca ringkasan dashboard: " . $fetchMessage);
         }
 
-        return array(
+        return [
             "students" => (int) $students,
             "records" => (int) $records,
             "recorded_students" => (int) $recordedStudents,
@@ -65,7 +66,7 @@ class Dashboard
             "excused" => (int) $excused,
             "sick" => (int) $sick,
             "absent" => (int) $absent,
-        );
+        ];
     }
 
     public function lastSevenDays($from, $to)
@@ -81,7 +82,7 @@ class Dashboard
              FROM absen
              WHERE tanggal >= ? AND tanggal <= ?
              GROUP BY tanggal
-             ORDER BY tanggal ASC"
+             ORDER BY tanggal ASC",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan tren kehadiran: " . mysqli_error($this->connection));
@@ -96,16 +97,16 @@ class Dashboard
 
         $date = $records = $present = $late = $excused = $sick = $absent = null;
         mysqli_stmt_bind_result($statement, $date, $records, $present, $late, $excused, $sick, $absent);
-        $days = array();
+        $days = [];
         while (mysqli_stmt_fetch($statement)) {
-            $days[$date] = array(
+            $days[$date] = [
                 "records" => (int) $records,
                 "present" => (int) $present,
                 "late" => (int) $late,
                 "excused" => (int) $excused,
                 "sick" => (int) $sick,
                 "absent" => (int) $absent,
-            );
+            ];
         }
         $fetchError = mysqli_stmt_errno($statement);
         $fetchMessage = mysqli_stmt_error($statement);

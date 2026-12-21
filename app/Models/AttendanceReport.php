@@ -1,4 +1,5 @@
 <?php
+
 class AttendanceReport
 {
     private $connection;
@@ -18,13 +19,13 @@ class AttendanceReport
                 UNION
                 SELECT kelas FROM absen WHERE TRIM(kelas) <> ''
              ) AS available_classes
-             ORDER BY kelas ASC"
+             ORDER BY kelas ASC",
         );
         if (!$result) {
             throw new RuntimeException("Gagal memuat pilihan kelas: " . mysqli_error($this->connection));
         }
 
-        $classes = array();
+        $classes = [];
         while ($row = mysqli_fetch_assoc($result)) {
             $classes[] = $row["kelas"];
         }
@@ -46,7 +47,7 @@ class AttendanceReport
              WHERE (? = '' OR a.tanggal >= ?)
                AND (? = '' OR a.tanggal <= ?)
                AND (? = '' OR a.kelas = ?)
-               AND (? = '' OR a.status_kehadiran = ?)"
+               AND (? = '' OR a.status_kehadiran = ?)",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan ringkasan rekap: " . mysqli_error($this->connection));
@@ -62,7 +63,7 @@ class AttendanceReport
             $class,
             $class,
             $status,
-            $status
+            $status,
         );
         if (!mysqli_stmt_execute($statement)) {
             $message = mysqli_stmt_error($statement);
@@ -80,7 +81,7 @@ class AttendanceReport
             throw new RuntimeException("Gagal membaca ringkasan rekap: " . $fetchMessage);
         }
 
-        return array(
+        return [
             "records" => (int) $records,
             "students" => (int) $students,
             "present" => (int) $present,
@@ -88,7 +89,7 @@ class AttendanceReport
             "excused" => (int) $excused,
             "sick" => (int) $sick,
             "absent" => (int) $absent,
-        );
+        ];
     }
 
     public function rows($dateFrom, $dateTo, $class, $status)
@@ -101,7 +102,7 @@ class AttendanceReport
                AND (? = '' OR a.tanggal <= ?)
                AND (? = '' OR a.kelas = ?)
                AND (? = '' OR a.status_kehadiran = ?)
-             ORDER BY a.tanggal DESC, a.jam_absen DESC, a.nis ASC"
+             ORDER BY a.tanggal DESC, a.jam_absen DESC, a.nis ASC",
         );
         if (!$statement) {
             throw new RuntimeException("Gagal menyiapkan daftar rekap: " . mysqli_error($this->connection));
@@ -117,7 +118,7 @@ class AttendanceReport
             $class,
             $class,
             $status,
-            $status
+            $status,
         );
         if (!mysqli_stmt_execute($statement)) {
             $message = mysqli_stmt_error($statement);
@@ -127,9 +128,9 @@ class AttendanceReport
 
         $nis = $name = $time = $checkoutTime = $date = $attendanceStatus = $studentClass = null;
         mysqli_stmt_bind_result($statement, $nis, $name, $time, $checkoutTime, $date, $attendanceStatus, $studentClass);
-        $rows = array();
+        $rows = [];
         while (mysqli_stmt_fetch($statement)) {
-            $rows[] = array(
+            $rows[] = [
                 "nis" => $nis,
                 "nama" => $name,
                 "jam_absen" => $time,
@@ -137,7 +138,7 @@ class AttendanceReport
                 "tanggal" => $date,
                 "status_kehadiran" => $attendanceStatus,
                 "kelas" => $studentClass,
-            );
+            ];
         }
         $fetchError = mysqli_stmt_errno($statement);
         $fetchMessage = mysqli_stmt_error($statement);

@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . "/DatabaseModel.php";
 require_once __DIR__ . "/ActivityLog.php";
 
@@ -19,7 +20,7 @@ class Student extends DatabaseModel
             "SELECT COUNT(*) FROM siswa
              WHERE (? = '' OR CAST(nis AS CHAR) LIKE ? OR nama LIKE ?)
                AND (? = '' OR jenis_kelamin = ?)",
-            "Gagal menyiapkan jumlah data siswa"
+            "Gagal menyiapkan jumlah data siswa",
         );
         mysqli_stmt_bind_param($statement, "sssss", $search, $searchPattern, $searchPattern, $gender, $gender);
         $this->executeStatement($statement, "Gagal menghitung data siswa");
@@ -43,7 +44,7 @@ class Student extends DatabaseModel
              WHERE (? = '' OR CAST(nis AS CHAR) LIKE ? OR nama LIKE ?)
                AND (? = '' OR jenis_kelamin = ?)
              ORDER BY " . $orderBy . " LIMIT ? OFFSET ?",
-            "Gagal menyiapkan daftar siswa"
+            "Gagal menyiapkan daftar siswa",
         );
 
         mysqli_stmt_bind_param(
@@ -55,22 +56,22 @@ class Student extends DatabaseModel
             $gender,
             $gender,
             $limit,
-            $offset
+            $offset,
         );
         $this->executeStatement($statement, "Gagal memuat daftar siswa");
 
         $nis = $name = $class = $address = $studentGender = $religion = null;
         mysqli_stmt_bind_result($statement, $nis, $name, $class, $address, $studentGender, $religion);
-        $students = array();
+        $students = [];
         while (mysqli_stmt_fetch($statement)) {
-            $students[] = array(
+            $students[] = [
                 "nis" => $nis,
                 "nama" => $name,
                 "kelas" => $class,
                 "alamat" => $address,
                 "jenis_kelamin" => $studentGender,
                 "agama" => $religion,
-            );
+            ];
         }
         $this->closeAfterFetch($statement, "Gagal membaca daftar siswa");
 
@@ -83,7 +84,7 @@ class Student extends DatabaseModel
             "SELECT nis, nama, kelas, alamat, jenis_kelamin, agama,
                     attendance_pin_hash IS NOT NULL AS has_attendance_pin
              FROM siswa WHERE nis = ?",
-            "Gagal menyiapkan detail siswa"
+            "Gagal menyiapkan detail siswa",
         );
 
         mysqli_stmt_bind_param($statement, "i", $nis);
@@ -97,7 +98,7 @@ class Student extends DatabaseModel
             return null;
         }
 
-        return array(
+        return [
             "nis" => $foundNis,
             "nama" => $name,
             "kelas" => $class,
@@ -105,14 +106,14 @@ class Student extends DatabaseModel
             "jenis_kelamin" => $gender,
             "agama" => $religion,
             "has_attendance_pin" => (bool) $hasAttendancePin,
-        );
+        ];
     }
 
     public function attendanceSummary($nis)
     {
         $statement = $this->prepareStatement(
             "SELECT COUNT(*), MAX(tanggal) FROM absen WHERE nis = ?",
-            "Gagal menyiapkan ringkasan absensi siswa"
+            "Gagal menyiapkan ringkasan absensi siswa",
         );
 
         mysqli_stmt_bind_param($statement, "i", $nis);
@@ -127,7 +128,7 @@ class Student extends DatabaseModel
             throw new RuntimeException("Gagal membaca ringkasan absensi siswa.");
         }
 
-        return array("count" => (int) $count, "latest" => $latest);
+        return ["count" => (int) $count, "latest" => $latest];
     }
 
     public function attendanceHistory($nis)
@@ -135,7 +136,7 @@ class Student extends DatabaseModel
         $statement = $this->prepareStatement(
             "SELECT tanggal, kelas, jam_absen, jam_keluar, status_kehadiran
              FROM absen WHERE nis = ? ORDER BY tanggal DESC, jam_absen DESC LIMIT 10",
-            "Gagal menyiapkan riwayat absensi siswa"
+            "Gagal menyiapkan riwayat absensi siswa",
         );
 
         mysqli_stmt_bind_param($statement, "i", $nis);
@@ -143,15 +144,15 @@ class Student extends DatabaseModel
 
         $date = $class = $time = $checkoutTime = $status = null;
         mysqli_stmt_bind_result($statement, $date, $class, $time, $checkoutTime, $status);
-        $history = array();
+        $history = [];
         while (mysqli_stmt_fetch($statement)) {
-            $history[] = array(
+            $history[] = [
                 "tanggal" => $date,
                 "kelas" => $class,
                 "jam_absen" => $time,
                 "jam_keluar" => $checkoutTime,
                 "status_kehadiran" => $status,
-            );
+            ];
         }
         $this->closeAfterFetch($statement, "Gagal membaca riwayat absensi siswa");
 
@@ -165,7 +166,7 @@ class Student extends DatabaseModel
             $statement = $this->prepareStatement(
                 "INSERT INTO siswa (nis, nama, kelas, alamat, jenis_kelamin, agama, attendance_pin_hash)
                  VALUES (?, ?, ?, ?, ?, ?, ?)",
-                "Gagal menyiapkan penyimpanan siswa"
+                "Gagal menyiapkan penyimpanan siswa",
             );
 
             mysqli_stmt_bind_param(
@@ -177,7 +178,7 @@ class Student extends DatabaseModel
                 $address,
                 $gender,
                 $religion,
-                $attendancePinHash
+                $attendancePinHash,
             );
             $this->executeStatement($statement, "Gagal menyimpan siswa");
             mysqli_stmt_close($statement);
@@ -204,7 +205,7 @@ class Student extends DatabaseModel
                     : "UPDATE siswa
                        SET nis = ?, nama = ?, kelas = ?, alamat = ?, jenis_kelamin = ?, agama = ?
                        WHERE nis = ?",
-                "Gagal menyiapkan perubahan siswa"
+                "Gagal menyiapkan perubahan siswa",
             );
 
             if ($updatePin) {
@@ -218,7 +219,7 @@ class Student extends DatabaseModel
                     $gender,
                     $religion,
                     $attendancePinHash,
-                    $originalNis
+                    $originalNis,
                 );
             } else {
                 mysqli_stmt_bind_param(
@@ -230,7 +231,7 @@ class Student extends DatabaseModel
                     $address,
                     $gender,
                     $religion,
-                    $originalNis
+                    $originalNis,
                 );
             }
             $this->executeStatement($studentStatement, "Gagal menyimpan perubahan siswa");
@@ -239,7 +240,7 @@ class Student extends DatabaseModel
             if ($nis !== $originalNis) {
                 $attendanceStatement = $this->prepareStatement(
                     "UPDATE absen SET nis = ? WHERE nis = ?",
-                    "Gagal menyiapkan pemindahan riwayat absensi"
+                    "Gagal menyiapkan pemindahan riwayat absensi",
                 );
                 mysqli_stmt_bind_param($attendanceStatement, "ii", $nis, $originalNis);
                 $this->executeStatement($attendanceStatement, "Gagal memperbarui riwayat absensi siswa");
@@ -251,7 +252,7 @@ class Student extends DatabaseModel
                 "update",
                 "student",
                 (string) $originalNis,
-                "Data siswa diperbarui"
+                "Data siswa diperbarui",
             );
             $this->commitTransaction("Gagal menyelesaikan perubahan siswa");
         } catch (RuntimeException $exception) {
@@ -266,7 +267,7 @@ class Student extends DatabaseModel
         try {
             $statement = $this->prepareStatement(
                 "DELETE FROM siswa WHERE nis = ?",
-                "Gagal menyiapkan penghapusan siswa"
+                "Gagal menyiapkan penghapusan siswa",
             );
 
             mysqli_stmt_bind_param($statement, "i", $nis);

@@ -1,15 +1,16 @@
 <?php
+
 if (session_status() === PHP_SESSION_NONE) {
     $isHttps = isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off";
     ini_set("session.use_strict_mode", "1");
     ini_set("session.use_only_cookies", "1");
-    session_set_cookie_params(array(
+    session_set_cookie_params([
         "lifetime" => 0,
         "path" => "/",
         "secure" => $isHttps,
         "httponly" => true,
         "samesite" => "Lax",
-    ));
+    ]);
 
     if (!session_start()) {
         error_log("Unable to start the authentication session.");
@@ -46,7 +47,7 @@ function is_valid_nis($nis)
     return filter_var(
         $normalizedNis,
         FILTER_VALIDATE_INT,
-        array("options" => array("min_range" => 1, "max_range" => 2147483647))
+        ["options" => ["min_range" => 1, "max_range" => 2147483647]],
     ) !== false;
 }
 
@@ -159,14 +160,14 @@ function auth_require_authenticated($allowPasswordChange = false)
             "Database belum siap",
             "Status akun tidak dapat diperiksa. Pastikan MySQL aktif dan koneksi database benar.",
             "login.php",
-            isset($GLOBALS["databaseError"]) ? $GLOBALS["databaseError"] : ""
+            isset($GLOBALS["databaseError"]) ? $GLOBALS["databaseError"] : "",
         );
     }
 
     $statement = mysqli_prepare(
         $connection,
         "SELECT username, display_name, job_title, profile_photo, role, status, must_change_password
-         FROM admin_users WHERE id = ? LIMIT 1"
+         FROM admin_users WHERE id = ? LIMIT 1",
     );
     if (!$statement) {
         error_log("Authenticated user lookup preparation failed: " . mysqli_error($connection));
@@ -193,7 +194,7 @@ function auth_require_authenticated($allowPasswordChange = false)
         redirect_to("login.php?disabled=1");
     }
 
-    $_SESSION["auth_user"] = array(
+    $_SESSION["auth_user"] = [
         "id" => $userId,
         "username" => $username,
         "display_name" => $displayName,
@@ -201,7 +202,7 @@ function auth_require_authenticated($allowPasswordChange = false)
         "profile_photo" => $profilePhoto,
         "role" => $role,
         "must_change_password" => (bool) $mustChangePassword,
-    );
+    ];
     $_SESSION["auth_last_activity"] = time();
 
     if ($_SESSION["auth_user"]["must_change_password"] && !$allowPasswordChange) {
@@ -224,8 +225,8 @@ function auth_set_authenticated_user($user)
         show_page_error(500, "Login tidak berhasil", "Sesi aman tidak dapat dibuat. Coba lagi.", "login.php");
     }
 
-    $_SESSION = array();
-    $_SESSION["auth_user"] = array(
+    $_SESSION = [];
+    $_SESSION["auth_user"] = [
         "id" => (int) $user["id"],
         "username" => $user["username"],
         "display_name" => $user["display_name"],
@@ -233,7 +234,7 @@ function auth_set_authenticated_user($user)
         "profile_photo" => isset($user["profile_photo"]) ? $user["profile_photo"] : null,
         "role" => $user["role"],
         "must_change_password" => (bool) $user["must_change_password"],
-    );
+    ];
     $_SESSION["auth_last_activity"] = time();
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
@@ -250,7 +251,7 @@ function auth_profile_photo_url($filename)
 
 function auth_clear_session()
 {
-    $_SESSION = array();
+    $_SESSION = [];
     if (!session_regenerate_id(true)) {
         error_log("Unable to rotate the session ID while clearing authentication.");
         http_response_code(500);

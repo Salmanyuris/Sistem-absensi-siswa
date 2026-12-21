@@ -1,10 +1,11 @@
 <?php
+
 require_once __DIR__ . "/DatabaseModel.php";
 require_once __DIR__ . "/ActivityLog.php";
 
 class Attendance extends DatabaseModel
 {
-    public const STATUSES = array("Hadir", "Terlambat", "Izin", "Sakit", "Alpa");
+    public const STATUSES = ["Hadir", "Terlambat", "Izin", "Sakit", "Alpa"];
 
     private $activityLog;
 
@@ -26,19 +27,19 @@ class Attendance extends DatabaseModel
             $this->connection,
             "SELECT " . $gradeCase . " AS tingkat, COUNT(*) AS jumlah
              FROM absen a
-             GROUP BY tingkat"
+             GROUP BY tingkat",
         );
         if (!$result) {
             throw new RuntimeException("Gagal menghitung absensi per tingkat: " . mysqli_error($this->connection));
         }
 
-        $counts = array(
+        $counts = [
             "all" => 0,
             "X" => 0,
             "XI" => 0,
             "XII" => 0,
             "lainnya" => 0,
-        );
+        ];
         while ($row = mysqli_fetch_assoc($result)) {
             $counts[$row["tingkat"]] = (int) $row["jumlah"];
             $counts["all"] += (int) $row["jumlah"];
@@ -57,16 +58,16 @@ class Attendance extends DatabaseModel
              WHERE " . $gradeCondition . "
              ORDER BY a.tanggal DESC, a.jam_absen DESC, a.nis ASC
              LIMIT ? OFFSET ?",
-            "Gagal menyiapkan daftar absensi"
+            "Gagal menyiapkan daftar absensi",
         );
         mysqli_stmt_bind_param($statement, "ii", $limit, $offset);
         $this->executeStatement($statement, "Gagal memuat daftar absensi");
 
         $nis = $name = $time = $checkoutTime = $date = $status = $class = null;
         mysqli_stmt_bind_result($statement, $nis, $name, $time, $checkoutTime, $date, $status, $class);
-        $rows = array();
+        $rows = [];
         while (mysqli_stmt_fetch($statement)) {
-            $rows[] = array(
+            $rows[] = [
                 "nis" => $nis,
                 "nama" => $name,
                 "jam_absen" => $time,
@@ -74,7 +75,7 @@ class Attendance extends DatabaseModel
                 "tanggal" => $date,
                 "status_kehadiran" => $status,
                 "kelas" => $class,
-            );
+            ];
         }
         $this->closeAfterFetch($statement, "Gagal membaca daftar absensi");
 
@@ -83,11 +84,11 @@ class Attendance extends DatabaseModel
 
     private function gradeCondition($grade)
     {
-        $conditions = array(
+        $conditions = [
             "X" => "UPPER(TRIM(COALESCE(a.kelas, ''))) REGEXP '^X([[:space:]]|[-/]|$)'",
             "XI" => "UPPER(TRIM(COALESCE(a.kelas, ''))) REGEXP '^XI([[:space:]]|[-/]|$)'",
             "XII" => "UPPER(TRIM(COALESCE(a.kelas, ''))) REGEXP '^XII([[:space:]]|[-/]|$)'",
-        );
+        ];
 
         if (isset($conditions[$grade])) {
             return $conditions[$grade];
@@ -106,7 +107,7 @@ class Attendance extends DatabaseModel
         $statement = $this->prepareStatement(
             "SELECT nis, nama, jam_absen, jam_keluar, tanggal, status_kehadiran, kelas
              FROM absen WHERE nis = ? AND tanggal = ?",
-            "Gagal menyiapkan data absensi"
+            "Gagal menyiapkan data absensi",
         );
         mysqli_stmt_bind_param($statement, "is", $nis, $date);
         $this->executeStatement($statement, "Gagal memuat data absensi");
@@ -116,7 +117,7 @@ class Attendance extends DatabaseModel
         $found = mysqli_stmt_fetch($statement);
         $this->closeAfterFetch($statement, "Gagal membaca data absensi");
 
-        return $found ? array(
+        return $found ? [
             "nis" => $foundNis,
             "nama" => $name,
             "jam_absen" => $time,
@@ -124,7 +125,7 @@ class Attendance extends DatabaseModel
             "tanggal" => $foundDate,
             "status_kehadiran" => $status,
             "kelas" => $class,
-        ) : null;
+        ] : null;
     }
 
     public function create($nis, $name, $time, $date, $status, $actor)
@@ -135,7 +136,7 @@ class Attendance extends DatabaseModel
             $statement = $this->prepareStatement(
                 "INSERT INTO absen (nis, nama, kelas, jam_absen, tanggal, status_kehadiran)
                  VALUES (?, ?, ?, ?, ?, ?)",
-                "Gagal menyiapkan penyimpanan absensi"
+                "Gagal menyiapkan penyimpanan absensi",
             );
             mysqli_stmt_bind_param($statement, "isssss", $nis, $name, $class, $time, $date, $status);
             $this->executeStatement($statement, "Gagal menyimpan absensi");
@@ -146,7 +147,7 @@ class Attendance extends DatabaseModel
                 "create",
                 "attendance",
                 $nis . "|" . $date,
-                "Absensi ditambahkan"
+                "Absensi ditambahkan",
             );
             $this->commitTransaction("Gagal menyelesaikan pencatatan absensi");
         } catch (RuntimeException $exception) {
@@ -171,7 +172,7 @@ class Attendance extends DatabaseModel
                 "UPDATE absen
                  SET nis = ?, nama = ?, jam_absen = ?, jam_keluar = ?, tanggal = ?, status_kehadiran = ?, kelas = ?
                  WHERE nis = ? AND tanggal = ?",
-                "Gagal menyiapkan perubahan absensi"
+                "Gagal menyiapkan perubahan absensi",
             );
             mysqli_stmt_bind_param(
                 $statement,
@@ -184,7 +185,7 @@ class Attendance extends DatabaseModel
                 $status,
                 $class,
                 $originalNis,
-                $originalDate
+                $originalDate,
             );
             $this->executeStatement($statement, "Gagal menyimpan perubahan absensi");
             mysqli_stmt_close($statement);
@@ -194,7 +195,7 @@ class Attendance extends DatabaseModel
                 "update",
                 "attendance",
                 $originalNis . "|" . $originalDate,
-                "Absensi diperbarui"
+                "Absensi diperbarui",
             );
             $this->commitTransaction("Gagal menyelesaikan perubahan absensi");
         } catch (RuntimeException $exception) {
@@ -209,7 +210,7 @@ class Attendance extends DatabaseModel
         try {
             $statement = $this->prepareStatement(
                 "DELETE FROM absen WHERE nis = ? AND tanggal = ?",
-                "Gagal menyiapkan penghapusan absensi"
+                "Gagal menyiapkan penghapusan absensi",
             );
             mysqli_stmt_bind_param($statement, "is", $nis, $date);
             $this->executeStatement($statement, "Gagal menghapus absensi");
@@ -222,7 +223,7 @@ class Attendance extends DatabaseModel
                     "delete",
                     "attendance",
                     $nis . "|" . $date,
-                    "Absensi dihapus"
+                    "Absensi dihapus",
                 );
             }
             $this->commitTransaction("Gagal menyelesaikan penghapusan absensi");
@@ -238,7 +239,7 @@ class Attendance extends DatabaseModel
     {
         $statement = $this->prepareStatement(
             "SELECT kelas FROM siswa WHERE nis = ?",
-            "Gagal menyiapkan pembacaan kelas siswa"
+            "Gagal menyiapkan pembacaan kelas siswa",
         );
         mysqli_stmt_bind_param($statement, "i", $nis);
         $this->executeStatement($statement, "Gagal membaca kelas siswa");
@@ -254,7 +255,7 @@ class Attendance extends DatabaseModel
     {
         $statement = $this->prepareStatement(
             "SELECT kelas FROM absen WHERE nis = ? AND tanggal = ? FOR UPDATE",
-            "Gagal menyiapkan pembacaan kelas absensi"
+            "Gagal menyiapkan pembacaan kelas absensi",
         );
         mysqli_stmt_bind_param($statement, "is", $nis, $date);
         $this->executeStatement($statement, "Gagal membaca kelas absensi");
