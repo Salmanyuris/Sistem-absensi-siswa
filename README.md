@@ -5,7 +5,7 @@
 
 <br>
 
-<img src="https://readme-typing-svg.demolab.com?font=Nunito&weight=800&size=22&duration=2800&pause=800&color=38BDF8&center=true&vCenter=true&width=700&lines=Halo%2C+selamat+datang+di+RuangKelas!+%F0%9F%91%8B;Absensi+lebih+praktis+dan+modern+%E2%9C%A8;Scan+QR%2C+catat+kehadiran%2C+selesai!+%F0%9F%93%B2;Semua+data+dalam+satu+tempat+%F0%9F%92%99" alt="RuangKelas Typing Animation">
+<img src="https://readme-typing-svg.demolab.com?font=Nunito&weight=800&size=22&duration=2800&pause=800&color=38BDF8&center=true&vCenter=true&width=760&lines=Halo%2C+selamat+datang+di+RuangKelas!+%F0%9F%91%8B;Absensi+lebih+praktis+dan+modern+%E2%9C%A8;Scan+QR%2C+catat+kehadiran%2C+selesai!+%F0%9F%93%B2;Dashboard+dan+rekap+siap+dibuka+%F0%9F%93%8A;Semua+data+dalam+satu+tempat+%F0%9F%92%99" alt="Animasi teks RuangKelas">
 
 <br><br>
 
@@ -16,6 +16,14 @@
 <img src="https://img.shields.io/badge/Status-Stable-16A34A?style=for-the-badge" alt="Stable">
 
 <br><br>
+
+<div align="center">
+
+[![GitHub stars](https://img.shields.io/github/stars/Salmanyuris/Sistem-absensi-siswa?style=for-the-badge&logo=github&color=0ea5e9)](https://github.com/Salmanyuris/Sistem-absensi-siswa/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Salmanyuris/Sistem-absensi-siswa?style=for-the-badge&logo=github&color=6366f1)](https://github.com/Salmanyuris/Sistem-absensi-siswa/network/members)
+[![GitHub last commit](https://img.shields.io/github/last-commit/Salmanyuris/Sistem-absensi-siswa?style=for-the-badge&color=14b8a6)](https://github.com/Salmanyuris/Sistem-absensi-siswa/commits/main)
+
+</div>
 
 ### 🏫 Sistem Administrasi Kehadiran Siswa
 
