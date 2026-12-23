@@ -1,3 +1,6 @@
+-- Perluas akun agar mendukung nama tampil, peran, status persetujuan, dan ganti kata sandi wajib.
+-- Akun lama diberi display_name dari username agar tetap memiliki nama yang dapat ditampilkan.
+
 USE absensi;
 
 ALTER TABLE admin_users

@@ -1,3 +1,6 @@
+-- Siapkan tabel akun administrator/guru dan pembatas percobaan login.
+-- password_hash berisi hash kata sandi, bukan kata sandi asli; attempt_key adalah kunci anonim untuk pembatasan login.
+
 USE absensi;
 
 CREATE TABLE IF NOT EXISTS admin_users (

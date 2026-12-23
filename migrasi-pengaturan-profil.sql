@@ -1,3 +1,6 @@
+-- Tambahkan jabatan dan referensi foto profil pada akun pengguna.
+-- profile_photo menyimpan nama/path berkas yang dikelola aplikasi, bukan isi gambar.
+
 USE absensi;
 
 ALTER TABLE admin_users

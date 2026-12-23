@@ -1,3 +1,6 @@
+-- Aktifkan absensi mandiri melalui QR: PIN siswa, jam keluar, sesi QR, dan pengaturan.
+-- Token QR disimpan sebagai hash dan memiliki waktu kedaluwarsa; percobaan PIN gagal dicatat untuk pembatasan akses.
+
 USE `absensi`;
 
 ALTER TABLE `siswa`

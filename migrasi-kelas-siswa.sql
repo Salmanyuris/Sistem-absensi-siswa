@@ -1,3 +1,6 @@
+-- Tambahkan kolom kelas pada data siswa dan jadikan pasangan NIS-tanggal unik pada absensi.
+-- Jalankan hanya jika kolom kelas pada siswa belum ada dan tabel absen belum memakai primary key tersebut.
+
 USE `absensi`;
 
 ALTER TABLE `siswa`

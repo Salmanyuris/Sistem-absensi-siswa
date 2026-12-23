@@ -1,3 +1,7 @@
+-- Migrasi lanjutan untuk database absensi yang sudah memiliki tabel absen dan siswa.
+-- Tambahkan snapshot kelas pada catatan kehadiran, lalu isi data lama dari tabel siswa.
+-- Tabel activity_logs menyimpan jejak perubahan data oleh pengguna.
+
 USE `absensi`;
 
 ALTER TABLE `absen`

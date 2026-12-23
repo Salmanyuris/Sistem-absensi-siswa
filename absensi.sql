@@ -1,3 +1,8 @@
+-- Skema awal dan data contoh untuk aplikasi RuangKelas.
+-- Jalankan file ini saat membuat database baru; migrasi terpisah dipakai untuk instalasi lama.
+-- Tabel absen menyimpan kehadiran per siswa per tanggal; tabel siswa menyimpan identitas utama.
+-- Tabel activity_logs mencatat perubahan, sedangkan tabel attendance_* mendukung absensi QR dan PIN.
+
 -- phpMyAdmin SQL Dump
 -- version 4.8.5
 -- https://www.phpmyadmin.net/

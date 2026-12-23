@@ -1,3 +1,6 @@
+-- Tambahkan status kehadiran pada catatan absensi yang sudah ada.
+-- Nilai awal Hadir menjaga catatan lama tetap valid; status lain mencakup Izin, Sakit, dan Alpa.
+
 USE `absensi`;
 
 ALTER TABLE `absen`
