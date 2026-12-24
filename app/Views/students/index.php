@@ -19,7 +19,7 @@
         <div class="student-filter-error mx-5 mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-700" role="alert"><?= htmlspecialchars($filterError, ENT_QUOTES, "UTF-8") ?></div>
     <?php } ?>
 
-    <form class="student-filter-form grid grid-cols-1 items-end gap-3 border-y border-slate-100 bg-slate-50/60 px-5 py-4 md:grid-cols-[minmax(220px,1fr)_minmax(140px,180px)_minmax(140px,180px)_auto]" method="get" action="index.php">
+    <form class="student-filter-form grid grid-cols-1 items-end gap-3 border-y border-slate-100 bg-slate-50/60 px-5 py-4 md:grid-cols-2 xl:grid-cols-[minmax(220px,1fr)_minmax(140px,170px)_minmax(140px,170px)_minmax(140px,170px)_auto]" method="get" action="index.php">
         <input type="hidden" name="page" value="data">
         <div class="student-search-field min-w-0">
             <label class="form-label mb-1.5 block text-xs font-medium text-slate-700" for="student-search">Cari siswa</label>
@@ -31,6 +31,15 @@
                 <option value="">Semua</option>
                 <option value="pria" <?= $gender === "pria" ? "selected" : "" ?>>Pria</option>
                 <option value="wanita" <?= $gender === "wanita" ? "selected" : "" ?>>Wanita</option>
+            </select>
+        </div>
+        <div>
+            <label class="form-label mb-1.5 block text-xs font-medium text-slate-700" for="student-class">Kelas</label>
+            <select id="student-class" class="form-select w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" name="class">
+                <option value="">Semua kelas</option>
+                <?php foreach ($classes as $classOption) { ?>
+                    <option value="<?= htmlspecialchars($classOption, ENT_QUOTES, "UTF-8") ?>" <?= $class === $classOption ? "selected" : "" ?>><?= htmlspecialchars($classOption, ENT_QUOTES, "UTF-8") ?></option>
+                <?php } ?>
             </select>
         </div>
         <div>

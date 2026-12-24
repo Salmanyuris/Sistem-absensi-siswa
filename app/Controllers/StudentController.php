@@ -34,6 +34,7 @@ class StudentController extends BaseController
         ];
         $search = request_string($_GET, "q");
         $gender = request_string($_GET, "gender");
+        $class = request_string($_GET, "class");
         $sort = request_string($_GET, "sort");
         $pageInput = request_string($_GET, "p");
         $filterError = "";
@@ -72,11 +73,17 @@ class StudentController extends BaseController
 
         $pageSize = 10;
         try {
-            $totalRows = $this->model->countMatching($search, $gender);
+            $classes = $this->model->classes();
+            if ($class !== "" && !in_array($class, $classes, true)) {
+                $filterError = "Filter kelas tidak valid. Pilih kelas yang tersedia.";
+                $class = "";
+                http_response_code(400);
+            }
+            $totalRows = $this->model->countMatching($search, $gender, $class);
             $totalPages = max(1, (int) ceil($totalRows / $pageSize));
             $currentPage = min($currentPage, $totalPages);
             $offset = ($currentPage - 1) * $pageSize;
-            $students = $this->model->search($search, $gender, $sortOptions[$sort]["sql"], $pageSize, $offset);
+            $students = $this->model->search($search, $gender, $class, $sortOptions[$sort]["sql"], $pageSize, $offset);
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             show_page_error(500, "Data siswa gagal dimuat", "Daftar siswa tidak dapat dimuat saat ini.", "index.php?page=data");
@@ -85,11 +92,12 @@ class StudentController extends BaseController
         $totalRows = (int) $totalRows;
         $firstResult = $totalRows === 0 ? 0 : $offset + 1;
         $lastResult = min($offset + $pageSize, $totalRows);
-        $pageUrl = function ($targetPage) use ($search, $gender, $sort) {
+        $pageUrl = function ($targetPage) use ($search, $gender, $class, $sort) {
             return "index.php?" . http_build_query([
                 "page" => "data",
                 "q" => $search,
                 "gender" => $gender,
+                "class" => $class,
                 "sort" => $sort,
                 "p" => $targetPage,
             ]);

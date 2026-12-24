@@ -13,16 +13,36 @@ class Student extends DatabaseModel
         $this->activityLog = new ActivityLog($connection);
     }
 
-    public function countMatching($search, $gender)
+    public function classes()
+    {
+        $result = mysqli_query(
+            $this->connection,
+            "SELECT DISTINCT kelas FROM siswa WHERE TRIM(kelas) <> '' ORDER BY kelas ASC",
+        );
+        if (!$result) {
+            throw new RuntimeException("Gagal memuat pilihan kelas: " . mysqli_error($this->connection));
+        }
+
+        $classes = [];
+        while ($row = mysqli_fetch_assoc($result)) {
+            $classes[] = $row["kelas"];
+        }
+        mysqli_free_result($result);
+
+        return $classes;
+    }
+
+    public function countMatching($search, $gender, $class)
     {
         $searchPattern = "%" . $search . "%";
         $statement = $this->prepareStatement(
             "SELECT COUNT(*) FROM siswa
              WHERE (? = '' OR CAST(nis AS CHAR) LIKE ? OR nama LIKE ?)
-               AND (? = '' OR jenis_kelamin = ?)",
+               AND (? = '' OR jenis_kelamin = ?)
+               AND (? = '' OR kelas = ?)",
             "Gagal menyiapkan jumlah data siswa",
         );
-        mysqli_stmt_bind_param($statement, "sssss", $search, $searchPattern, $searchPattern, $gender, $gender);
+        mysqli_stmt_bind_param($statement, "sssssss", $search, $searchPattern, $searchPattern, $gender, $gender, $class, $class);
         $this->executeStatement($statement, "Gagal menghitung data siswa");
 
         $total = 0;
@@ -36,25 +56,28 @@ class Student extends DatabaseModel
         return (int) $total;
     }
 
-    public function search($search, $gender, $orderBy, $limit, $offset)
+    public function search($search, $gender, $class, $orderBy, $limit, $offset)
     {
         $searchPattern = "%" . $search . "%";
         $statement = $this->prepareStatement(
             "SELECT nis, nama, kelas, alamat, jenis_kelamin, agama FROM siswa
              WHERE (? = '' OR CAST(nis AS CHAR) LIKE ? OR nama LIKE ?)
                AND (? = '' OR jenis_kelamin = ?)
+               AND (? = '' OR kelas = ?)
              ORDER BY " . $orderBy . " LIMIT ? OFFSET ?",
             "Gagal menyiapkan daftar siswa",
         );
 
         mysqli_stmt_bind_param(
             $statement,
-            "sssssii",
+            "sssssssii",
             $search,
             $searchPattern,
             $searchPattern,
             $gender,
             $gender,
+            $class,
+            $class,
             $limit,
             $offset,
         );
