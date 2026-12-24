@@ -59,7 +59,7 @@
     </form>
 
     <div class="table-responsive overflow-x-auto px-4 py-2 sm:px-5">
-        <table class="table modern-table mobile-card-table w-full min-w-[980px] border-collapse text-left text-xs text-slate-600">
+        <table class="table modern-table mobile-card-table student-mobile-table w-full min-w-[980px] border-collapse text-left text-xs text-slate-600">
             <thead class="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
                     <th scope="col" class="px-3 py-3">No.</th>

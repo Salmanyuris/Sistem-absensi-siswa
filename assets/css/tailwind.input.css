@@ -428,7 +428,13 @@
         text-align: center;
     }
 
-    .student-filter-form,
+    .student-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .75rem;
+        padding-right: .875rem;
+        padding-left: .875rem;
+    }
+
     .attendance-filter-form {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding-right: .875rem;
@@ -713,6 +719,30 @@
     .mobile-card-table td[data-label="Tindakan"] {
         align-items: stretch;
         border-top: 1px solid #f1f5f9 !important;
+    }
+
+    .student-mobile-table td.actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: .375rem;
+        padding-top: .75rem !important;
+    }
+
+    .student-mobile-table td.actions > a,
+    .student-mobile-table td.actions > form,
+    .student-mobile-table td.actions > form > button {
+        min-width: 0;
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    .student-mobile-table td.actions > a,
+    .student-mobile-table td.actions > form > button {
+        justify-content: center;
+        padding-right: .375rem;
+        padding-left: .375rem;
+        font-size: .625rem;
     }
 
     .mobile-card-table td.actions {
