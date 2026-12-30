@@ -359,7 +359,7 @@
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 820px) {
     .main-content,
     .content-area {
         overflow-x: clip;
@@ -634,7 +634,8 @@
         padding-left: .875rem;
     }
 
-    .student-pagination {
+    .student-pagination,
+    .responsive-pagination {
         flex-wrap: wrap;
         justify-content: flex-start;
     }
@@ -707,6 +708,7 @@
 
     .mobile-card-table td[data-label="Nama siswa"],
     .mobile-card-table td[data-label="Alamat"],
+    .mobile-card-table td[data-label="Aksi"],
     .mobile-card-table td[data-label="Keterangan"],
     .mobile-card-table td[data-label="Nama / pengguna"],
     .mobile-card-table td[data-label="Pengguna"],

@@ -46,7 +46,7 @@
 
     <div class="flex flex-col gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p class="text-xs text-slate-500">Menampilkan <?= $firstResult ?>–<?= $lastResult ?> dari <?= $totalRows ?> aktivitas</p>
-        <nav class="flex items-center gap-2" aria-label="Halaman log aktivitas">
+        <nav class="responsive-pagination flex items-center gap-2" aria-label="Halaman log aktivitas">
             <?php if ($currentPage > 1) { ?>
                 <a class="inline-flex min-h-9 items-center rounded-lg border border-slate-200 px-3 py-2 text-[11px] font-medium text-slate-600 no-underline hover:bg-slate-50" href="<?= htmlspecialchars($pageUrl($currentPage - 1), ENT_QUOTES, "UTF-8") ?>">Sebelumnya</a>
             <?php } else { ?>
