@@ -1,3 +1,7 @@
+-- Simpan hash PIN siswa dan waktu keluar pada catatan absensi.
+-- Simpan sesi QR dalam bentuk hash token beserta waktu kedaluwarsanya.
+-- Catat kegagalan PIN per kunci anonim dan waktu penguncian untuk pembatasan percobaan.
+-- Simpan pengaturan absensi beserta pengguna dan waktu perubahan terakhir.
 -- Aktifkan absensi mandiri melalui QR: PIN siswa, jam keluar, sesi QR, dan pengaturan.
 -- Token QR disimpan sebagai hash dan memiliki waktu kedaluwarsa; percobaan PIN gagal dicatat untuk pembatasan akses.
 

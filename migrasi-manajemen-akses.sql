@@ -1,3 +1,6 @@
+-- Tambahkan nama tampil, peran, status akun, dan penanda wajib ganti kata sandi.
+-- Peran membedakan admin/guru; status mengatur akses; index mempercepat filter peran dan status.
+-- Isi nama tampil akun lama dari username agar tetap memiliki nama yang dapat ditampilkan.
 -- Perluas akun agar mendukung nama tampil, peran, status persetujuan, dan ganti kata sandi wajib.
 -- Akun lama diberi display_name dari username agar tetap memiliki nama yang dapat ditampilkan.
 

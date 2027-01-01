@@ -1,3 +1,5 @@
+-- Tambahkan jabatan serta referensi nama/path foto profil yang dikelola aplikasi.
+-- Kolom foto hanya menyimpan referensi berkas, bukan konten gambar.
 -- Tambahkan jabatan dan referensi foto profil pada akun pengguna.
 -- profile_photo menyimpan nama/path berkas yang dikelola aplikasi, bukan isi gambar.
 

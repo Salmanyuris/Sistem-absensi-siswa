@@ -56,6 +56,8 @@ INSERT INTO `absen` (`nis`, `nama`, `kelas`, `jam_absen`, `status_kehadiran`, `t
 -- Activity audit trail
 --
 
+-- Catatan audit untuk merekam siapa melakukan perubahan pada data siswa atau absensi.
+-- action berisi jenis operasi, entity_type/entity_id menunjuk data terkait, dan created_at mencatat waktunya.
 CREATE TABLE `activity_logs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `actor_id` int unsigned DEFAULT NULL,
@@ -70,6 +72,8 @@ CREATE TABLE `activity_logs` (
   KEY `idx_activity_logs_entity` (`entity_type`,`entity_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Sesi QR untuk absensi mandiri; token disimpan sebagai hash dan berlaku sampai expires_at.
+-- created_by menyimpan ID akun yang membuat sesi.
 CREATE TABLE `attendance_qr_sessions` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `token_hash` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
@@ -81,6 +85,8 @@ CREATE TABLE `attendance_qr_sessions` (
   KEY `idx_attendance_qr_sessions_expires_at` (`expires_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Penghitung kegagalan PIN untuk membatasi percobaan berulang.
+-- attempt_key adalah identitas hash, window_started_at awal periode hitung, locked_until waktu buka blokir.
 CREATE TABLE `attendance_pin_attempts` (
   `attempt_key` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `failed_attempts` smallint unsigned NOT NULL DEFAULT 0,
@@ -90,6 +96,8 @@ CREATE TABLE `attendance_pin_attempts` (
   KEY `idx_attendance_pin_attempts_window` (`window_started_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Konfigurasi absensi yang dapat disimpan sebagai pasangan kunci dan nilai.
+-- updated_by mencatat akun pengubah; updated_at diperbarui otomatis saat nilai berubah.
 CREATE TABLE `attendance_settings` (
   `setting_key` varchar(40) NOT NULL,
   `setting_value` varchar(255) NOT NULL,
@@ -104,6 +112,7 @@ CREATE TABLE `attendance_settings` (
 -- Table structure for table `siswa`
 --
 
+-- Data induk siswa; NIS menjadi identitas unik dan PIN absensi hanya disimpan dalam bentuk hash.
 CREATE TABLE `siswa` (
   `nis` int(11) NOT NULL,
   `nama` varchar(25) NOT NULL,
@@ -133,12 +142,14 @@ INSERT INTO `siswa` (`nis`, `nama`, `kelas`, `alamat`, `jenis_kelamin`, `agama`)
 --
 -- Indexes for table `absen`
 --
+-- Tetapkan pasangan NIS dan tanggal sebagai kunci unik agar tidak ada absensi ganda per hari.
 ALTER TABLE `absen`
   ADD PRIMARY KEY (`nis`, `tanggal`);
 
 --
 -- Indexes for table `siswa`
 --
+-- NIS siswa dibuat otomatis bertambah untuk data baru.
 ALTER TABLE `siswa`
   ADD PRIMARY KEY (`nis`);
 
@@ -149,6 +160,7 @@ ALTER TABLE `siswa`
 --
 -- AUTO_INCREMENT for table `siswa`
 --
+-- NIS siswa dibuat otomatis bertambah untuk data baru.
 ALTER TABLE `siswa`
   MODIFY `nis` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2102099;
 COMMIT;

@@ -1,3 +1,5 @@
+-- Buat akun administrator/guru; username harus unik dan password_hash berisi hash kata sandi.
+-- Catat percobaan login gagal per kunci anonim untuk membatasi percobaan berulang.
 -- Siapkan tabel akun administrator/guru dan pembatas percobaan login.
 -- password_hash berisi hash kata sandi, bukan kata sandi asli; attempt_key adalah kunci anonim untuk pembatasan login.
 
